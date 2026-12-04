@@ -188,4 +188,6 @@
   });
   loadCart();
   refresh();
+  // Abrir el panel si se llega desde otra página con productos.html#carrito
+  if (location.hash === '#carrito') openCart();
 })();

@@ -2,42 +2,76 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Bloque 5</title>
-<meta name="google-site-verification" content="oIn0lfN1KYDZfzkro_2dKULheb4ANO6xyxAF9iWUuZM" />
-  <!-- Fuentes de Google -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloque 5 · Ropa inspirada en la aviación</title>
+  <meta name="description" content="Bloque 5: camisetas y sudaderas inspiradas en la aviación. Descubre la marca que acerca tu pasión por volar al día a día.">
+  <link rel="canonical" href="https://bloque5.com/">
+  <meta name="theme-color" content="#000c3f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bloque 5">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Bloque 5 · Ropa inspirada en la aviación">
+  <meta property="og:description" content="Bloque 5: camisetas y sudaderas inspiradas en la aviación. Descubre la marca que acerca tu pasión por volar al día a día.">
+  <meta property="og:url" content="https://bloque5.com/">
+  <meta property="og:image" content="https://bloque5.com/img/og-bloque5.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Solitreo&display=swap" rel="stylesheet">
-
-   <!-- CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <meta name="google-site-verification" content="oIn0lfN1KYDZfzkro_2dKULheb4ANO6xyxAF9iWUuZM">
+  <link rel="preload" as="image" href="img/fotoinicio1.webp">
   <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/favicon-180.png">
   <link rel="manifest" href="site.webmanifest">
 </head>
 <body>
-<header>
-  <img src="logotext.png" alt="Logo Bloque 5" class="logo">
-</header>
-  <nav>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <a href="index.html" aria-label="Bloque 5, ir al inicio"><img src="img/logotext.webp" alt="Bloque 5 · Embrace the risk" class="logo" width="600" height="228"></a>
+  </header>
+  <nav aria-label="Navegación principal">
     <ul class="nav">
-      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html" aria-current="page">Inicio</a></li>
       <li><a href="productos.html">Productos</a></li>
       <li><a href="novedades.html">Novedades</a></li>
       <li><a href="contacto.html">Contacto</a></li>
+      <li><a class="nav-carrito" href="productos.html#carrito" aria-label="Ver mi selección">🛒 Mi selección <span id="carrito-contador">0</span></a></li>
     </ul>
   </nav>
-  <section class="hero">
-  <div class="hero-content">
-  <h1>Bienvenid@s a Bloque 5</h1>
-  <p>¿Vuelas?✈️ Descubre la marca de ropa que acerca tu pasión al día a día</p>
-  <div class="hero-buttons">
-      <a href="novedades.html" class="cta-btn">Ver Novedades</a>
-      <a href="productos.html" class="cta-btn">Ir a la Tienda</a>
+  <main id="contenido">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Bienvenid@s a Bloque 5</h1>
+        <p>¿Vuelas? ✈️ Descubre la marca de ropa que acerca tu pasión al día a día</p>
+        <div class="hero-buttons">
+          <a href="productos.html" class="cta-btn cta-principal">Ir a la tienda</a>
+          <a href="novedades.html" class="cta-btn">Ver novedades</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div class="pie-grid">
+      <div>
+        <p class="pie-marca">Bloque 5</p>
+        <p>Ropa inspirada en la aviación. ¿Vuelas? ✈️</p>
+      </div>
+      <div>
+        <p class="pie-titulo">Contacto</p>
+        <p><a href="https://instagram.com/bloque5_oficial" target="_blank" rel="noopener">Instagram @bloque5_oficial</a></p>
+        <p><a href="mailto:bloque5oficial@gmail.com">bloque5oficial@gmail.com</a></p>
+      </div>
+      <div>
+        <p class="pie-titulo">Información</p>
+        <p><a href="envios-devoluciones.html">Envíos y devoluciones</a></p>
+        <p><a href="aviso-legal.html">Aviso legal</a></p>
+        <p><a href="privacidad.html">Privacidad y cookies</a></p>
+      </div>
     </div>
-  </div>
-</section>
+    <p class="pie-copy">© 2026 Bloque 5</p>
+  </footer>
+  <script src="contador-carrito.js" defer></script>
 </body>
 </html>
-

@@ -1,7 +1,11 @@
 {
   "name": "Bloque 5",
   "short_name": "Bloque 5",
+  "description": "Ropa inspirada en la aviación",
   "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c2392",
+  "theme_color": "#000c3f",
   "icons": [
     {
       "src": "icons/favicon-192.png",
