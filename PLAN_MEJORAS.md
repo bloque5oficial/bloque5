@@ -33,7 +33,7 @@
 3. Ficha de producto individual (galería, guía de tallas, envío, relacionados).
 4. Identidad visual: mantener Racing Sans One en títulos, fuente legible en textos, paleta azul + acento amarillo.
 
-### Fase 2 · Mejorar la venta por consulta (1 semana)
+### Fase 2 · Web interactiva (prototipo en rama `fase2-interactiva`, 2026-12-05) + mejorar la venta por consulta
 1. Pulir el flujo de WhatsApp/correo (mensaje, confirmación, stock por talla visible).
 2. Analítica (Cloudflare Web Analytics, sin cookies) para medir consultas + newsletter.
 

@@ -9,6 +9,7 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
   1. Que Jorge configure Cloudflare Pages: build command `npm run build`, output `dist`, variable `NODE_VERSION=22`.
   2. Fusionar `fase1-astro` en `main` (lo hace Claude en cuanto esté configurado).
 - Tras la fusión, en la carpeta local: `git pull` y `npm install`. Estructura del proyecto: ver `README.md`.
+- **Prototipo interactivo** en la rama `fase2-interactiva`. Vista previa (cuando Cloudflare esté configurado): https://fase2-interactiva.bloque5.pages.dev
 - Sin pago online (decisión de Jorge): carrito por WhatsApp/correo.
 - Plan: `PLAN_MEJORAS.md`.
 
@@ -16,7 +17,8 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 | Agente | Tarea | Archivos | Estado |
 |---|---|---|---|
 | Claude | Fase 0 | HTML estático | Hecho y publicado (`ca4ab9a`) |
-| Claude | Fase 1: migración a Astro + rediseño | todo el repo (rama `fase1-astro`) | **En curso** – Codex: no tocar `main` ni la web hasta la fusión |
+| Claude | Fase 1: migración a Astro + rediseño | todo el repo (rama `fase1-astro`) | Hecho, pendiente de Cloudflare + fusión – Codex: no tocar `main` ni la web hasta la fusión |
+| Claude | Fase 2: prototipo interactivo (3D, animaciones de scroll) | rama `fase2-interactiva` (sale de `fase1-astro`) | Hecho, **pendiente de revisión de Jorge** |
 
 ## Pendientes para Jorge
 - Configurar Cloudflare Pages (ver arriba).
@@ -24,6 +26,16 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-05 · Claude Code · Fase 2 prototipo interactivo (rama `fase2-interactiva`)
+- Petición de Jorge: web "mucho más interactiva y dinámica" (inspiración: reel de webs storytelling).
+- Nuevas dependencias: `three` (3D), `gsap` + ScrollTrigger (animaciones con scroll), `lenis` (scroll suave).
+- `src/scripts/avion3d.js`: Eurofighter estilizado en 3D (geometría propia, sin modelos externos), estelas, estrellas; su vuelo sigue al scroll y al ratón. Carga diferida; si no hay WebGL se muestra la foto.
+- `src/scripts/movimiento.js`: scroll suave, titulares que suben palabra a palabra, texto que se ilumina con el scroll, parallax, marquesina que reacciona a la velocidad, colección en scroll horizontal fijado (escritorio), ruta de vuelo SVG dibujada con el scroll, cursor avión y botones magnéticos (solo ratón), prendas que se giran arrastrando (frontal ↔ trasera).
+- Home rehecha (`src/pages/index.astro`): hero 3D "¿Vuelas?" → "Embrace the risk", marquesina, historia, colección horizontal, "Plan de vuelo en tres pasos", comunidad.
+- Transiciones entre páginas nativas (`@view-transition`): la foto del producto "vuela" de la tarjeta a su ficha (Chrome/Edge/Safari recientes).
+- Accesibilidad/rendimiento: todo se desactiva con "reducir movimiento"; en móvil 3D más ligero y colección deslizable; render 3D pausado fuera de pantalla.
+- Pruebas: build OK; Chrome headless (WebGL por software) en escritorio y móvil sin errores; carrito y navegación verificados. Vídeo de demostración enviado a Jorge en el hilo del proyecto.
+
 ### 2026-12-05 · Claude Code · Fase 1 (rama `fase1-astro`)
 - **Migración a Astro 7** (`package.json`, `astro.config.mjs` con `build.format: 'file'` para conservar las URLs `.html`). Estáticos movidos a `public/` (`icons/`, `img/`, `robots.txt`, `site.webmanifest`).
 - **Componentes**: `Base.astro` (head con SEO/Open Graph, cabecera, pie, carrito), `Cabecera`, `Pie`, `TarjetaProducto`, `CarritoPanel`.

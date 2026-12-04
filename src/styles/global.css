@@ -222,3 +222,94 @@ select, input[type="number"] { border: 1px solid #c9d0e6; background: var(--blan
   .franja ul { gap: 6px 20px; font-size: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+/* =========================================================
+   Fase 2 · versión interactiva (rama fase2-interactiva)
+   ========================================================= */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.palabra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.palabra > span { display: inline-block; }
+
+/* Hero 3D */
+.hero-3d { position: relative; height: 260vh; background: radial-gradient(120% 80% at 70% 20%, #1b3bd1 0%, var(--azul) 35%, var(--navy) 80%); }
+.hero-3d-fijo { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
+#cielo-3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.hero-3d.listo #cielo-3d { opacity: 1; }
+.hero-3d.sin-3d .hero-3d-fijo { background: url('/img/fotoinicio1.webp') center / cover; }
+.hero-3d-texto { position: relative; z-index: 2; width: 100%; pointer-events: none; }
+.hero-3d-texto a { pointer-events: auto; }
+.hero-3d-titulo { font-size: clamp(4rem, 17vw, 15rem); line-height: .9; margin: 0 0 .15em; text-shadow: 0 10px 40px rgba(0,0,0,.35); transform-origin: left center; }
+.hero-3d-sub { max-width: 520px; font-size: clamp(1.05rem, 2.2vw, 1.3rem); }
+.hero-3d-lema { position: absolute; z-index: 1; inset: auto 0 12vh; text-align: center; font: clamp(3rem, 11vw, 10rem)/.9 var(--titulos); color: transparent; -webkit-text-stroke: 2px var(--amarillo); opacity: 0; margin: 0; text-transform: uppercase; pointer-events: none; }
+.hero-3d-scroll { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; opacity: .75; animation: flotar 2s ease-in-out infinite; margin: 0; }
+@keyframes flotar { 50% { transform: translate(-50%, 6px); } }
+.sin-movimiento .hero-3d { height: 100vh; }
+.sin-movimiento .hero-3d-lema, .sin-movimiento .hero-3d-scroll { display: none; }
+
+/* Marquesina */
+.marquesina { background: var(--amarillo); color: var(--navy); overflow: hidden; padding: 18px 0; transform: rotate(-1.5deg) scale(1.02); margin: -10px 0; position: relative; z-index: 3; }
+.marquesina-pista { display: flex; width: max-content; font: clamp(1.6rem, 4vw, 3rem) var(--titulos); white-space: nowrap; }
+.marquesina-pista span { padding: 0 28px; }
+.marquesina-pista b { color: var(--azul); font-weight: 400; margin-left: 28px; }
+
+/* Historia v2 */
+.historia-v2-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+.historia-v2-foto { border-radius: var(--radio); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px rgba(0,0,0,.4); }
+.historia-v2-foto img { width: 100%; height: 120%; object-fit: cover; margin-top: -10%; }
+.texto-gigante { font: clamp(1.7rem, 3.6vw, 3rem)/1.15 var(--titulos); color: var(--blanco); margin-bottom: 1.2em; }
+.texto-enorme { font-size: clamp(2.6rem, 8vw, 6.5rem); }
+
+/* Colección horizontal */
+.horizontal { padding: clamp(56px, 8vw, 90px) 0; overflow: hidden; }
+.horizontal-cabecera { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
+.horizontal-cabecera h2 { color: var(--navy); font-size: clamp(2.2rem, 6vw, 4.5rem); margin: 0; }
+.horizontal-contador { font: clamp(1.5rem, 3vw, 2.4rem) var(--titulos); color: var(--navy); margin: 0; }
+.horizontal-contador span { color: var(--azul); }
+.horizontal-pista { display: flex; gap: 26px; padding: 10px 20px 30px max(20px, calc((100vw - var(--ancho)) / 2 + 20px)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.horizontal.activo .horizontal-pista { overflow: visible; }
+.horizontal-pista::-webkit-scrollbar { display: none; }
+.horizontal-pista .tarjeta { flex: 0 0 clamp(260px, 30vw, 380px); scroll-snap-align: start; }
+.horizontal.activo { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.horizontal-fin { flex: 0 0 clamp(220px, 24vw, 320px); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; border: 3px dashed var(--navy); border-radius: var(--radio); color: var(--navy); text-decoration: none; font: 1.8rem var(--titulos); text-align: center; padding: 20px; }
+.horizontal-fin span { font-size: 3rem; transition: transform .3s; }
+.horizontal-fin:hover span { transform: translateX(10px); }
+
+/* Pasos con ruta */
+.pasos-v2 { background: var(--navy); }
+.pasos-v2-zona { position: relative; margin-top: 30px; }
+.ruta { width: 100%; height: 160px; display: block; overflow: visible; }
+.pasos-oscuro li { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); box-shadow: none; backdrop-filter: blur(4px); }
+.pasos-oscuro h3 { color: var(--blanco); }
+.pasos-oscuro p { color: var(--texto-suave); }
+.pasos-oscuro li::before { background: var(--amarillo); color: var(--navy); }
+.sin-movimiento .ruta-avion { display: none; }
+
+/* Prenda girable */
+.girable { perspective: 1200px; position: relative; cursor: grab; touch-action: pan-y; user-select: none; }
+.girable.arrastrando { cursor: grabbing; }
+.girable-interior { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.girable-cara { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; -webkit-user-drag: none; }
+.girable-trasera { transform: rotateY(180deg); }
+.girable-boton { position: absolute; right: 12px; bottom: 12px; z-index: 2; background: var(--navy); color: var(--blanco); border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+
+/* Cursor avión */
+.cursor-propio, .cursor-propio a, .cursor-propio button { cursor: none; }
+.cursor-propio .girable { cursor: none; }
+.cursor-propio select, .cursor-propio input { cursor: auto; }
+.cursor-avion { position: fixed; left: -14px; top: -14px; width: 28px; height: 28px; z-index: 3000; pointer-events: none; opacity: 0; transition: opacity .2s, width .2s, height .2s, left .2s, top .2s; }
+.cursor-avion.visible { opacity: 1; }
+.cursor-avion svg { width: 100%; height: 100%; fill: var(--amarillo); stroke: var(--navy); stroke-width: 1.2; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.cursor-avion.grande { width: 44px; height: 44px; left: -22px; top: -22px; }
+
+@media (max-width: 900px) {
+  .historia-v2-grid { grid-template-columns: 1fr; }
+  .historia-v2-foto { aspect-ratio: 4 / 3; }
+  .hero-3d { height: 200vh; }
+  .hero-3d-fijo { align-items: flex-end; padding-bottom: 14vh; }
+  .ruta { height: 90px; }
+  .horizontal-pista .tarjeta { flex-basis: 72vw; }
+}
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

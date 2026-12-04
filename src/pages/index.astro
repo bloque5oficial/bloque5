@@ -3,74 +3,89 @@ import Base from '../layouts/Base.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
 import { PRODUCTOS } from '../data/productos';
 import { SITIO } from '../data/sitio';
-const destacados = PRODUCTOS.filter(p => p.destacado);
+const lema = ['EMBRACE THE RISK', 'READY FOR DEPARTURE', '¿VUELAS?', 'BLOQUE 5'];
 ---
 <Base titulo="Bloque 5 · Ropa inspirada en la aviación" descripcion="Bloque 5: camisetas y sudaderas inspiradas en la aviación. Descubre la marca que acerca tu pasión por volar al día a día.">
-  <link slot="head" rel="preload" as="image" href="/img/fotoinicio1.webp">
 
-  <section class="hero">
-    <div class="contenedor hero-in">
-      <p class="antetitulo">{SITIO.lema}</p>
-      <h1>¿Vuelas? <span>✈️</span></h1>
-      <p>La marca de ropa que acerca tu pasión por la aviación al día a día.</p>
-      <div class="hero-botones">
-        <a href="/productos" class="btn btn-amarillo">Ver la colección</a>
-        <a href="/novedades" class="btn btn-borde">Nuestra historia</a>
+  <!-- 1. Hero: el avión despega con el scroll -->
+  <section class="hero-3d" aria-label="Bienvenida">
+    <div class="hero-3d-fijo">
+      <canvas id="cielo-3d" aria-hidden="true"></canvas>
+      <div class="hero-3d-texto contenedor">
+        <p class="antetitulo">Bloque 5 · ropa para pilotos de corazón</p>
+        <h1 class="hero-3d-titulo">¿Vuelas?</h1>
+        <p class="hero-3d-sub">La marca de ropa que acerca tu pasión por la aviación al día a día.</p>
+        <div class="hero-botones hero-3d-sub">
+          <a href="#coleccion" class="btn btn-amarillo">Ver la colección</a>
+          <a href="/novedades" class="btn btn-borde">Nuestra historia</a>
+        </div>
       </div>
+      <p class="hero-3d-lema" aria-hidden="true">Embrace<br>the risk</p>
+      <p class="hero-3d-scroll" aria-hidden="true">Desliza para despegar ↓</p>
     </div>
   </section>
 
-  <div class="franja">
-    <ul>
-      <li>✈️ Diseños inspirados en la aviación</li>
-      <li>💬 Pide por WhatsApp o correo</li>
-      <li>🤝 Pago por Bizum o transferencia</li>
-    </ul>
+  <!-- 2. Marquesina -->
+  <div class="marquesina" aria-hidden="true">
+    <div class="marquesina-pista">
+      {[0, 1].map(() => lema.map(t => <span>{t} <b>✈</b></span>))}
+    </div>
   </div>
 
-  <section class="seccion seccion-clara">
-    <div class="contenedor">
-      <p class="antetitulo centrado">La colección</p>
-      <h2 class="centrado">Listos para despegar</h2>
-      <p class="intro centrado">Camisetas y sudaderas para llevar la aviación contigo, en la base o en la ciudad.</p>
-      <div class="rejilla">
-        {destacados.map(p => <TarjetaProducto producto={p} />)}
+  <!-- 3. Historia con texto que se ilumina -->
+  <section class="seccion historia-v2">
+    <div class="contenedor historia-v2-grid">
+      <div class="historia-v2-foto">
+        <img data-parallax src="/img/novedad2.webp" alt="Jorge y María junto a un avión de caza en la base aérea" width="1200" height="900" loading="lazy">
       </div>
-      <p class="centrado" style="margin-top:36px"><a href="/productos" class="btn btn-navy">Ver toda la tienda</a></p>
-    </div>
-  </section>
-
-  <section class="seccion">
-    <div class="contenedor historia">
-      <img src="/img/novedad2.webp" alt="Jorge y María junto a un avión de caza en la base aérea" width="1200" height="900" loading="lazy">
       <div>
         <p class="antetitulo">Nuestra historia</p>
-        <h2>500 km y una pasión compartida</h2>
-        <p>Jorge, piloto de Eurofighter en la base aérea de Morón. María, biotecnóloga en una empresa de Inteligencia Artificial en Madrid.</p>
-        <blockquote>“Pero eh, ¿y si compartimos lo que nos separa?”</blockquote>
-        <p>Así nace Bloque 5: para llevar la aviación en todas sus formas al mundo.</p>
-        <a href="/novedades" class="btn btn-borde">Leer la historia completa</a>
+        <p class="texto-gigante" data-iluminar>Un piloto de Eurofighter. Una biotecnóloga. 500 kilómetros de distancia. Y una pregunta: ¿y si compartimos lo que nos separa?</p>
+        <a href="/novedades" class="btn btn-borde" data-revelar>Leer la historia completa</a>
       </div>
     </div>
   </section>
 
-  <section class="seccion seccion-clara">
-    <div class="contenedor">
-      <p class="antetitulo centrado">Cómo comprar</p>
-      <h2 class="centrado">Tres pasos y listo</h2>
-      <ol class="pasos">
-        <li><h3>Elige</h3><p>Añade a tu selección los productos, tallas y cantidades que quieras.</p></li>
-        <li><h3>Envía</h3><p>Mándanos tu selección por WhatsApp o correo con un solo clic.</p></li>
-        <li><h3>Recibe</h3><p>Te confirmamos stock y envío, pagas por Bizum o transferencia y te lo enviamos.</p></li>
-      </ol>
+  <!-- 4. Colección en horizontal -->
+  <section class="horizontal seccion-clara" id="coleccion" aria-labelledby="t-coleccion">
+    <div class="horizontal-cabecera contenedor">
+      <div>
+        <p class="antetitulo">La colección</p>
+        <h2 id="t-coleccion" data-titular>Listos para despegar</h2>
+      </div>
+      <p class="horizontal-contador" aria-hidden="true"><span>01</span> / {String(PRODUCTOS.length).padStart(2, '0')}</p>
+    </div>
+    <div class="horizontal-pista">
+      {PRODUCTOS.map(p => <TarjetaProducto producto={p} />)}
+      <a href="/productos" class="horizontal-fin">Ver toda la tienda <span>→</span></a>
     </div>
   </section>
 
+  <!-- 5. Cómo comprar con ruta de vuelo -->
+  <section class="seccion pasos-v2">
+    <div class="contenedor">
+      <p class="antetitulo centrado">Cómo comprar</p>
+      <h2 class="centrado" data-titular>Plan de vuelo en tres pasos</h2>
+      <div class="pasos-v2-zona">
+        <svg class="ruta" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M20 160 C 220 20, 380 20, 500 100 S 800 190, 980 40" fill="none" stroke="#ffcc00" stroke-width="3" stroke-linecap="round" />
+          <g class="ruta-avion"><path d="M0 -14 L3 -4 L14 6 L14 9 L3 6 L2 13 L5 16 L5 18 L0 16 L-5 18 L-5 16 L-2 13 L-3 6 L-14 9 L-14 6 L-3 -4 Z" fill="#fff" /></g>
+        </svg>
+        <ol class="pasos pasos-oscuro">
+          <li data-revelar><h3>Elige</h3><p>Añade a tu selección los productos, tallas y cantidades que quieras.</p></li>
+          <li data-revelar><h3>Envía</h3><p>Mándanos tu selección por WhatsApp o correo con un solo clic.</p></li>
+          <li data-revelar><h3>Aterriza</h3><p>Te confirmamos stock y envío, pagas por Bizum o transferencia y te llega a casa.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Comunidad -->
   <section class="seccion banda">
     <div class="contenedor">
       <p class="antetitulo">Comunidad</p>
-      <h2>Únete a la tripulación</h2>
-      <p>Novedades, lanzamientos y mucha aviación en nuestro Instagram.</p>
+      <h2 class="texto-enorme" data-titular>Únete a la tripulación</h2>
+      <p data-revelar>Novedades, lanzamientos y mucha aviación en nuestro Instagram.</p>
       <a href={`https://instagram.com/${SITIO.instagram}`} class="btn btn-amarillo" target="_blank" rel="noopener">Seguir a @{SITIO.instagram}</a>
     </div>
   </section>

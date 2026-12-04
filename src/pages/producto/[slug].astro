@@ -27,8 +27,12 @@ const datosEstructurados = {
       <p class="migas"><a href="/productos">Tienda</a> › <a href={`/productos#${p.tipo === 'Camiseta' ? 'camisetas' : 'sudaderas'}`}>{p.tipo}s</a> › {p.nombre}</p>
       <div class="ficha" data-producto-id={p.id}>
         <div class="galeria">
-          <div class="galeria-principal">
-            <img id="foto-principal" src={p.imagenes[0]} alt={`${p.nombre}, foto 1`} width="900" height="900">
+          <div class="galeria-principal girable" title="Arrastra para girar la prenda">
+            <div class="girable-interior">
+              <img id="foto-principal" class="girable-cara" src={p.imagenes[0]} alt={`${p.nombre}, foto 1`} width="900" height="900" style={`view-transition-name: foto-${p.id}`}>
+              {p.imagenes[1] && <img class="girable-cara girable-trasera" src={p.imagenes[1]} alt={`${p.nombre}, vista trasera`} width="900" height="900">}
+            </div>
+            {p.imagenes[1] && <button type="button" class="girable-boton" aria-label="Girar la prenda">↻ Girar</button>}
           </div>
           <div class="miniaturas">
             {p.imagenes.map((img, i) => (

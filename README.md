@@ -21,6 +21,8 @@ npm run build    # genera la web en dist/
 | Plantilla común (cabecera, pie, carrito) | `src/layouts/Base.astro`, `src/components/` |
 | Carrito (WhatsApp/correo, sin pago online) | `src/components/CarritoPanel.astro`, `src/scripts/carrito.js` |
 | Estilos | `src/styles/global.css` |
+| Animaciones y scroll (GSAP, Lenis) | `src/scripts/movimiento.js` |
+| Avión 3D del inicio (three.js) | `src/scripts/avion3d.js` |
 | Imágenes, iconos, robots | `public/` (imágenes en WebP, < 300 KB) |
 
 ## Cloudflare Pages
