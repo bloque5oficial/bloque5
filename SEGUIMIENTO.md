@@ -3,26 +3,39 @@
 Documento compartido entre **Claude Code** y **Codex (OpenAI)**. Ambos trabajan sobre esta misma carpeta.
 Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado) antes de terminar la sesión.
 
-## Estado actual (2026-12-04)
-- Web estática (HTML + CSS + JS, sin build) en `bloque5.com`, repo `bloque5oficial/bloque5`, rama `main`.
-- Páginas: `index.html`, `productos.html`, `novedades.html`, `contacto.html` + legales `aviso-legal.html`, `privacidad.html`, `envios-devoluciones.html`.
-- Carrito de "solicitud" (`carrito.js`): sin pago online; envía pedido por WhatsApp o correo.
-- Imágenes optimizadas en `img/` (WebP). Las originales de la raíz ya no se usan.
-- **Fase 0 terminada en local, pendiente de revisión y commit de Jorge.**
-- Siguiente: Fase 1 (migración a Astro + rediseño). Ver `PLAN_MEJORAS.md`.
+## Estado actual (2026-12-05)
+- Web publicada (`main`): versión Fase 0, HTML estático.
+- **Fase 1 (Astro + rediseño) lista en la rama `fase1-astro`**, pendiente de:
+  1. Que Jorge configure Cloudflare Pages: build command `npm run build`, output `dist`, variable `NODE_VERSION=22`.
+  2. Fusionar `fase1-astro` en `main` (lo hace Claude en cuanto esté configurado).
+- Tras la fusión, en la carpeta local: `git pull` y `npm install`. Estructura del proyecto: ver `README.md`.
+- Sin pago online (decisión de Jorge): carrito por WhatsApp/correo.
+- Plan: `PLAN_MEJORAS.md`.
 
 ## Trabajo en curso
 | Agente | Tarea | Archivos | Estado |
 |---|---|---|---|
-| Claude | Auditoría + plan de mejoras | `PLAN_MEJORAS.md` | Hecho (Jorge eligió: Fase 0 ya, Astro después) |
-| Claude | Fase 0: móvil, WebP, footer + legales, SEO, carrito en todas las páginas | ver registro | Hecho, pendiente de revisión de Jorge |
+| Claude | Fase 0 | HTML estático | Hecho y publicado (`ca4ab9a`) |
+| Claude | Fase 1: migración a Astro + rediseño | todo el repo (rama `fase1-astro`) | **En curso** – Codex: no tocar `main` ni la web hasta la fusión |
 
 ## Pendientes para Jorge
-- Rellenar los campos marcados en amarillo `[...]` en `aviso-legal.html`, `privacidad.html` y `envios-devoluciones.html` (titular, NIF, domicilio, condiciones de envío).
-- Revisar en local y hacer commit + push.
-- Opcional tras comprobar la web publicada: borrar las imágenes originales de la raíz (`*.png`, `*.JPG`, `*.jpg` de producto, `fotoinicio1.JPG`, `novedad1.JPG`, `novedad2.JPG`, `logotext.png`).
+- Configurar Cloudflare Pages (ver arriba).
+- Rellenar los campos `[...]` de `src/pages/aviso-legal.astro`, `privacidad.astro` y `envios-devoluciones.astro` (titular, NIF, domicilio, condiciones de envío).
+- Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-05 · Claude Code · Fase 1 (rama `fase1-astro`)
+- **Migración a Astro 7** (`package.json`, `astro.config.mjs` con `build.format: 'file'` para conservar las URLs `.html`). Estáticos movidos a `public/` (`icons/`, `img/`, `robots.txt`, `site.webmanifest`).
+- **Componentes**: `Base.astro` (head con SEO/Open Graph, cabecera, pie, carrito), `Cabecera`, `Pie`, `TarjetaProducto`, `CarritoPanel`.
+- **Catálogo centralizado** en `src/data/productos.ts`; datos de marca en `src/data/sitio.ts`.
+- **Rediseño**: nueva home (hero "¿Vuelas?", franja de ventajas, colección destacada, historia, cómo comprar en 3 pasos, banda de Instagram); cabecera fija blanca con menú; tienda por categorías (camisetas/sudaderas); contacto con tarjetas (WhatsApp, Instagram, correo); página 404.
+- **Fichas de producto** nuevas: `/producto/<slug>` con galería, talla, cantidad, info de compra, relacionados y datos estructurados `Product` (schema.org).
+- **Carrito disponible en todas las páginas** (panel lateral), mismo almacenamiento `bloque5_carrito_v1` (los carritos guardados se conservan); se sincroniza entre pestañas.
+- **Historia** en Markdown: `src/content/historias/nuestra-historia.md`.
+- `sitemap.xml` generado automáticamente con todas las páginas y productos.
+- Eliminados: HTML/CSS/JS antiguos de la raíz e imágenes originales pesadas (siguen en el historial de git).
+- **Pruebas**: `npm run build` OK (13 páginas). Chrome headless móvil 390 px y escritorio 1366 px: sin errores ni recursos rotos; añadir desde ficha, contador y panel en otras páginas funcionan.
+
 ### 2026-12-05 · Claude Code
 - Decisión de Jorge: **no habrá pago online**; el carrito sigue terminando en WhatsApp/correo. Actualizado `PLAN_MEJORAS.md` (Fase 2).
 - Jorge aprueba la Fase 0: commit y push a `main`.

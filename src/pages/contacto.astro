@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO } from '../data/sitio';
+---
+<Base titulo="Contacto · Bloque 5" descripcion="Contacta con Bloque 5 por WhatsApp, Instagram o correo para consultas sobre camisetas, sudaderas, tallas y envíos.">
+  <section class="seccion seccion-clara">
+    <div class="contenedor">
+      <p class="antetitulo centrado">Contacto</p>
+      <h1 class="centrado" style="color:var(--navy)">Hablemos</h1>
+      <p class="intro centrado">¿Dudas con una talla, un pedido o una colaboración? Escríbenos por donde prefieras.</p>
+      <div class="contacto-tarjetas">
+        <a href={`https://wa.me/${SITIO.whatsapp}`} target="_blank" rel="noopener"><span class="contacto-icono">💬</span><strong>WhatsApp</strong>Respuesta rápida</a>
+        <a href={`https://instagram.com/${SITIO.instagram}`} target="_blank" rel="noopener"><span class="contacto-icono">📷</span><strong>Instagram</strong>@{SITIO.instagram}</a>
+        <a href={`mailto:${SITIO.email}`}><span class="contacto-icono">✉️</span><strong>Correo</strong>{SITIO.email}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,29 @@
+---
+import { SITIO } from '../data/sitio';
+---
+<footer class="pie">
+  <div class="pie-grid">
+    <div>
+      <p class="pie-marca">Bloque 5</p>
+      <p>Ropa inspirada en la aviación.<br>{SITIO.lema}. ✈️</p>
+    </div>
+    <div>
+      <p class="pie-titulo">Tienda</p>
+      <p><a href="/productos">Todos los productos</a></p>
+      <p><a href="/productos#camisetas">Camisetas</a></p>
+      <p><a href="/productos#sudaderas">Sudaderas</a></p>
+    </div>
+    <div>
+      <p class="pie-titulo">Contacto</p>
+      <p><a href={`https://instagram.com/${SITIO.instagram}`} target="_blank" rel="noopener">Instagram @{SITIO.instagram}</a></p>
+      <p><a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></p>
+    </div>
+    <div>
+      <p class="pie-titulo">Información</p>
+      <p><a href="/envios-devoluciones">Envíos y devoluciones</a></p>
+      <p><a href="/aviso-legal">Aviso legal</a></p>
+      <p><a href="/privacidad">Privacidad y cookies</a></p>
+    </div>
+  </div>
+  <p class="pie-copy">© {new Date().getFullYear()} Bloque 5</p>
+</footer>

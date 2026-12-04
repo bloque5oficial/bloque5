@@ -1,0 +1,29 @@
+---
+import type { Producto } from '../data/productos';
+import { precioTexto } from '../data/productos';
+interface Props { producto: Producto; compra?: boolean }
+const { producto: p, compra = true } = Astro.props;
+const url = `/producto/${p.slug}`;
+---
+<article class="tarjeta" data-producto-id={p.id}>
+  <a href={url} class="tarjeta-foto" aria-label={`Ver ${p.nombre}`}>
+    <img src={p.imagenes[0]} alt={`${p.nombre}, vista frontal`} width="900" height="900" loading="lazy">
+    {p.imagenes[1] && <img class="tarjeta-foto-2" src={p.imagenes[1]} alt="" width="900" height="900" loading="lazy">}
+  </a>
+  <div class="tarjeta-info">
+    <p class="tarjeta-tipo">{p.tipo} · {p.color}</p>
+    <h3><a href={url}>{p.nombre}</a></h3>
+    <p class="tarjeta-precio">{precioTexto(p.precio)}</p>
+    {compra && (
+      <div class="compra-rapida">
+        <label class="sr-only" for={`talla-${p.id}`}>Talla de {p.nombre}</label>
+        <select id={`talla-${p.id}`} class="talla-producto">
+          <option value="">Talla</option>
+          {p.tallas.map(t => <option value={t}>{t}</option>)}
+        </select>
+        <input class="cantidad-producto" type="hidden" value="1">
+        <button type="button" class="btn-anadir">Añadir</button>
+      </div>
+    )}
+  </div>
+</article>

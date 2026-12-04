@@ -27,7 +27,7 @@
 4. Títulos, descriptions y Open Graph por página; `sitemap.xml` y `robots.txt`.
 5. Carrito visible en todas las páginas; corregir errores menores.
 
-### Fase 1 · Rediseño de marca (1–2 semanas)
+### Fase 1 · Rediseño de marca (1–2 semanas) ✅ Hecho 2026-12-05 en rama `fase1-astro` (pendiente de configurar Cloudflare y fusionar)
 1. Migración a Astro con componentes (header, footer, tarjeta de producto).
 2. Nueva home: hero con producto, "Nuestra historia", colecciones, Instagram/UGC, CTA claro.
 3. Ficha de producto individual (galería, guía de tallas, envío, relacionados).

@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import { PRODUCTOS, precioTexto, type Producto } from '../../data/productos';
+import { SITIO } from '../../data/sitio';
+
+export function getStaticPaths() {
+  return PRODUCTOS.map(p => ({ params: { slug: p.slug }, props: { producto: p } }));
+}
+const { producto: p } = Astro.props as { producto: Producto };
+const relacionados = PRODUCTOS.filter(x => x.id !== p.id && x.tipo === p.tipo).concat(PRODUCTOS.filter(x => x.tipo !== p.tipo)).slice(0, 3);
+const datosEstructurados = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.nombre,
+  description: p.descripcion,
+  image: p.imagenes.map(i => new URL(i, SITIO.url).href),
+  brand: { '@type': 'Brand', name: 'Bloque 5' },
+  color: p.color,
+  offers: { '@type': 'Offer', price: p.precio.toFixed(2), priceCurrency: 'EUR', url: `${SITIO.url}/producto/${p.slug}` },
+};
+---
+<Base titulo={`${p.nombre} · Bloque 5`} descripcion={`${p.descripcion} ${precioTexto(p.precio)}. Tallas ${p.tallas.join(', ')}.`} imagen={p.imagenes[0]} tipoOg="product">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
+  <section class="seccion seccion-clara">
+    <div class="contenedor">
+      <p class="migas"><a href="/productos">Tienda</a> › <a href={`/productos#${p.tipo === 'Camiseta' ? 'camisetas' : 'sudaderas'}`}>{p.tipo}s</a> › {p.nombre}</p>
+      <div class="ficha" data-producto-id={p.id}>
+        <div class="galeria">
+          <div class="galeria-principal">
+            <img id="foto-principal" src={p.imagenes[0]} alt={`${p.nombre}, foto 1`} width="900" height="900">
+          </div>
+          <div class="miniaturas">
+            {p.imagenes.map((img, i) => (
+              <button type="button" data-foto={img} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ver foto ${i + 1}`}>
+                <img src={img} alt="" width="84" height="84" loading="lazy">
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="ficha-info">
+          <p class="tarjeta-tipo">{p.tipo} · {p.color}</p>
+          <h1>{p.nombre}</h1>
+          <p class="ficha-precio">{precioTexto(p.precio)}</p>
+          <p>{p.descripcion}</p>
+          <div class="ficha-compra">
+            <label>Talla
+              <select class="talla-producto">
+                <option value="">Selecciona tu talla</option>
+                {p.tallas.map(t => <option value={t}>{t}</option>)}
+              </select>
+            </label>
+            <label>Cantidad
+              <input class="cantidad-producto" type="number" min="1" max="10" step="1" value="1" inputmode="numeric">
+            </label>
+            <button type="button" class="btn-anadir">Añadir a mi selección</button>
+          </div>
+          <div class="ficha-detalles">
+            <details open>
+              <summary>Cómo comprar</summary>
+              <p>Añade el producto a tu selección y envíanosla por WhatsApp o correo. Te confirmamos stock, gastos de envío y pago por Bizum o transferencia. No se paga en esta web.</p>
+            </details>
+            <details>
+              <summary>Tallas</summary>
+              <p>Disponible en tallas {p.tallas.join(', ')}. Si dudas entre dos tallas, escríbenos y te ayudamos.</p>
+            </details>
+            <details>
+              <summary>Envíos y devoluciones</summary>
+              <p>Consulta las condiciones en <a href="/envios-devoluciones">Envíos y devoluciones</a>.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="seccion seccion-clara" style="padding-top:0">
+    <div class="contenedor">
+      <h2 style="color:var(--navy)">También te puede gustar</h2>
+      <div class="rejilla">
+        {relacionados.map(r => <TarjetaProducto producto={r} />)}
+      </div>
+    </div>
+  </section>
+  <script>
+    const principal = document.getElementById('foto-principal') as HTMLImageElement;
+    const botones = document.querySelectorAll<HTMLButtonElement>('.miniaturas button');
+    botones.forEach((b, i) => b.addEventListener('click', () => {
+      principal.src = b.dataset.foto!;
+      principal.alt = principal.alt.replace(/foto \d+$/, `foto ${i + 1}`);
+      botones.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+  </script>
+</Base>

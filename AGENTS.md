@@ -6,3 +6,7 @@
 - Idioma del sitio y de los documentos: español.
 - No subir datos sensibles (claves, tokens). Imágenes nuevas: WebP/AVIF optimizadas (< 300 KB).
 - Commits pequeños y descriptivos; no reescribir historial de `main`.
+- La web es un proyecto **Astro** (desde la Fase 1). No crear HTML sueltos en la raíz: las páginas van en `src/pages/`, los productos en `src/data/productos.ts`. Ver `README.md`.
+- Antes de hacer commit: `npm run build` debe terminar sin errores.
+- Sin pago online (decisión de Jorge): el carrito termina en WhatsApp/correo.
+- No inventar datos legales (titular, NIF, domicilio, condiciones de envío): los campos `[...]` los rellena Jorge.

@@ -1,0 +1,26 @@
+---
+// Panel "Mi selección": disponible en todas las páginas.
+// No hay pago online (decisión de Jorge): la selección se envía por WhatsApp o correo.
+import { catalogoCarrito } from '../data/productos';
+import { SITIO } from '../data/sitio';
+const config = { catalog: catalogoCarrito(), email: SITIO.email, whatsapp: SITIO.whatsapp };
+---
+<div id="carrito-fondo" class="carrito-fondo" hidden></div>
+<aside class="carrito-panel" id="carrito-panel" role="dialog" aria-modal="true" aria-label="Tu selección" aria-hidden="true" tabindex="-1">
+  <div class="carrito-cabecera">
+    <h2>Tu selección</h2>
+    <button type="button" class="carrito-cerrar" id="cerrar-carrito" aria-label="Cerrar">×</button>
+  </div>
+  <div id="carrito-lista" class="carrito-lista"></div>
+  <div class="carrito-pie">
+    <div class="carrito-total"><span>Subtotal</span><strong id="carrito-total">0,00 €</strong></div>
+    <p class="carrito-nota">Subtotal orientativo, sin gastos de envío. Enviar la consulta no es una compra: te confirmamos stock, envío y forma de pago (Bizum o transferencia) antes de pagar nada.</p>
+    <a href="#" id="enviar-whatsapp" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+    <p class="carrito-instruccion-wa" id="instruccion-whatsapp">WhatsApp: elige el contacto de Bloque 5 antes de enviar el mensaje.</p>
+    <a href="#" id="enviar-carrito" class="btn-finalizar">Consultar por correo electrónico</a>
+    <button type="button" id="copiar-carrito" class="btn-copiar">Copiar resumen de la consulta</button>
+  </div>
+</aside>
+<div id="carrito-aviso" class="carrito-aviso" role="status" aria-live="polite"></div>
+<script type="application/json" id="carrito-config" set:html={JSON.stringify(config)} />
+<script>import '../scripts/carrito.js';</script>

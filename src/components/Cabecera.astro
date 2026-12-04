@@ -1,0 +1,23 @@
+---
+import { MENU } from '../data/sitio';
+const actual = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const activo = (href: string) => href === '/' ? actual === '/' : actual.startsWith(href) || (href === '/productos' && actual.startsWith('/producto/'));
+---
+<header class="cabecera">
+  <div class="cabecera-in">
+    <a href="/" class="cabecera-logo" aria-label="Bloque 5, ir al inicio">
+      <img src="/img/logotext.webp" alt="Bloque 5 · Embrace the risk" width="600" height="228">
+    </a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav">
+        {MENU.map(item => (
+          <li><a href={item.href} aria-current={activo(item.href) ? 'page' : undefined}>{item.texto}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <button class="nav-carrito" id="abrir-carrito" type="button" aria-label="Abrir mi selección">
+      <span aria-hidden="true">🛒</span><span class="nav-carrito-texto"> Mi selección</span>
+      <span id="carrito-contador" aria-live="polite">0</span>
+    </button>
+  </div>
+</header>

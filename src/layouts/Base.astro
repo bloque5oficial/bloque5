@@ -1,0 +1,55 @@
+---
+// Plantilla común de todas las páginas: <head>, cabecera, menú, pie y carrito.
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import CarritoPanel from '../components/CarritoPanel.astro';
+import { SITIO } from '../data/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string;
+  tipoOg?: string;
+}
+const { titulo, descripcion, imagen = '/img/og-bloque5.jpg', tipoOg = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), SITIO.url).href;
+const imagenAbs = new URL(imagen, SITIO.url).href;
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion}>
+  <link rel="canonical" href={canonical}>
+  <meta name="theme-color" content="#000c3f">
+  <meta name="google-site-verification" content="oIn0lfN1KYDZfzkro_2dKULheb4ANO6xyxAF9iWUuZM">
+  <meta property="og:type" content={tipoOg}>
+  <meta property="og:site_name" content="Bloque 5">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content={titulo}>
+  <meta property="og:description" content={descripcion}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={imagenAbs}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/favicon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <slot name="head" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <Cabecera />
+  <main id="contenido">
+    <slot />
+  </main>
+  <Pie />
+  <CarritoPanel />
+</body>
+</html>
