@@ -9,7 +9,7 @@
 - ⚖️ Sin aviso legal, privacidad, cookies, envíos/devoluciones ni footer (obligatorio en España si vendes: LSSI/RGPD/consumidores).
 - 🔎 SEO pobre: títulos genéricos, `novedades.html` tiene título "Contacto", sin meta description/Open Graph (salvo productos), sin sitemap/robots, sin datos estructurados de producto.
 - 🎨 Diseño: fuente cursiva (Solitreo) en textos largos cuesta leer; home = solo un hero, sin producto, sin historia, sin prueba social.
-- 🛒 Sin pago real: el carrito termina en WhatsApp/correo (fricción, pierde ventas).
+- 🛒 El carrito termina en WhatsApp/correo. **Decisión de Jorge (2026-12-05): se mantiene así, sin pago online.**
 - 🧱 Cabecera/menú copiados en cada HTML; carrito solo en Productos; script del carrusel inline; comentario HTML dentro del CSS.
 - 📊 Sin analítica para medir visitas y conversiones.
 
@@ -17,7 +17,7 @@
 - **Astro** (sitio estático rápido, componentes reutilizables, contenido en Markdown) + **Cloudflare Pages** (ya en uso).
 - Catálogo y blog como *content collections* (añadir un producto = añadir un archivo).
 - Módulos por carpeta para crecer: `/tienda`, `/historias`, `/comunidad`, `/eventos`, `/cuenta`…
-- Pagos: **Stripe Checkout** (vía Cloudflare Functions) o Payment Links para empezar.
+- Pagos: sin pago online por decisión de Jorge; se mantiene la consulta por WhatsApp/correo.
 
 ## Fases priorizadas
 ### Fase 0 · Arreglos rápidos (1–2 días, sin cambiar stack) ✅ Hecho 2026-12-04 (pendiente de commit)
@@ -33,15 +33,14 @@
 3. Ficha de producto individual (galería, guía de tallas, envío, relacionados).
 4. Identidad visual: mantener Racing Sans One en títulos, fuente legible en textos, paleta azul + acento amarillo.
 
-### Fase 2 · Vender de verdad (1–2 semanas)
-1. Pago online con Stripe (tarjeta, Apple/Google Pay, Bizum vía Stripe si aplica).
-2. Gestión de stock/tallas y correos de confirmación.
-3. Analítica (Cloudflare Web Analytics, sin cookies) + newsletter.
+### Fase 2 · Mejorar la venta por consulta (1 semana)
+1. Pulir el flujo de WhatsApp/correo (mensaje, confirmación, stock por talla visible).
+2. Analítica (Cloudflare Web Analytics, sin cookies) para medir consultas + newsletter.
 
 ### Fase 3 · Bloque 5 como hub
 - Historias/blog de aviación, drops limitados, comunidad, eventos, cuentas de usuario, integraciones futuras.
 
 ## Decisiones pendientes de Jorge
 - ~~¿Fase 0 o Astro directamente?~~ Decidido: Fase 0 ya, Astro después.
-- ¿Proveedor de pago preferido (Stripe, Shopify, otro)?
+- ~~¿Pago online?~~ Decidido: no, se mantiene WhatsApp/correo.
 - ¿Datos del titular para las páginas legales (nombre/NIF, dirección)?

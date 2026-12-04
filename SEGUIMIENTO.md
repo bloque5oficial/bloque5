@@ -23,6 +23,10 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional tras comprobar la web publicada: borrar las imágenes originales de la raíz (`*.png`, `*.JPG`, `*.jpg` de producto, `fotoinicio1.JPG`, `novedad1.JPG`, `novedad2.JPG`, `logotext.png`).
 
 ## Registro de cambios
+### 2026-12-05 · Claude Code
+- Decisión de Jorge: **no habrá pago online**; el carrito sigue terminando en WhatsApp/correo. Actualizado `PLAN_MEJORAS.md` (Fase 2).
+- Jorge aprueba la Fase 0: commit y push a `main`.
+
 ### 2026-12-04 · Claude Code · Fase 0
 - **Móvil:** `meta viewport` en todas las páginas; nuevo `style.css` responsive (sin padding fijo, tipografías fluidas, menú fijo arriba).
 - **Legibilidad:** texto con fuente del sistema; Racing Sans One solo en títulos. Se deja de cargar Solitreo.
