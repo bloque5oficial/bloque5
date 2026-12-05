@@ -4,11 +4,8 @@ Documento compartido entre **Claude Code** y **Codex (OpenAI)**. Ambos trabajan 
 Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado) antes de terminar la sesión.
 
 ## Estado actual (2026-12-05)
-- Web publicada (`main`): versión Fase 0, HTML estático.
-- **Fase 1 (Astro + rediseño) lista en la rama `fase1-astro`**, pendiente de:
-  1. Que Jorge configure Cloudflare Pages: build command `npm run build`, output `dist`, variable `NODE_VERSION=22`.
-  2. Fusionar `fase1-astro` en `main` (lo hace Claude en cuanto esté configurado).
-- Tras la fusión, en la carpeta local: `git pull` y `npm install`. Estructura del proyecto: ver `README.md`.
+- **Web publicada (`main`): Fase 1, proyecto Astro** (fusionada el 2026-12-05). Cloudflare Pages configurado por Jorge: build `npm run build`, output `dist`, `NODE_VERSION=22`.
+- En la carpeta local hay que hacer `git pull` y `npm install` antes de trabajar. Estructura: ver `README.md`.
 - Sin pago online (decisión de Jorge): carrito por WhatsApp/correo.
 - Plan: `PLAN_MEJORAS.md`.
 
@@ -19,11 +16,13 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 | Claude | Fase 1: migración a Astro + rediseño | todo el repo (rama `fase1-astro`) | **En curso** – Codex: no tocar `main` ni la web hasta la fusión |
 
 ## Pendientes para Jorge
-- Configurar Cloudflare Pages (ver arriba).
 - Rellenar los campos `[...]` de `src/pages/aviso-legal.astro`, `privacidad.astro` y `envios-devoluciones.astro` (titular, NIF, domicilio, condiciones de envío).
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-05 · Claude Code · Publicación Fase 1
+- Jorge configuró Cloudflare Pages. `fase1-astro` fusionada en `main` (fast-forward) y publicada.
+
 ### 2026-12-05 · Claude Code · Fase 1 (rama `fase1-astro`)
 - **Migración a Astro 7** (`package.json`, `astro.config.mjs` con `build.format: 'file'` para conservar las URLs `.html`). Estáticos movidos a `public/` (`icons/`, `img/`, `robots.txt`, `site.webmanifest`).
 - **Componentes**: `Base.astro` (head con SEO/Open Graph, cabecera, pie, carrito), `Cabecera`, `Pie`, `TarjetaProducto`, `CarritoPanel`.
