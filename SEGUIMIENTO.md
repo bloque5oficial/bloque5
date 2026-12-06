@@ -22,6 +22,12 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-06 · Claude Code · Eurofighter más realista (rama `fase2-interactiva`)
+- Comentarios de Jorge: el fuselaje parecía un lápiz, los motores iban separados, debían ser dos tomas de aire integradas y la cola no debía acabar tan cuadrada.
+- `src/scripts/avion3d.js`: fuselaje nuevo "esculpido" por secciones (tabla `ESTACIONES`: semiancho, alturas, cuadratura y caída del morro), estrecho en morro y cabina y ancho y plano en la zona de tomas y motores (proporciones del Typhoon real: 15,96 m × 10,95 m).
+- Dos tomas de aire ventrales con divisor central y labio inferior, integradas en la panza bajo la cabina. Motores dentro del fuselaje: solo asoman dos toberas juntas.
+- Deriva con punta redondeada e inclinada hacia atrás. Envergadura ajustada a la proporción real. Cabina hundida en el fuselaje. Canards a los lados de las tomas.
+
 ### 2026-12-06 · Claude Code · Web publicada
 - Petición de Jorge: la franja amarilla ya no lleva emojis delante de cada frase; ahora hay aviones azules (carácter ✈ en modo texto, como en la marquesina del prototipo) entre las frases. `src/pages/index.astro` (`.franja-sep`) y `src/styles/global.css`. En móvil las frases se apilan con el avión entre ellas.
 

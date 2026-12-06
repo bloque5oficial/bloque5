@@ -4,143 +4,184 @@ import * as THREE from 'three';
 
 const AZUL = 0x0c2392, NAVY = 0x000c3f, AMARILLO = 0xffcc00;
 
-// Caza genérico inspirado en el Eurofighter: ala delta recortada con pods en las puntas,
-// canards detrás de la cabina, toma de aire ventral ("sonrisa"), dos motores y una sola deriva.
-// Ejes: morro hacia -Z, cola hacia +Z, Y hacia arriba, X hacia la derecha.
+// Caza genérico inspirado en el Eurofighter Typhoon (15,96 m de largo, 10,95 m de envergadura).
+// Fuselaje "esculpido" por secciones: morro afilado, cabina estrecha y una panza ancha y plana
+// donde van dos tomas de aire ventrales y los dos motores, integrados dentro del fuselaje.
+// Ejes: morro hacia -Z, cola hacia +Z, Y hacia arriba, X hacia la derecha. 1 unidad ≈ 3,4 m.
+const lerp = (a, b, t) => a + (b - a) * t;
+const suave = t => t * t * (3 - 2 * t);
+
+// Sección del fuselaje en cada punto z: semiancho, altura superior, altura inferior y "cuadratura"
+const ESTACIONES = [
+  //   z     semiancho  arriba  abajo  forma  centro (el morro cae ligeramente)
+  [-2.45, 0.004, 0.004, -0.004, 2.0, -0.09],
+  [-2.25, 0.075, 0.07, -0.07, 2.0, -0.08],
+  [-2.0, 0.135, 0.125, -0.12, 2.1, -0.06],
+  [-1.75, 0.175, 0.17, -0.15, 2.2, -0.035],
+  [-1.45, 0.2, 0.21, -0.17, 2.4, -0.01],   // cabina
+  [-1.17, 0.23, 0.22, -0.2, 2.6, 0],
+  [-1.04, 0.3, 0.22, -0.24, 3.0, 0],
+  [-1.0, 0.33, 0.22, -0.45, 4.0, 0],       // bocas de las tomas de aire (escalón hacia delante)
+  [-0.6, 0.4, 0.23, -0.47, 4.2, 0],
+  [0.0, 0.44, 0.24, -0.44, 3.6, 0],        // zona de motores, la más ancha
+  [0.9, 0.44, 0.22, -0.38, 3.2, 0],
+  [1.6, 0.4, 0.19, -0.3, 2.9, 0],
+  [2.05, 0.34, 0.15, -0.23, 2.6, 0],
+  [2.22, 0.31, 0.13, -0.2, 2.5, 0],
+];
+function seccion(z) {
+  let i = 0;
+  while (i < ESTACIONES.length - 2 && z > ESTACIONES[i + 1][0]) i++;
+  const A = ESTACIONES[i], B = ESTACIONES[i + 1];
+  const t = suave(Math.min(1, Math.max(0, (z - A[0]) / (B[0] - A[0]))));
+  return [1, 2, 3, 4, 5].map(k => lerp(A[k], B[k], t));
+}
+function geometriaFuselaje() {
+  const N = 90, M = 48, z0 = ESTACIONES[0][0], z1 = ESTACIONES[ESTACIONES.length - 1][0];
+  const pos = [], idx = [];
+  for (let i = 0; i <= N; i++) {
+    const z = lerp(z0, z1, i / N);
+    const [w, arriba, abajo, n, cy] = seccion(z);
+    for (let j = 0; j <= M; j++) {
+      const th = (j / M) * Math.PI * 2;
+      const c = Math.cos(th), s = Math.sin(th);
+      const e = 2 / n;
+      const x = w * Math.sign(c) * Math.pow(Math.abs(c), e);
+      const y = (s >= 0 ? arriba : -abajo) * Math.sign(s) * Math.pow(Math.abs(s), s >= 0 ? 2 / 2.2 : e);
+      pos.push(x, y + cy, z);
+    }
+  }
+  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+    const a = i * (M + 1) + j, b = a + M + 1;
+    idx.push(a, a + 1, b, b, a + 1, b + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
 export function crearAvion() {
   const avion = new THREE.Group();
-  const gris = new THREE.MeshStandardMaterial({ color: 0x9ea7b3, metalness: 0.35, roughness: 0.5 });
-  const grisOsc = new THREE.MeshStandardMaterial({ color: 0x6f7886, metalness: 0.35, roughness: 0.55 });
-  const radomo = new THREE.MeshStandardMaterial({ color: 0x8a929d, metalness: 0.2, roughness: 0.65 });
-  const negro = new THREE.MeshStandardMaterial({ color: 0x07090f, metalness: 0.2, roughness: 0.9 });
-  const tobera = new THREE.MeshStandardMaterial({ color: 0x3b3f47, metalness: 0.8, roughness: 0.35, side: THREE.DoubleSide });
+  const gris = new THREE.MeshStandardMaterial({ color: 0x9ea7b3, metalness: 0.3, roughness: 0.5, side: THREE.DoubleSide });
+  const grisOsc = new THREE.MeshStandardMaterial({ color: 0x737c8a, metalness: 0.35, roughness: 0.55 });
+  const radomo = new THREE.MeshStandardMaterial({ color: 0x858d98, metalness: 0.2, roughness: 0.65 });
+  const negro = new THREE.MeshStandardMaterial({ color: 0x05070c, metalness: 0.1, roughness: 0.95, side: THREE.DoubleSide });
+  const tobera = new THREE.MeshStandardMaterial({ color: 0x4a4e57, metalness: 0.85, roughness: 0.3, side: THREE.DoubleSide });
   const cristal = new THREE.MeshStandardMaterial({ color: 0x1c2a4a, metalness: 0.95, roughness: 0.06, emissive: 0x24368c, emissiveIntensity: 0.25 });
 
-  const torno = (perfil, mat, segs = 40) => {
+  const torno = (perfil, mat, segs = 32) => {
     const g = new THREE.LatheGeometry(perfil.map(([r, z]) => new THREE.Vector2(Math.max(r, 0.0005), z)), segs);
-    g.rotateX(Math.PI / 2);           // eje Y del perfil → eje Z
+    g.rotateX(Math.PI / 2);
     return new THREE.Mesh(g, mat);
   };
-  const lamina = (puntos, grosor, mat) => {   // forma en planta (x, z) extruida con poco grosor
+  const lamina = (puntos, grosor, mat) => {
     const sh = new THREE.Shape(puntos.map(([x, z]) => new THREE.Vector2(x, z)));
-    const g = new THREE.ExtrudeGeometry(sh, { depth: grosor, bevelEnabled: true, bevelThickness: grosor * 0.4, bevelSize: 0.015, bevelSegments: 2, curveSegments: 4 });
+    const g = new THREE.ExtrudeGeometry(sh, { depth: grosor, bevelEnabled: true, bevelThickness: grosor * 0.4, bevelSize: 0.015, bevelSegments: 2, curveSegments: 6 });
     g.translate(0, 0, -grosor / 2);
-    g.rotateX(Math.PI / 2);           // plano XY → plano XZ (y de la forma pasa a z)
+    g.rotateX(Math.PI / 2);
     return new THREE.Mesh(g, mat);
   };
 
-  // --- Fuselaje: morro largo y afilado, se ensancha hacia los motores ---
-  const perfil = [];
-  const L = 4.6, z0 = -2.45;
-  for (let i = 0; i <= 40; i++) {
-    const t = i / 40;
-    let r;
-    if (t < 0.24) r = 0.24 * Math.pow(Math.sin((t / 0.24) * Math.PI / 2), 0.85);   // radomo ojival
-    else if (t < 0.55) r = 0.24 + (t - 0.24) * 0.12;
-    else if (t < 0.93) r = 0.277;
-    else r = 0.277 - (t - 0.93) * 0.6;
-    perfil.push([r, z0 + t * L]);
-  }
-  const fus = torno(perfil, gris);
-  fus.scale.set(1.25, 0.92, 1);
-  avion.add(fus);
-  const punta = torno([[0.0005, z0 - 0.01], [0.075, z0 + 0.22], [0.11, z0 + 0.42]], radomo);
-  punta.scale.set(1.25, 0.92, 1);
+  // --- Fuselaje esculpido ---
+  avion.add(new THREE.Mesh(geometriaFuselaje(), gris));
+  // Radomo (punta del morro) en un gris algo más oscuro
+  const punta = torno([[0.0005, -2.46], [0.05, -2.32], [0.09, -2.15]], radomo, 32);
+  punta.scale.set(1, 0.92, 1);
+  punta.position.y = -0.08;
   avion.add(punta);
 
-  // Góndolas de los motores (parte trasera más ancha y plana)
-  for (const x of [-0.17, 0.17]) {
-    const g = torno([[0.14, 0.2], [0.2, 0.7], [0.2, 1.9], [0.17, 2.15]], gris, 28);
-    g.position.set(x, -0.07, 0);
-    avion.add(g);
-  }
-
-  // Lomo dorsal desde la cabina hasta la deriva
-  const lomo = torno([[0.0005, -1.2], [0.1, -0.9], [0.12, 0.6], [0.09, 1.5], [0.0005, 2.0]], gris, 24);
-  lomo.scale.set(1.1, 1, 1);
-  lomo.position.y = 0.17;
+  // Lomo dorsal suave detrás de la cabina
+  const lomo = torno([[0.0005, -1.05], [0.07, -0.8], [0.09, 0.4], [0.07, 1.4], [0.0005, 1.95]], gris, 24);
+  lomo.scale.set(1.3, 1, 1);
+  lomo.position.y = 0.2;
   avion.add(lomo);
 
   // Cabina de burbuja
-  const cab = new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), cristal);
-  cab.scale.set(1, 1.05, 3.4);
-  cab.position.set(0, 0.17, -1.4);
+  const cab = new THREE.Mesh(new THREE.SphereGeometry(0.15, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), cristal);
+  cab.scale.set(1.05, 1.25, 3.3);
+  cab.position.set(0, 0.14, -1.45);   // hundida en el fuselaje para que no flote
   avion.add(cab);
 
-  // Toma de aire ventral rectangular con labio inferior ("sonrisa")
-  const toma = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.22, 1.9), gris);
-  toma.position.set(0, -0.24, -0.2);
-  avion.add(toma);
-  const rampa = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.18, 0.5), gris);
-  rampa.geometry.translate(0, 0, 0.25);
-  rampa.position.set(0, -0.17, -1.15);
-  rampa.rotation.x = 0.35;
-  avion.add(rampa);
-  const boca = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.17), negro);
-  boca.position.set(0, -0.26, -1.155);
-  boca.rotation.y = Math.PI;
-  avion.add(boca);
-  const labio = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.54, 12), grisOsc);
-  labio.rotation.z = Math.PI / 2;
-  labio.position.set(0, -0.35, -1.15);
+  // --- Dos tomas de aire ventrales, integradas bajo el fuselaje ---
+  // Bocas: dos aberturas oscuras separadas por un divisor central, con el labio inferior adelantado
+  for (const sx of [-1, 1]) {
+    const boca = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 0.19), negro);
+    boca.position.set(sx * 0.145, -0.33, -1.045);
+    avion.add(boca);
+  }
+  const divisor = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.22, 0.25), gris);
+  divisor.position.set(0, -0.33, -0.96);
+  avion.add(divisor);
+  const labio = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.03, 0.16), grisOsc);
+  labio.position.set(0, -0.445, -1.06);
+  labio.rotation.x = -0.12;
   avion.add(labio);
 
-  // --- Ala delta recortada (borde de ataque a ~53°) ---
+  // --- Ala delta recortada (borde de ataque ~53°) ---
   const ala = lamina([
-    [0.18, -0.25], [1.72, 1.45], [1.78, 1.5], [1.78, 1.95], [0.18, 2.0],
-    [-0.18, 2.0], [-1.78, 1.95], [-1.78, 1.5], [-1.72, 1.45], [-0.18, -0.25],
-  ], 0.05, gris);
-  ala.position.y = -0.1;
+    [0.3, -0.35], [1.6, 1.38], [1.66, 1.45], [1.66, 1.92], [0.3, 1.98],
+    [-0.3, 1.98], [-1.66, 1.92], [-1.66, 1.45], [-1.6, 1.38], [-0.3, -0.35],
+  ], 0.045, gris);
+  ala.position.y = -0.12;
   avion.add(ala);
-  // Flaperones (franja más oscura en el borde de salida)
   for (const sx of [-1, 1]) {
-    const flap = lamina([[0.35 * sx, 1.78], [1.72 * sx, 1.74], [1.72 * sx, 1.95], [0.35 * sx, 2.0]].map(([x, z]) => [x, z]), 0.055, grisOsc);
-    flap.position.y = -0.1;
+    const flap = lamina([[0.45 * sx, 1.76], [1.6 * sx, 1.72], [1.6 * sx, 1.92], [0.45 * sx, 1.97]], 0.05, grisOsc);
+    flap.position.y = -0.12;
     avion.add(flap);
   }
-  // Pods de guerra electrónica en las puntas del ala
-  for (const x of [-1.8, 1.8]) {
-    const pod = torno([[0.0005, 1.05], [0.045, 1.25], [0.05, 1.7], [0.04, 2.05]], grisOsc, 16);
-    pod.position.set(x, -0.1, 0);
+  // Pods en las puntas del ala
+  for (const x of [-1.68, 1.68]) {
+    const pod = torno([[0.0005, 1.0], [0.04, 1.2], [0.045, 1.7], [0.035, 2.02]], grisOsc, 16);
+    pod.position.set(x, -0.12, 0);
     avion.add(pod);
   }
 
-  // --- Canards justo detrás de la cabina ---
+  // --- Canards, a los lados de las tomas de aire, bajo la cabina ---
   const canard = lamina([
-    [0.2, -0.22], [0.86, 0.22], [0.88, 0.38], [0.2, 0.34],
-    [-0.2, 0.34], [-0.88, 0.38], [-0.86, 0.22], [-0.2, -0.22],
-  ], 0.03, gris);
-  canard.position.set(0, 0.02, -1.3);
+    [0.18, -0.2], [0.78, 0.18], [0.8, 0.33], [0.18, 0.3],
+    [-0.18, 0.3], [-0.8, 0.33], [-0.78, 0.18], [-0.18, -0.2],
+  ], 0.028, gris);
+  canard.position.set(0, -0.02, -1.22);
   avion.add(canard);
 
-  // --- Deriva única, grande y en flecha ---
-  const sh = new THREE.Shape([[0.8, 0], [2.08, 0], [2.17, 0.9], [1.87, 0.94]].map(([z, y]) => new THREE.Vector2(z, y)));
-  const gD = new THREE.ExtrudeGeometry(sh, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2 });
-  gD.translate(0, 0, -0.0225);
-  gD.rotateY(-Math.PI / 2);          // x de la forma → z
+  // --- Deriva: borde de ataque en flecha y punta inclinada y redondeada (no cuadrada) ---
+  const sh = new THREE.Shape();
+  sh.moveTo(0.8, 0);
+  sh.lineTo(1.78, 0.9);                       // borde de ataque
+  sh.quadraticCurveTo(1.86, 0.97, 1.95, 0.96); // punta redondeada
+  sh.lineTo(2.12, 0.86);                      // punta inclinada hacia atrás
+  sh.lineTo(2.1, 0.0);                        // borde de salida (timón)
+  sh.lineTo(0.8, 0);
+  const gD = new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.012, bevelSegments: 2, curveSegments: 8 });
+  gD.translate(0, 0, -0.02);
+  gD.rotateY(-Math.PI / 2);
   const deriva = new THREE.Mesh(gD, gris);
-  deriva.position.y = 0.2;
+  deriva.position.y = 0.18;
   avion.add(deriva);
-  const timon = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.62, 0.2), grisOsc);
-  timon.position.set(0, 0.58, 2.04);
-  timon.rotation.x = -0.1;
+  const timon = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.6, 0.16), grisOsc);
+  timon.position.set(0, 0.55, 2.03);
   avion.add(timon);
 
-  // --- Dos toberas con postcombustión ---
+  // --- Dos toberas juntas, saliendo apenas del final del fuselaje ---
   const fuego = new THREE.MeshBasicMaterial({ color: AMARILLO, transparent: true, opacity: 0.9 });
-  for (const x of [-0.17, 0.17]) {
-    const tob = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.13, 0.3, 24, 1, true), tobera);
+  for (const x of [-0.14, 0.14]) {
+    const tob = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.125, 0.18, 24, 1, true), tobera);
     tob.rotation.x = Math.PI / 2;
-    tob.position.set(x, -0.07, 2.28);
+    tob.position.set(x, -0.05, 2.28);
     avion.add(tob);
-    const llama = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.45, 20, 1, true), fuego);
+    const fondo = new THREE.Mesh(new THREE.CircleGeometry(0.11, 24), negro);
+    fondo.position.set(x, -0.05, 2.2);
+    avion.add(fondo);
+    const llama = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.42, 20, 1, true), fuego);
     llama.rotation.x = Math.PI / 2;
-    llama.position.set(x, -0.07, 2.62);
+    llama.position.set(x, -0.05, 2.58);
     llama.name = 'llama';
     avion.add(llama);
   }
   const luz = new THREE.PointLight(AMARILLO, 3, 3);
-  luz.position.set(0, 0, 2.9);
+  luz.position.set(0, 0, 2.8);
   avion.add(luz);
   return avion;
 }
@@ -173,7 +214,7 @@ export function iniciarAvion(canvas, { ligero = false, estatico = false } = {}) 
   const estela = new THREE.Points(geoEstela, new THREE.PointsMaterial({ color: 0xffffff, size: 0.07, transparent: true, opacity: 0.65, depthWrite: false }));
   escena.add(estela);
   let iEstela = 0;
-  const puntas = [new THREE.Vector3(-1.8, -0.1, 2.0), new THREE.Vector3(1.8, -0.1, 2.0)];
+  const puntas = [new THREE.Vector3(-1.68, -0.12, 2.0), new THREE.Vector3(1.68, -0.12, 2.0)];
   const tmp = new THREE.Vector3();
 
   // Estrellas de fondo
