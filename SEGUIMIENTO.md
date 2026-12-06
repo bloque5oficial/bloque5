@@ -22,6 +22,9 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-06 · Claude Code
+- Petición de Jorge: quitar el emoji ✈️ junto a "¿Vuelas?" en el hero de la portada (poco profesional). Cambio único en `src/pages/index.astro`; el resto de la web publicada se mantiene igual por decisión de Jorge.
+
 ### 2026-12-05 · Claude Code · Publicación Fase 1
 - Jorge configuró Cloudflare Pages. `fase1-astro` fusionada en `main` (fast-forward) y publicada.
 
