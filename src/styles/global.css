@@ -69,7 +69,10 @@ a { color: inherit; }
 
 /* Franja de valores */
 .franja { background: var(--amarillo); color: var(--navy); }
-.franja ul { list-style: none; margin: 0 auto; padding: 16px 20px; max-width: var(--ancho); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 40px; font-family: var(--titulos); font-weight: 400; font-size: 1.15rem; letter-spacing: .01em; }
+.franja ul { list-style: none; margin: 0 auto; padding: 16px 20px; max-width: var(--ancho); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 28px; font-family: var(--titulos); font-weight: 400; font-size: 1.15rem; letter-spacing: .01em; }
+
+/* Aviones separadores de la franja (como en la marquesina del prototipo) */
+.franja-sep { color: var(--azul); font-size: 1.4em; line-height: 1; }
 
 /* Rejilla de productos */
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 26px; }
@@ -219,7 +222,8 @@ select, input[type="number"] { border: 1px solid #c9d0e6; background: var(--blan
   .tarjeta-info { padding: 12px; }
   .tarjeta h3 { font-size: 1.05rem; }
   .compra-rapida { flex-direction: column; }
-  .franja ul { gap: 6px 20px; font-size: 1rem; }
+  .franja ul { flex-direction: column; gap: 4px; font-size: 1rem; }
+  .franja-sep { font-size: 1.1em; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 
