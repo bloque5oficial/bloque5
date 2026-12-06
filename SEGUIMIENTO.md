@@ -22,6 +22,13 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-06 · Claude Code · Correcciones del prototipo (rama `fase2-interactiva`)
+- Revisión de Jorge: el prototipo le gusta. En la web publicada se mantienen los emojis ✈️ de la franja amarilla y del pie (decisión de Jorge).
+- "¿Vuelas?" del hero más pequeño (`clamp(3.2rem, 11vw, 9.5rem)`) y margen interior en `.palabra` para que la cursiva no se corte (los interrogantes salían cortados). `src/styles/global.css`.
+- Avión 3D rehecho para parecerse más a un Eurofighter, sin dejar de ser genérico (`src/scripts/avion3d.js`): morro largo ojival, fuselaje ensanchado con góndolas de dos motores, lomo dorsal, cabina de burbuja delante de los canards, toma de aire ventral con labio inferior, ala delta recortada (~53°) con flaperones y pods en las puntas, canards trapezoidales, deriva única en flecha con timón, dos toberas con postcombustión más corta, gris tipo Typhoon.
+- En móvil el avión empieza centrado encima del texto.
+- `main` fusionada en la rama (incluye la retirada del emoji del titular).
+
 ### 2026-12-06 · Claude Code
 - Petición de Jorge: quitar el emoji ✈️ junto a "¿Vuelas?" en el hero de la portada (poco profesional). Cambio único en `src/pages/index.astro`; el resto de la web publicada se mantiene igual por decisión de Jorge.
 
