@@ -20,6 +20,9 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-06 · Claude Code · Web publicada
+- Petición de Jorge: la franja amarilla de la portada ("Diseños inspirados en la aviación / Pide por WhatsApp o correo / Pago por Bizum o transferencia") usa ahora la misma tipografía que los nombres de producto (Racing Sans One), a 1,15rem (1rem en móvil). Cambio en `.franja ul` de `src/styles/global.css`.
+
 ### 2026-12-06 · Claude Code
 - Petición de Jorge: quitar el emoji ✈️ junto a "¿Vuelas?" en el hero de la portada (poco profesional). Cambio único en `src/pages/index.astro`; el resto de la web publicada se mantiene igual por decisión de Jorge.
 
