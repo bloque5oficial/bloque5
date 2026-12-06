@@ -69,7 +69,7 @@ a { color: inherit; }
 
 /* Franja de valores */
 .franja { background: var(--amarillo); color: var(--navy); }
-.franja ul { list-style: none; margin: 0 auto; padding: 16px 20px; max-width: var(--ancho); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 40px; font-weight: 700; }
+.franja ul { list-style: none; margin: 0 auto; padding: 16px 20px; max-width: var(--ancho); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 40px; font-family: var(--titulos); font-weight: 400; font-size: 1.15rem; letter-spacing: .01em; }
 
 /* Rejilla de productos */
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 26px; }
@@ -219,7 +219,7 @@ select, input[type="number"] { border: 1px solid #c9d0e6; background: var(--blan
   .tarjeta-info { padding: 12px; }
   .tarjeta h3 { font-size: 1.05rem; }
   .compra-rapida { flex-direction: column; }
-  .franja ul { gap: 6px 20px; font-size: .9rem; }
+  .franja ul { gap: 6px 20px; font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 
