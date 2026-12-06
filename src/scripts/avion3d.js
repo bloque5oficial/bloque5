@@ -20,14 +20,14 @@ const ESTACIONES = [
   [-1.75, 0.175, 0.17, -0.15, 2.2, -0.035],
   [-1.45, 0.2, 0.21, -0.17, 2.4, -0.01],   // cabina
   [-1.17, 0.23, 0.22, -0.2, 2.6, 0],
-  [-1.04, 0.3, 0.22, -0.24, 3.0, 0],
-  [-1.0, 0.33, 0.22, -0.45, 4.0, 0],       // bocas de las tomas de aire (escalón hacia delante)
-  [-0.6, 0.4, 0.23, -0.47, 4.2, 0],
-  [0.0, 0.44, 0.24, -0.44, 3.6, 0],        // zona de motores, la más ancha
-  [0.9, 0.44, 0.22, -0.38, 3.2, 0],
-  [1.6, 0.4, 0.19, -0.3, 2.9, 0],
-  [2.05, 0.34, 0.15, -0.23, 2.6, 0],
-  [2.22, 0.31, 0.13, -0.2, 2.5, 0],
+  [-1.04, 0.25, 0.22, -0.22, 2.8, 0],
+  [-1.0, 0.28, 0.22, -0.37, 3.4, 0],       // bocas de las tomas de aire (escalón hacia delante)
+  [-0.6, 0.3, 0.225, -0.38, 3.4, 0],
+  [0.0, 0.31, 0.225, -0.36, 3.1, 0],       // zona de motores: solo algo más ancha que la cabina
+  [0.9, 0.31, 0.21, -0.32, 2.9, 0],
+  [1.6, 0.29, 0.18, -0.27, 2.7, 0],
+  [2.05, 0.26, 0.15, -0.21, 2.5, 0],
+  [2.22, 0.24, 0.13, -0.18, 2.4, 0],
 ];
 function seccion(z) {
   let i = 0;
@@ -94,7 +94,7 @@ export function crearAvion() {
 
   // Lomo dorsal suave detrás de la cabina
   const lomo = torno([[0.0005, -1.05], [0.07, -0.8], [0.09, 0.4], [0.07, 1.4], [0.0005, 1.95]], gris, 24);
-  lomo.scale.set(1.3, 1, 1);
+  lomo.scale.set(1.15, 1, 1);
   lomo.position.y = 0.2;
   avion.add(lomo);
 
@@ -107,15 +107,15 @@ export function crearAvion() {
   // --- Dos tomas de aire ventrales, integradas bajo el fuselaje ---
   // Bocas: dos aberturas oscuras separadas por un divisor central, con el labio inferior adelantado
   for (const sx of [-1, 1]) {
-    const boca = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 0.19), negro);
-    boca.position.set(sx * 0.145, -0.33, -1.045);
+    const boca = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.14), negro);
+    boca.position.set(sx * 0.117, -0.29, -1.045);
     avion.add(boca);
   }
-  const divisor = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.22, 0.25), gris);
-  divisor.position.set(0, -0.33, -0.96);
+  const divisor = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.22), gris);
+  divisor.position.set(0, -0.29, -0.97);
   avion.add(divisor);
-  const labio = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.03, 0.16), grisOsc);
-  labio.position.set(0, -0.445, -1.06);
+  const labio = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.025, 0.14), grisOsc);
+  labio.position.set(0, -0.37, -1.06);
   labio.rotation.x = -0.12;
   avion.add(labio);
 
@@ -166,15 +166,15 @@ export function crearAvion() {
 
   // --- Dos toberas juntas, saliendo apenas del final del fuselaje ---
   const fuego = new THREE.MeshBasicMaterial({ color: AMARILLO, transparent: true, opacity: 0.9 });
-  for (const x of [-0.14, 0.14]) {
-    const tob = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.125, 0.18, 24, 1, true), tobera);
+  for (const x of [-0.115, 0.115]) {
+    const tob = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.105, 0.18, 24, 1, true), tobera);
     tob.rotation.x = Math.PI / 2;
     tob.position.set(x, -0.05, 2.28);
     avion.add(tob);
-    const fondo = new THREE.Mesh(new THREE.CircleGeometry(0.11, 24), negro);
+    const fondo = new THREE.Mesh(new THREE.CircleGeometry(0.095, 24), negro);
     fondo.position.set(x, -0.05, 2.2);
     avion.add(fondo);
-    const llama = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.42, 20, 1, true), fuego);
+    const llama = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.4, 20, 1, true), fuego);
     llama.rotation.x = Math.PI / 2;
     llama.position.set(x, -0.05, 2.58);
     llama.name = 'llama';

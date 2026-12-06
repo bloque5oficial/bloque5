@@ -22,6 +22,10 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-06 · Claude Code · Eurofighter: zona de tomas y motores más fina (rama `fase2-interactiva`)
+- Comentario de Jorge: la parte de tomas de aire y motores se veía tosca y ancha. Revisadas fotos reales (Wikimedia Commons).
+- `ESTACIONES` en `src/scripts/avion3d.js`: semiancho máximo de 0,44 a 0,31 (solo algo más ancho que la cabina) y panza menos profunda (−0,47 → −0,38). Tomas, divisor, labio y toberas reducidos en proporción; lomo dorsal más estrecho.
+
 ### 2026-12-06 · Claude Code · Eurofighter más realista (rama `fase2-interactiva`)
 - Comentarios de Jorge: el fuselaje parecía un lápiz, los motores iban separados, debían ser dos tomas de aire integradas y la cola no debía acabar tan cuadrada.
 - `src/scripts/avion3d.js`: fuselaje nuevo "esculpido" por secciones (tabla `ESTACIONES`: semiancho, alturas, cuadratura y caída del morro), estrecho en morro y cabina y ancho y plano en la zona de tomas y motores (proporciones del Typhoon real: 15,96 m × 10,95 m).
