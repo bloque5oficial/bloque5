@@ -21,6 +21,9 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 
 ## Registro de cambios
 ### 2026-12-06 · Claude Code · Web publicada
+- Petición de Jorge: la franja amarilla ya no lleva emojis delante de cada frase; ahora hay aviones azules (carácter ✈ en modo texto, como en la marquesina del prototipo) entre las frases. `src/pages/index.astro` (`.franja-sep`) y `src/styles/global.css`. En móvil las frases se apilan con el avión entre ellas.
+
+### 2026-12-06 · Claude Code · Web publicada
 - Petición de Jorge: la franja amarilla de la portada ("Diseños inspirados en la aviación / Pide por WhatsApp o correo / Pago por Bizum o transferencia") usa ahora la misma tipografía que los nombres de producto (Racing Sans One), a 1,15rem (1rem en móvil). Cambio en `.franja ul` de `src/styles/global.css`.
 
 ### 2026-12-06 · Claude Code
