@@ -20,6 +20,12 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-07 · Claude Code · Cursor con el emblema de Bloque 5 en la web publicada (`main`)
+- Jorge vio el cursor del prototipo y pidió implementarlo ("me encanta, implementa esto"). Se publica en bloque5.com sin tocar nada más.
+- Nuevo `src/scripts/cursor.js` (sin dependencias), cargado desde `Base.astro`; imagen `public/img/cursor-bloque5.png` (emblema del logo en amarillo con contorno navy). Estilos `.cursor-logo` al final de `global.css`.
+- Solo con ratón (`pointer: fine`); en móvil no se crea. Retardo suave al seguir el ratón; pegado al puntero si el sistema pide "reducir movimiento". Crece sobre enlaces y botones.
+- Ojo al fusionar `main` con `fase2-interactiva`: el prototipo ya tiene su propio cursor en `movimiento.js` (`.cursor-avion`); quedarse solo con uno.
+
 ### 2026-12-06 · Claude Code · Web publicada
 - Petición de Jorge: la franja amarilla ya no lleva emojis delante de cada frase; ahora hay aviones azules (carácter ✈ en modo texto, como en la marquesina del prototipo) entre las frases. `src/pages/index.astro` (`.franja-sep`) y `src/styles/global.css`. En móvil las frases se apilan con el avión entre ellas.
 

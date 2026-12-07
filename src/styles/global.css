@@ -226,3 +226,11 @@ select, input[type="number"] { border: 1px solid #c9d0e6; background: var(--blan
   .franja-sep { font-size: 1.1em; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+/* Cursor con el emblema de Bloque 5 (solo ratón) */
+.cursor-propio, .cursor-propio a, .cursor-propio button, .cursor-propio summary, .cursor-propio label { cursor: none; }
+.cursor-propio select, .cursor-propio input, .cursor-propio textarea { cursor: auto; }
+.cursor-logo { position: fixed; left: -22px; top: -22px; width: 44px; height: 44px; z-index: 3000; pointer-events: none; opacity: 0; transition: opacity .2s, width .2s, height .2s, left .2s, top .2s; }
+.cursor-logo.visible { opacity: 1; }
+.cursor-logo img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.cursor-logo.grande { width: 58px; height: 58px; left: -29px; top: -29px; }
