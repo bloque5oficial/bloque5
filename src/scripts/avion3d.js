@@ -20,10 +20,9 @@ const ESTACIONES = [
   [-1.75, 0.175, 0.17, -0.15, 2.2, -0.035],
   [-1.45, 0.2, 0.21, -0.17, 2.4, -0.01],   // cabina
   [-1.17, 0.23, 0.22, -0.2, 2.6, 0],
-  [-1.04, 0.25, 0.22, -0.22, 2.8, 0],
-  [-1.0, 0.28, 0.22, -0.37, 3.4, 0],       // bocas de las tomas de aire (escalón hacia delante)
-  [-0.6, 0.3, 0.225, -0.38, 3.4, 0],
-  [0.0, 0.31, 0.225, -0.36, 3.1, 0],       // zona de motores: solo algo más ancha que la cabina
+  [-0.9, 0.27, 0.22, -0.25, 3.0, 0],      // la panza crece suave: las tomas van en una pieza aparte
+  [-0.55, 0.295, 0.225, -0.31, 3.2, 0],
+  [0.0, 0.31, 0.225, -0.34, 3.1, 0],       // zona de motores: solo algo más ancha que la cabina
   [0.9, 0.31, 0.21, -0.32, 2.9, 0],
   [1.6, 0.29, 0.18, -0.27, 2.7, 0],
   [2.05, 0.26, 0.15, -0.21, 2.5, 0],
@@ -38,7 +37,7 @@ function seccion(z) {
 }
 function geometriaFuselaje() {
   const N = 90, M = 48, z0 = ESTACIONES[0][0], z1 = ESTACIONES[ESTACIONES.length - 1][0];
-  const pos = [], idx = [];
+  const pos = [], idx = [], uv = [];
   for (let i = 0; i <= N; i++) {
     const z = lerp(z0, z1, i / N);
     const [w, arriba, abajo, n, cy] = seccion(z);
@@ -49,6 +48,7 @@ function geometriaFuselaje() {
       const x = w * Math.sign(c) * Math.pow(Math.abs(c), e);
       const y = (s >= 0 ? arriba : -abajo) * Math.sign(s) * Math.pow(Math.abs(s), s >= 0 ? 2 / 2.2 : e);
       pos.push(x, y + cy, z);
+      uv.push(i / N, j / M);
     }
   }
   for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
@@ -57,19 +57,64 @@ function geometriaFuselaje() {
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
   return g;
 }
 
+// Líneas de paneles muy sutiles (textura generada, sin imágenes externas)
+function texturaPaneles() {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 512;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 512);
+  x.strokeStyle = '#c3c9d2'; x.lineWidth = 2;
+  const linea = (a, b, c2, d) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.stroke(); };
+  for (const f of [0.2, 0.34, 0.47, 0.6, 0.74, 0.87]) linea(f * 1024, 0, f * 1024, 512);   // cuadernas
+  for (const f of [0.12, 0.38, 0.62, 0.88]) linea(0.34 * 1024, f * 512, 1024, f * 512);   // largueros
+  x.lineWidth = 1.5;
+  for (const [a, b, w, h] of [[400, 100, 50, 34], [560, 90, 70, 40], [560, 380, 70, 40], [700, 210, 44, 30], [830, 120, 60, 36], [830, 360, 60, 36], [300, 40, 40, 30], [300, 440, 40, 30]])
+    x.strokeRect(a, b, w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+// Cielo para los reflejos del metal: arriba claro, horizonte azul Bloque 5, abajo navy
+export function entornoCielo(renderer) {
+  const pm = new THREE.PMREMGenerator(renderer);
+  const s = new THREE.Scene();
+  const g = new THREE.SphereGeometry(10, 48, 24);
+  const p = g.attributes.position, col = [];
+  const alto = new THREE.Color(0xf2f4f8), medio = new THREE.Color(0x8d9bb8), bajo = new THREE.Color(0x1a2440), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i) / 10;
+    if (y > 0) c.copy(medio).lerp(alto, Math.pow(y, 0.7)); else c.copy(medio).lerp(bajo, Math.pow(-y, 0.5));
+    col.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+  const sol = new THREE.Mesh(new THREE.SphereGeometry(1.2, 16, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 6, 5.5) }));
+  sol.position.set(5, 7, 4);
+  s.add(sol);
+  const env = pm.fromScene(s, 0.03).texture;
+  pm.dispose();
+  return env;
+}
+
 export function crearAvion() {
   const avion = new THREE.Group();
-  const gris = new THREE.MeshStandardMaterial({ color: 0x9ea7b3, metalness: 0.3, roughness: 0.5, side: THREE.DoubleSide });
-  const grisOsc = new THREE.MeshStandardMaterial({ color: 0x737c8a, metalness: 0.35, roughness: 0.55 });
+  const gris = new THREE.MeshStandardMaterial({ color: 0x9ea7b3, metalness: 0.45, roughness: 0.42, side: THREE.DoubleSide });
+  const grisPaneles = gris.clone();
+  grisPaneles.map = texturaPaneles();
+  const grisOsc = new THREE.MeshStandardMaterial({ color: 0x737c8a, metalness: 0.45, roughness: 0.5 });
   const radomo = new THREE.MeshStandardMaterial({ color: 0x858d98, metalness: 0.2, roughness: 0.65 });
   const negro = new THREE.MeshStandardMaterial({ color: 0x05070c, metalness: 0.1, roughness: 0.95, side: THREE.DoubleSide });
   const tobera = new THREE.MeshStandardMaterial({ color: 0x4a4e57, metalness: 0.85, roughness: 0.3, side: THREE.DoubleSide });
-  const cristal = new THREE.MeshStandardMaterial({ color: 0x1c2a4a, metalness: 0.95, roughness: 0.06, emissive: 0x24368c, emissiveIntensity: 0.25 });
+  const cristal = new THREE.MeshStandardMaterial({ color: 0x55658a, metalness: 1, roughness: 0.05, emissive: 0x2a2410, emissiveIntensity: 0.3 });
 
   const torno = (perfil, mat, segs = 32) => {
     const g = new THREE.LatheGeometry(perfil.map(([r, z]) => new THREE.Vector2(Math.max(r, 0.0005), z)), segs);
@@ -85,12 +130,17 @@ export function crearAvion() {
   };
 
   // --- Fuselaje esculpido ---
-  avion.add(new THREE.Mesh(geometriaFuselaje(), gris));
+  avion.add(new THREE.Mesh(geometriaFuselaje(), grisPaneles));
   // Radomo (punta del morro) en un gris algo más oscuro
   const punta = torno([[0.0005, -2.46], [0.05, -2.32], [0.09, -2.15]], radomo, 32);
   punta.scale.set(1, 0.92, 1);
   punta.position.y = -0.08;
   avion.add(punta);
+  // Sonda pitot en la punta
+  const pitot = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.007, 0.26, 8), grisOsc);
+  pitot.rotation.x = Math.PI / 2;
+  pitot.position.set(0, -0.08, -2.58);
+  avion.add(pitot);
 
   // Lomo dorsal suave detrás de la cabina
   const lomo = torno([[0.0005, -1.05], [0.07, -0.8], [0.09, 0.4], [0.07, 1.4], [0.0005, 1.95]], gris, 24);
@@ -98,26 +148,54 @@ export function crearAvion() {
   lomo.position.y = 0.2;
   avion.add(lomo);
 
-  // Cabina de burbuja
-  const cab = new THREE.Mesh(new THREE.SphereGeometry(0.15, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), cristal);
-  cab.scale.set(1.05, 1.25, 3.3);
-  cab.position.set(0, 0.14, -1.45);   // hundida en el fuselaje para que no flote
-  avion.add(cab);
+  // Cabina en lágrima: parabrisas que nace del morro y se funde con el lomo, con su arco
+  const cabina = new THREE.Group();
+  cabina.add(torno([[0.0005, -1.78], [0.06, -1.68], [0.115, -1.52], [0.14, -1.35], [0.138, -1.18], [0.11, -1.0], [0.06, -0.88], [0.0005, -0.8]], cristal, 40));
+  const arco = new THREE.Mesh(new THREE.TorusGeometry(0.134, 0.006, 8, 32, Math.PI), grisOsc);
+  arco.position.z = -1.4;
+  cabina.add(arco);
+  cabina.scale.set(0.98, 1.3, 1);
+  cabina.position.y = 0.155;
+  avion.add(cabina);
 
-  // --- Dos tomas de aire ventrales, integradas bajo el fuselaje ---
-  // Bocas: dos aberturas oscuras separadas por un divisor central, con el labio inferior adelantado
-  for (const sx of [-1, 1]) {
-    const boca = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.14), negro);
-    boca.position.set(sx * 0.117, -0.29, -1.045);
-    avion.add(boca);
+  // --- Toma de aire ventral en "sonrisa": una pieza con dos bocas, labio inferior adelantado ---
+  const perfil = new THREE.Shape();
+  perfil.moveTo(-0.23, -0.17);
+  perfil.lineTo(0.23, -0.17);
+  perfil.quadraticCurveTo(0.255, -0.17, 0.252, -0.21);
+  perfil.lineTo(0.24, -0.3);
+  perfil.quadraticCurveTo(0.13, -0.395, 0, -0.39);
+  perfil.quadraticCurveTo(-0.13, -0.395, -0.24, -0.3);
+  perfil.lineTo(-0.252, -0.21);
+  perfil.quadraticCurveTo(-0.255, -0.17, -0.23, -0.17);
+  const boca = sx => {
+    const h = new THREE.Path();
+    const pts = [[0.018, -0.198], [0.218, -0.198], [0.212, -0.27], [0.12, -0.328], [0.018, -0.336]];
+    h.moveTo(sx * pts[0][0], pts[0][1]);
+    pts.slice(1).forEach(([x, y]) => h.lineTo(sx * x, y));
+    h.lineTo(sx * pts[0][0], pts[0][1]);
+    return h;
+  };
+  const bocas = [boca(1), boca(-1)];
+  perfil.holes.push(...bocas);
+  const L = 0.95, z0 = -1.1;
+  const gT = new THREE.ExtrudeGeometry(perfil, { depth: L, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 2, steps: 8, curveSegments: 10 });
+  const pT = gT.attributes.position;
+  for (let i = 0; i < pT.count; i++) {
+    let x = pT.getX(i), y = pT.getY(i), z = pT.getZ(i) + z0;
+    if (z < z0 + 0.05) z += (y + 0.17) * 0.32;                     // boca inclinada: abajo más adelantada
+    const t = suave(Math.min(1, Math.max(0, (z - (z0 + 0.45)) / 0.5)));
+    y = -0.17 + (y + 0.17) * (1 - 0.45 * t);                        // al final se esconde en la panza
+    x *= 1 - 0.12 * t;
+    pT.setXYZ(i, x, y, z);
   }
-  const divisor = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.22), gris);
-  divisor.position.set(0, -0.29, -0.97);
-  avion.add(divisor);
-  const labio = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.025, 0.14), grisOsc);
-  labio.position.set(0, -0.37, -1.06);
-  labio.rotation.x = -0.12;
-  avion.add(labio);
+  gT.computeVertexNormals();
+  avion.add(new THREE.Mesh(gT, gris));
+  // Fondo oscuro de los conductos, algo hundido
+  const gFondo = new THREE.ShapeGeometry(bocas.map(h => new THREE.Shape(h.getPoints())));
+  const pF = gFondo.attributes.position;
+  for (let i = 0; i < pF.count; i++) pF.setZ(i, z0 + 0.03 + (pF.getY(i) + 0.17) * 0.32);   // paralelo a la boca
+  avion.add(new THREE.Mesh(gFondo, negro));
 
   // --- Ala delta recortada (borde de ataque ~53°) ---
   const ala = lamina([
@@ -164,21 +242,28 @@ export function crearAvion() {
   timon.position.set(0, 0.55, 2.03);
   avion.add(timon);
 
-  // --- Dos toberas juntas, saliendo apenas del final del fuselaje ---
-  const fuego = new THREE.MeshBasicMaterial({ color: AMARILLO, transparent: true, opacity: 0.9 });
+  // --- Dos toberas convergentes con anillo de pétalos y postcombustión en capas ---
+  const nucleo = new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
+  const fuego = new THREE.MeshBasicMaterial({ color: AMARILLO, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false });
+  const brasa = new THREE.MeshBasicMaterial({ color: 0xff9d2e, side: THREE.DoubleSide });
   for (const x of [-0.115, 0.115]) {
-    const tob = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.105, 0.18, 24, 1, true), tobera);
+    const tob = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.112, 0.2, 28, 1, true), tobera);
     tob.rotation.x = Math.PI / 2;
-    tob.position.set(x, -0.05, 2.28);
+    tob.position.set(x, -0.05, 2.29);
     avion.add(tob);
-    const fondo = new THREE.Mesh(new THREE.CircleGeometry(0.095, 24), negro);
-    fondo.position.set(x, -0.05, 2.2);
+    const anillo = new THREE.Mesh(new THREE.TorusGeometry(0.099, 0.009, 8, 28), tobera);
+    anillo.position.set(x, -0.05, 2.39);
+    avion.add(anillo);
+    const fondo = new THREE.Mesh(new THREE.CircleGeometry(0.09, 24), brasa);
+    fondo.position.set(x, -0.05, 2.25);
     avion.add(fondo);
-    const llama = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.4, 20, 1, true), fuego);
-    llama.rotation.x = Math.PI / 2;
-    llama.position.set(x, -0.05, 2.58);
-    llama.name = 'llama';
-    avion.add(llama);
+    for (const [r, l, m] of [[0.05, 0.22, nucleo], [0.088, 0.42, fuego]]) {
+      const llama = new THREE.Mesh(new THREE.ConeGeometry(r, l, 20, 1, true), m);
+      llama.rotation.x = Math.PI / 2;
+      llama.position.set(x, -0.05, 2.39 + l / 2);
+      llama.name = 'llama';
+      avion.add(llama);
+    }
   }
   const luz = new THREE.PointLight(AMARILLO, 3, 3);
   luz.position.set(0, 0, 2.8);
@@ -193,7 +278,9 @@ export function iniciarAvion(canvas, { ligero = false, estatico = false } = {}) 
   const camara = new THREE.PerspectiveCamera(35, 1, 0.1, 200);
   camara.position.set(0, 0.6, 12);
 
-  escena.add(new THREE.HemisphereLight(0xcfe0ff, NAVY, 1.4));
+  escena.environment = entornoCielo(renderer);
+  escena.environmentIntensity = 0.9;
+  escena.add(new THREE.HemisphereLight(0xcfe0ff, NAVY, 0.8));
   const sol = new THREE.DirectionalLight(0xffffff, 2.2);
   sol.position.set(4, 6, 5);
   escena.add(sol);

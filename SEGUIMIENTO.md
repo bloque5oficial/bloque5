@@ -22,6 +22,13 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-07 · Claude Code · Eurofighter v5: más detalle y acabado realista (rama `fase2-interactiva`)
+- Petición de Jorge: "dale otra vuelta y mejora aún más el diseño".
+- `src/scripts/avion3d.js`: toma de aire ventral nueva en forma de "sonrisa" (una pieza con dos bocas, labio inferior adelantado e integrada en la panza); sustituye a las bocas planas y al labio que parecía un patín.
+- Cabina en lágrima con arco del parabrisas, más alta y con cristal reflectante. Sonda pitot en el morro.
+- Toberas convergentes con anillo, interior incandescente y postcombustión en dos capas (núcleo claro + llama amarilla).
+- Acabado: líneas de paneles sutiles (textura generada por código, UV en el fuselaje) y reflejos de un cielo generado (`entornoCielo`, PMREM) en tonos grises neutros.
+
 ### 2026-12-06 · Claude Code · Eurofighter: zona de tomas y motores más fina (rama `fase2-interactiva`)
 - Comentario de Jorge: la parte de tomas de aire y motores se veía tosca y ancha. Revisadas fotos reales (Wikimedia Commons).
 - `ESTACIONES` en `src/scripts/avion3d.js`: semiancho máximo de 0,44 a 0,31 (solo algo más ancho que la cabina) y panza menos profunda (−0,47 → −0,38). Tomas, divisor, labio y toberas reducidos en proporción; lomo dorsal más estrecho.
