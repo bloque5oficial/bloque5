@@ -25,7 +25,8 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 ### 2026-12-07 · Claude Code · Prueba "término medio" para reducir movimiento (rama `fase2-termino-medio`)
 - Jorge pidió ver cómo quedaría el término medio. Rama nueva a partir de `fase2-interactiva`; vista previa: https://fase2-termino-medio.bloque5.pages.dev
 - Con "reducir movimiento": clase `movimiento-medio`; se mantienen el vuelo del avión ligado al scroll, el carrusel horizontal (escritorio) y la ruta dibujada; el texto del hero y el lema solo se funden (sin escalados). Siguen desactivados scroll suave, parallax, marquesina en movimiento y cursor avión.
-- Sin esa opción, la web es idéntica a `fase2-interactiva`. Pendiente de Jorge: elegir versión.
+- Sin esa opción, la web es idéntica a `fase2-interactiva`.
+- **Decisión de Jorge (07-12): término medio.** Integrado en `fase2-interactiva`.
 
 ### 2026-12-07 · Claude Code · Animaciones en móvil con "reducir movimiento" (rama `fase2-interactiva`)
 - Jorge no veía ninguna animación en su móvil. En un móvil simulado (Playwright) sí funcionan; la causa más probable es que su teléfono tenga activado "reducir movimiento"/"quitar animaciones" (o ahorro de batería), y el prototipo lo desactivaba todo en ese caso. Otra posibilidad: haber abierto bloque5.com (sin animaciones) en lugar de la vista previa.
