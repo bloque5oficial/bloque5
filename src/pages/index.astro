@@ -32,21 +32,7 @@ const lema = ['EMBRACE THE RISK', 'READY FOR DEPARTURE', '¿VUELAS?', 'BLOQUE 5'
     </div>
   </div>
 
-  <!-- 3. Historia con texto que se ilumina -->
-  <section class="seccion historia-v2">
-    <div class="contenedor historia-v2-grid">
-      <div class="historia-v2-foto">
-        <img data-parallax src="/img/novedad2.webp" alt="Jorge y María junto a un avión de caza en la base aérea" width="1200" height="900" loading="lazy">
-      </div>
-      <div>
-        <p class="antetitulo">Nuestra historia</p>
-        <p class="texto-gigante" data-iluminar>Un piloto de Eurofighter. Una biotecnóloga. 500 kilómetros de distancia. Y una pregunta: ¿y si compartimos lo que nos separa?</p>
-        <a href="/novedades" class="btn btn-borde" data-revelar>Leer la historia completa</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Colección en horizontal -->
+  <!-- 3. Tienda: colección en horizontal -->
   <section class="horizontal seccion-clara" id="coleccion" aria-labelledby="t-coleccion">
     <div class="horizontal-cabecera contenedor">
       <div>
@@ -61,7 +47,31 @@ const lema = ['EMBRACE THE RISK', 'READY FOR DEPARTURE', '¿VUELAS?', 'BLOQUE 5'
     </div>
   </section>
 
-  <!-- 5. Cómo comprar con ruta de vuelo -->
+  <!-- 4. Historia con texto que se ilumina -->
+  <section class="seccion historia-v2">
+    <div class="contenedor historia-v2-grid">
+      <div class="historia-v2-foto">
+        <img data-parallax src="/img/novedad2.webp" alt="Jorge y María junto a un avión de caza en la base aérea" width="1200" height="900" loading="lazy">
+      </div>
+      <div>
+        <p class="antetitulo">Nuestra historia</p>
+        <p class="texto-gigante" data-iluminar>Un piloto de Eurofighter. Una biotecnóloga. 500 kilómetros de distancia. Y una pregunta: ¿y si compartimos lo que nos separa?</p>
+        <a href="/novedades" class="btn btn-borde" data-revelar>Leer la historia completa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contacto / comunidad -->
+  <section class="seccion banda">
+    <div class="contenedor">
+      <p class="antetitulo">Comunidad</p>
+      <h2 class="texto-enorme" data-titular>Únete a la tripulación</h2>
+      <p data-revelar>Novedades, lanzamientos y mucha aviación en nuestro Instagram.</p>
+      <a href={`https://instagram.com/${SITIO.instagram}`} class="btn btn-amarillo" target="_blank" rel="noopener">Seguir a @{SITIO.instagram}</a>
+    </div>
+  </section>
+
+  <!-- 6. Proceso: cómo comprar con ruta de vuelo -->
   <section class="seccion pasos-v2">
     <div class="contenedor">
       <p class="antetitulo centrado">Cómo comprar</p>
@@ -77,16 +87,6 @@ const lema = ['EMBRACE THE RISK', 'READY FOR DEPARTURE', '¿VUELAS?', 'BLOQUE 5'
           <li data-revelar><h3>Aterriza</h3><p>Te confirmamos stock y envío, pagas por Bizum o transferencia y te llega a casa.</p></li>
         </ol>
       </div>
-    </div>
-  </section>
-
-  <!-- 6. Comunidad -->
-  <section class="seccion banda">
-    <div class="contenedor">
-      <p class="antetitulo">Comunidad</p>
-      <h2 class="texto-enorme" data-titular>Únete a la tripulación</h2>
-      <p data-revelar>Novedades, lanzamientos y mucha aviación en nuestro Instagram.</p>
-      <a href={`https://instagram.com/${SITIO.instagram}`} class="btn btn-amarillo" target="_blank" rel="noopener">Seguir a @{SITIO.instagram}</a>
     </div>
   </section>
 </Base>

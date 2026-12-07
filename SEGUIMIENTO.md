@@ -22,6 +22,11 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-07 · Claude Code · Portada en el orden del menú y cursor más pequeño (`fase2-interactiva` y `main`)
+- Petición de Jorge: la portada debe seguir el orden del menú (Inicio → Tienda → Historia → contacto y proceso) y el cursor con el logo un 25 % más pequeño.
+- Prototipo (`src/pages/index.astro`): hero → marquesina → colección (tienda) → historia → comunidad (contacto) → cómo comprar (proceso). Cursor `.cursor-avion` 33 px (44 px sobre enlaces).
+- Web publicada (`main`): ya tenía tienda → historia; se cambia el final a comunidad → cómo comprar para seguir el mismo orden. Cursor `.cursor-logo` 33 px (44 px sobre enlaces).
+
 ### 2026-12-07 · Claude Code · Cursor con el emblema de Bloque 5 (rama `fase2-interactiva`)
 - Petición de Jorge: que el cursor sea el logo de Bloque 5.
 - Nuevo `public/img/cursor-bloque5.png` (160×160): emblema del logo (avión + arco) recortado de `logotext.webp`, en amarillo con contorno navy para que se vea sobre fondos claros y azules.
