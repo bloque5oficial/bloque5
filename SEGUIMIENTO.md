@@ -22,6 +22,11 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-07 · Claude Code · Animaciones en móvil con "reducir movimiento" (rama `fase2-interactiva`)
+- Jorge no veía ninguna animación en su móvil. En un móvil simulado (Playwright) sí funcionan; la causa más probable es que su teléfono tenga activado "reducir movimiento"/"quitar animaciones" (o ahorro de batería), y el prototipo lo desactivaba todo en ese caso. Otra posibilidad: haber abierto bloque5.com (sin animaciones) en lugar de la vista previa.
+- `src/scripts/movimiento.js`: con `prefers-reduced-motion: reduce` ahora hay fundidos suaves (titulares, bloques, tarjetas y texto del hero) en lugar de nada; siguen desactivados scroll suave, parallax y desplazamientos. El avión 3D se muestra quieto.
+- Si el módulo 3D no carga (navegador sin WebGL o antiguo), se muestra la foto de respaldo (`.sin-3d`) en lugar de un hero vacío.
+
 ### 2026-12-07 · Claude Code · Pulido del prototipo (rama `fase2-interactiva`)
 - Jorge dio el Eurofighter v7 por bueno y pidió pulir el resto del prototipo.
 - **Bug móvil corregido:** la página se desbordaba en horizontal (1260 px en vez de 390), el navegador la "alejaba" y el scroll se atascaba en la colección. Causa: las etiquetas `.sr-only` de las tarjetas (posición absoluta) escapaban del carrusel horizontal. Arreglo: `.tarjeta { position: relative }` y `html, body { overflow-x: clip }` (también evita los 5 px de la marquesina girada).

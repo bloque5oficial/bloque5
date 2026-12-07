@@ -38,6 +38,18 @@ function dividir(el) {
   return el.querySelectorAll('.palabra > span');
 }
 
+if (reducir) {
+  // Con "reducir movimiento" activado en el sistema no hay desplazamientos ni scroll suave,
+  // pero sí fundidos suaves para que la web no se vea "muerta"
+  const fundido = { opacity: 0, duration: 0.8, ease: 'power1.out' };
+  gsap.utils.toArray('[data-titular], [data-revelar], .hero-3d-texto').forEach(el => {
+    gsap.from(el, { ...fundido, scrollTrigger: { trigger: el, start: 'top 90%' } });
+  });
+  ScrollTrigger.batch('.rejilla > *, .contacto-tarjetas > *', {
+    start: 'top 95%', once: true, onEnter: els => gsap.from(els, { ...fundido, stagger: 0.06 }),
+  });
+}
+
 if (!reducir) {
   // Titulares que suben palabra a palabra al entrar en pantalla
   document.querySelectorAll('[data-titular]').forEach(el => {
@@ -82,13 +94,11 @@ if (lienzo) {
   const hero = document.querySelector('.hero-3d');
   const titulo = hero.querySelector('.hero-3d-titulo');
   import('./avion3d.js').then(({ iniciarAvion }) => {
-    try {
-      const avion = iniciarAvion(lienzo, { ligero: !escritorio, estatico: reducir });
-      hero.classList.add('listo');
-      if (!reducir) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true,
-        onUpdate: s => avion.setProgreso(s.progress) });
-    } catch (e) { hero.classList.add('sin-3d'); }
-  });
+    const avion = iniciarAvion(lienzo, { ligero: !escritorio, estatico: reducir });
+    hero.classList.add('listo');
+    if (!reducir) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true,
+      onUpdate: s => avion.setProgreso(s.progress) });
+  }).catch(() => hero.classList.add('sin-3d'));   // navegador sin WebGL o demasiado antiguo: foto de respaldo
   if (!reducir) {
     gsap.from(dividir(titulo), { yPercent: 120, rotate: 6, duration: 1.2, ease: 'power4.out', stagger: 0.08, delay: 0.2 });
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
