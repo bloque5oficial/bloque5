@@ -11,14 +11,14 @@ const categorias = [
   <section class="seccion seccion-clara">
     <div class="contenedor">
       <p class="antetitulo centrado">Tienda</p>
-      <h1 class="centrado" style="color:var(--navy)">Nuestros productos</h1>
+      <h1 class="centrado" style="color:var(--navy)" data-titular>Nuestros productos</h1>
       <p class="intro centrado">Elige talla y añade a tu selección. Al final nos la envías por WhatsApp o correo y te confirmamos stock, envío y pago. No se paga en esta web.</p>
       <nav class="filtros" aria-label="Categorías">
         {categorias.map(c => <a href={`#${c.id}`}>{c.titulo}</a>)}
       </nav>
       {categorias.map(c => (
         <section class="categoria" id={c.id} aria-labelledby={`t-${c.id}`}>
-          <h2 id={`t-${c.id}`}>{c.titulo}</h2>
+          <h2 id={`t-${c.id}`} data-titular>{c.titulo}</h2>
           <div class="rejilla">
             {c.productos.map(p => <TarjetaProducto producto={p} />)}
           </div>

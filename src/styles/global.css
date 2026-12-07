@@ -76,7 +76,7 @@ a { color: inherit; }
 
 /* Rejilla de productos */
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 26px; }
-.tarjeta { background: var(--blanco); color: var(--navy); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 24px rgba(0,12,63,.12); transition: transform .2s ease, box-shadow .2s ease; }
+.tarjeta { position: relative; background: var(--blanco); color: var(--navy); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 24px rgba(0,12,63,.12); transition: transform .2s ease, box-shadow .2s ease; }
 .tarjeta:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0,12,63,.2); }
 .tarjeta-foto { position: relative; display: block; aspect-ratio: 1 / 1; background: #eef0f6; }
 .tarjeta-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .3s ease; }
@@ -268,7 +268,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Colección horizontal */
 .horizontal { padding: clamp(56px, 8vw, 90px) 0; overflow: hidden; }
-.horizontal-cabecera { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
+.horizontal-cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 30px; width: 100%; box-sizing: border-box; }
 .horizontal-cabecera h2 { color: var(--navy); font-size: clamp(2.2rem, 6vw, 4.5rem); margin: 0; }
 .horizontal-contador { font: clamp(1.5rem, 3vw, 2.4rem) var(--titulos); color: var(--navy); margin: 0; }
 .horizontal-contador span { color: var(--azul); }
@@ -315,5 +315,9 @@ html.lenis, html.lenis body { height: auto; }
   .hero-3d-fijo { align-items: flex-end; padding-bottom: 14vh; }
   .ruta { height: 90px; }
   .horizontal-pista .tarjeta { flex-basis: 72vw; }
+  .horizontal-contador { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Evita desbordamiento lateral en móvil (marquesina girada y etiquetas ocultas de las tarjetas) */
+html, body { overflow-x: clip; }

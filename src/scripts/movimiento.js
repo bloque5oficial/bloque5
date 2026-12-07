@@ -53,6 +53,11 @@ if (!reducir) {
   gsap.utils.toArray('[data-revelar]').forEach(el => {
     gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
+  // Tarjetas de producto y de contacto que entran en cascada (tienda, ficha y contacto)
+  ScrollTrigger.batch('.rejilla > *, .contacto-tarjetas > *', {
+    start: 'top 92%', once: true,
+    onEnter: els => gsap.from(els, { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }),
+  });
   // Parallax en imágenes
   gsap.utils.toArray('[data-parallax]').forEach(el => {
     gsap.fromTo(el, { yPercent: -10 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: el.parentElement, scrub: true } });
@@ -89,6 +94,7 @@ if (lienzo) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
     tl.to(titulo, { scale: 0.7, yPercent: -40, opacity: 0, ease: 'none' }, 0)
       .to('.hero-3d-sub', { opacity: 0, y: -40, ease: 'none' }, 0)
+      .to('.hero-3d-scroll', { opacity: 0, duration: 0.12, ease: 'none' }, 0)
       .fromTo('.hero-3d-lema', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, ease: 'none' }, 0.35)
       .to('.hero-3d-lema', { opacity: 0, ease: 'none' }, 0.85);
   }
@@ -99,7 +105,7 @@ const horizontal = document.querySelector('.horizontal');
 if (horizontal && escritorio && !reducir) {
   const pista = horizontal.querySelector('.horizontal-pista');
   const contador = horizontal.querySelector('.horizontal-contador span');
-  const tarjetas = pista.children.length;
+  const tarjetas = pista.querySelectorAll('.tarjeta').length;
   const distancia = () => pista.scrollWidth - window.innerWidth + 80;
   gsap.to(pista, {
     x: () => -distancia(), ease: 'none',

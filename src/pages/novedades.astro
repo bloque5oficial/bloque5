@@ -11,7 +11,7 @@ const entradas = Object.values(import.meta.glob<any>('../content/historias/*.md'
       {entradas.map(({ frontmatter: f, Content }) => (
         <article class="entrada">
           {f.imagen && <img src={f.imagen} alt={f.imagenAlt ?? ''} width="1200" height="900">}
-          <h2>{f.titulo}</h2>
+          <h2 data-titular>{f.titulo}</h2>
           <Content />
         </article>
       ))}

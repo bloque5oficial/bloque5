@@ -296,16 +296,30 @@ export function iniciarAvion(canvas, { ligero = false, estatico = false } = {}) 
   escena.add(avion);
   const llamas = avion.children.filter(c => c.name === 'llama');
 
-  // Estelas: partículas que nacen en las puntas de ala y se quedan en el aire
-  const N = ligero ? 260 : 600;
+  // Estelas: partículas suaves que nacen en las puntas de ala; se rellenan los huecos entre
+  // fotogramas para que se vea un hilo continuo y se apagan poco a poco
+  const POR_TRAMO = ligero ? 3 : 5;
+  const N = ligero ? 900 : 2200;
+  const DECAE = ligero ? 0.009 : 0.0055;
   const pos = new Float32Array(N * 3).fill(9999);
+  const col = new Float32Array(N * 3);
   const vida = new Float32Array(N);
   const geoEstela = new THREE.BufferGeometry();
   geoEstela.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const estela = new THREE.Points(geoEstela, new THREE.PointsMaterial({ color: 0xffffff, size: 0.07, transparent: true, opacity: 0.65, depthWrite: false }));
+  geoEstela.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const cEst = document.createElement('canvas');
+  cEst.width = cEst.height = 64;
+  const gx = cEst.getContext('2d'), grad = gx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.4, 'rgba(255,255,255,.45)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+  gx.fillStyle = grad; gx.fillRect(0, 0, 64, 64);
+  const estela = new THREE.Points(geoEstela, new THREE.PointsMaterial({
+    size: 0.13, map: new THREE.CanvasTexture(cEst), vertexColors: true, transparent: true,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+  }));
   escena.add(estela);
   let iEstela = 0;
   const puntas = [new THREE.Vector3(-1.65, -0.23, 1.78), new THREE.Vector3(1.65, -0.23, 1.78)];
+  const previas = [null, null];
   const tmp = new THREE.Vector3();
 
   // Estrellas de fondo
@@ -360,13 +374,29 @@ export function iniciarAvion(canvas, { ligero = false, estatico = false } = {}) 
     llamas.forEach(l => { l.scale.set(1, 1 + Math.sin(t * 40) * 0.15, 1); });
     if (!estatico) {
       avion.updateMatrixWorld();
-      for (const p of puntas) {
+      puntas.forEach((p, k) => {
         tmp.copy(p).applyMatrix4(avion.matrixWorld);
-        pos.set([tmp.x, tmp.y, tmp.z], iEstela * 3);
-        vida[iEstela] = 1;
-        iEstela = (iEstela + 1) % N;
+        const antes = previas[k] || tmp.clone();
+        for (let s2 = 1; s2 <= POR_TRAMO; s2++) {
+          const f = s2 / POR_TRAMO;
+          pos[iEstela * 3] = antes.x + (tmp.x - antes.x) * f;
+          pos[iEstela * 3 + 1] = antes.y + (tmp.y - antes.y) * f;
+          pos[iEstela * 3 + 2] = antes.z + (tmp.z - antes.z) * f;
+          vida[iEstela] = 1;
+          iEstela = (iEstela + 1) % N;
+        }
+        previas[k] = tmp.clone();
+      });
+      for (let i = 0; i < N; i++) {
+        if (vida[i] > 0) {
+          vida[i] -= DECAE;
+          pos[i * 3 + 1] += 0.0015;
+          const v = Math.max(0, vida[i]) * 0.55;
+          col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = v;
+          if (vida[i] <= 0) pos[i * 3] = 9999;
+        }
       }
-      for (let i = 0; i < N; i++) { if (vida[i] > 0) { vida[i] -= 0.006; pos[i * 3 + 1] += 0.002; if (vida[i] <= 0) pos[i * 3] = 9999; } }
+      geoEstela.attributes.color.needsUpdate = true;
       geoEstela.attributes.position.needsUpdate = true;
       estrellas.rotation.y = t * 0.004;
     }
