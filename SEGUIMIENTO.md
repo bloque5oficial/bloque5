@@ -26,6 +26,7 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Jorge no veía ninguna animación en su móvil. En un móvil simulado (Playwright) sí funcionan; la causa más probable es que su teléfono tenga activado "reducir movimiento"/"quitar animaciones" (o ahorro de batería), y el prototipo lo desactivaba todo en ese caso. Otra posibilidad: haber abierto bloque5.com (sin animaciones) en lugar de la vista previa.
 - `src/scripts/movimiento.js`: con `prefers-reduced-motion: reduce` ahora hay fundidos suaves (titulares, bloques, tarjetas y texto del hero) en lugar de nada; siguen desactivados scroll suave, parallax y desplazamientos. El avión 3D se muestra quieto.
 - Si el módulo 3D no carga (navegador sin WebGL o antiguo), se muestra la foto de respaldo (`.sin-3d`) en lugar de un hero vacío.
+- Confirmado con la grabación de Jorge (iPhone 15): el 3D carga, pero el móvil tiene "Reducir movimiento" activado. Pendiente de Jorge: decidir si con esa opción se mantiene la versión suave, animaciones completas o un término medio.
 
 ### 2026-12-07 · Claude Code · Pulido del prototipo (rama `fase2-interactiva`)
 - Jorge dio el Eurofighter v7 por bueno y pidió pulir el resto del prototipo.
