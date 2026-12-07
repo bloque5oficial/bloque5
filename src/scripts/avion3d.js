@@ -14,19 +14,19 @@ const suave = t => t * t * (3 - 2 * t);
 // Sección del fuselaje en cada punto z: semiancho, altura superior, altura inferior y "cuadratura"
 const ESTACIONES = [
   //   z     semiancho  arriba  abajo  forma  centro (el morro cae ligeramente)
-  [-2.45, 0.004, 0.004, -0.004, 2.0, -0.09],
-  [-2.25, 0.075, 0.07, -0.07, 2.0, -0.08],
-  [-2.0, 0.135, 0.125, -0.12, 2.1, -0.06],
-  [-1.75, 0.175, 0.17, -0.15, 2.2, -0.035],
-  [-1.45, 0.2, 0.21, -0.17, 2.4, -0.01],   // cabina
-  [-1.17, 0.23, 0.22, -0.2, 2.6, 0],
-  [-0.9, 0.27, 0.22, -0.25, 3.0, 0],      // la panza crece suave: las tomas van en una pieza aparte
-  [-0.55, 0.295, 0.225, -0.31, 3.2, 0],
-  [0.0, 0.31, 0.225, -0.34, 3.1, 0],       // zona de motores: solo algo más ancha que la cabina
-  [0.9, 0.31, 0.21, -0.32, 2.9, 0],
-  [1.6, 0.29, 0.18, -0.27, 2.7, 0],
-  [2.05, 0.26, 0.15, -0.21, 2.5, 0],
-  [2.22, 0.24, 0.13, -0.18, 2.4, 0],
+  [-2.46, 0.004, 0.004, -0.004, 2.0, -0.03],
+  [-2.2, 0.07, 0.07, -0.06, 2.0, -0.03],
+  [-1.95, 0.12, 0.12, -0.1, 2.1, -0.02],
+  [-1.7, 0.165, 0.165, -0.13, 2.2, -0.01],
+  [-1.4, 0.2, 0.2, -0.16, 2.4, 0],          // cabina
+  [-1.1, 0.23, 0.22, -0.19, 2.6, 0],
+  [-0.8, 0.27, 0.23, -0.24, 3.0, 0],        // tomas de aire (pieza aparte bajo la panza)
+  [-0.45, 0.3, 0.23, -0.3, 3.2, 0],
+  [0.2, 0.31, 0.22, -0.32, 3.1, 0],         // motores: ancho casi constante hasta la cola
+  [1.0, 0.31, 0.2, -0.3, 2.9, 0],
+  [1.7, 0.31, 0.18, -0.26, 2.7, 0],
+  [2.1, 0.3, 0.16, -0.22, 2.5, 0],
+  [2.2, 0.29, 0.15, -0.21, 2.4, 0],
 ];
 function seccion(z) {
   let i = 0;
@@ -134,7 +134,7 @@ export function crearAvion() {
   // Radomo (punta del morro) en un gris algo más oscuro
   const punta = torno([[0.0005, -2.46], [0.05, -2.32], [0.09, -2.15]], radomo, 32);
   punta.scale.set(1, 0.92, 1);
-  punta.position.y = -0.08;
+  punta.position.y = -0.03;
   avion.add(punta);
 
   // Lomo dorsal suave detrás de la cabina
@@ -145,11 +145,11 @@ export function crearAvion() {
 
   // Cabina en lágrima: parabrisas que nace del morro y se funde con el lomo, con su arco
   const cabina = new THREE.Group();
-  cabina.add(torno([[0.0005, -1.78], [0.06, -1.68], [0.115, -1.52], [0.14, -1.35], [0.138, -1.18], [0.11, -1.0], [0.06, -0.88], [0.0005, -0.8]], cristal, 40));
-  const arco = new THREE.Mesh(new THREE.TorusGeometry(0.134, 0.006, 8, 32, Math.PI), grisOsc);
+  cabina.add(torno([[0.0005, -1.8], [0.06, -1.7], [0.118, -1.54], [0.148, -1.34], [0.146, -1.14], [0.118, -0.94], [0.065, -0.78], [0.0005, -0.68]], cristal, 40));
+  const arco = new THREE.Mesh(new THREE.TorusGeometry(0.139, 0.006, 8, 32, Math.PI), grisOsc);
   arco.position.z = -1.4;
   cabina.add(arco);
-  cabina.scale.set(0.98, 1.3, 1);
+  cabina.scale.set(0.98, 1.4, 1);
   cabina.position.y = 0.155;
   avion.add(cabina);
 
@@ -173,7 +173,7 @@ export function crearAvion() {
   };
   const bocas = [boca(1), boca(-1)];
   perfil.holes.push(...bocas);
-  const L = 0.95, z0 = -1.1;
+  const L = 0.95, z0 = -1.0;
   const gT = new THREE.ExtrudeGeometry(perfil, { depth: L, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelSegments: 3, steps: 10, curveSegments: 12 });
   const pT = gT.attributes.position;
   for (let i = 0; i < pT.count; i++) {
@@ -192,70 +192,79 @@ export function crearAvion() {
   for (let i = 0; i < pF.count; i++) pF.setZ(i, z0 + 0.03 + (pF.getY(i) + 0.17) * 0.45);   // paralelo a la boca
   avion.add(new THREE.Mesh(gFondo, negro));
 
-  // --- Ala delta recortada (borde de ataque ~53°) ---
-  const ala = lamina([
-    [0.3, -0.35], [1.6, 1.38], [1.66, 1.45], [1.66, 1.92], [0.3, 1.98],
-    [-0.3, 1.98], [-1.66, 1.92], [-1.66, 1.45], [-1.6, 1.38], [-0.3, -0.35],
-  ], 0.045, gris);
-  ala.position.y = -0.12;
-  avion.add(ala);
+  // --- Ala delta (flecha ~53°) en dos mitades con ligero anhedro, como en las vistas reales ---
+  // Cada mitad lleva su flaperón, su pod de punta y dos carenados de actuadores por debajo
   for (const sx of [-1, 1]) {
-    const flap = lamina([[0.45 * sx, 1.76], [1.6 * sx, 1.72], [1.6 * sx, 1.92], [0.45 * sx, 1.97]], 0.05, grisOsc);
-    flap.position.y = -0.12;
-    avion.add(flap);
-  }
-  // Pods en las puntas del ala
-  for (const x of [-1.68, 1.68]) {
-    const pod = torno([[0.0005, 1.0], [0.04, 1.2], [0.045, 1.7], [0.035, 2.02]], grisOsc, 16);
-    pod.position.set(x, -0.12, 0);
-    avion.add(pod);
+    const mitad = new THREE.Group();
+    const m = pts => pts.map(([x, z]) => [x * sx, z]);
+    mitad.add(lamina(m([[0.3, -0.46], [1.58, 1.08], [1.63, 1.14], [1.63, 1.6], [0.3, 1.6]]), 0.045, gris));
+    mitad.add(lamina(m([[0.42, 1.44], [1.56, 1.44], [1.56, 1.6], [0.42, 1.6]]), 0.05, grisOsc));
+    const pod = torno([[0.0005, 0.88], [0.04, 1.02], [0.048, 1.2], [0.048, 1.6], [0.035, 1.76], [0.0005, 1.8]], grisOsc, 16);
+    pod.position.x = 1.65 * sx;
+    mitad.add(pod);
+    for (const x of [0.72, 1.18]) {
+      const act = torno([[0.0005, 0.95], [0.022, 1.12], [0.026, 1.5], [0.018, 1.7], [0.0005, 1.76]], gris, 12);
+      act.position.set(x * sx, -0.035, 0);
+      mitad.add(act);
+    }
+    mitad.position.y = -0.15;
+    mitad.rotation.z = -sx * 0.05;
+    avion.add(mitad);
   }
 
-  // --- Canards, a los lados de las tomas de aire, bajo la cabina ---
-  const canard = lamina([
-    [0.18, -0.2], [0.78, 0.18], [0.8, 0.33], [0.18, 0.3],
-    [-0.18, 0.3], [-0.8, 0.33], [-0.78, 0.18], [-0.18, -0.2],
-  ], 0.028, gris);
-  canard.position.set(0, -0.02, -1.22);
-  avion.add(canard);
+  // --- Canards: muy adelantados, bajo la cabina y algo caídos hacia fuera ---
+  for (const sx of [-1, 1]) {
+    const c = lamina([[0.18, -1.78], [0.64, -1.3], [0.66, -1.22], [0.18, -1.08]].map(([x, z]) => [x * sx, z]), 0.026, gris);
+    const g = new THREE.Group();
+    g.add(c);
+    g.position.y = -0.03;
+    g.rotation.z = -sx * 0.12;
+    avion.add(g);
+  }
 
-  // --- Deriva: borde de ataque en flecha y punta inclinada y redondeada (no cuadrada) ---
+  // --- Deriva: grande, muy retrasada, con la punta sobresaliendo por detrás de las toberas ---
   const sh = new THREE.Shape();
-  sh.moveTo(0.8, 0);
-  sh.lineTo(1.78, 0.9);                       // borde de ataque
-  sh.quadraticCurveTo(1.86, 0.97, 1.95, 0.96); // punta redondeada
-  sh.lineTo(2.12, 0.86);                      // punta inclinada hacia atrás
-  sh.lineTo(2.1, 0.0);                        // borde de salida (timón)
-  sh.lineTo(0.8, 0);
+  sh.moveTo(1.28, 0);
+  sh.lineTo(2.26, 0.74);                        // borde de ataque
+  sh.quadraticCurveTo(2.32, 0.8, 2.42, 0.8);    // punta
+  sh.lineTo(2.6, 0.78);
+  sh.lineTo(2.25, 0.0);                         // borde de salida (timón)
+  sh.lineTo(1.28, 0);
   const gD = new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.012, bevelSegments: 2, curveSegments: 8 });
   gD.translate(0, 0, -0.02);
   gD.rotateY(-Math.PI / 2);
   const deriva = new THREE.Mesh(gD, gris);
-  deriva.position.y = 0.18;
+  deriva.position.y = 0.16;
   avion.add(deriva);
-  const timon = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.6, 0.16), grisOsc);
-  timon.position.set(0, 0.55, 2.03);
+  // Timón: franja más oscura junto al borde de salida
+  const sT = new THREE.Shape();
+  sT.moveTo(2.08, 0.08); sT.lineTo(2.29, 0.08); sT.lineTo(2.55, 0.66); sT.lineTo(2.36, 0.66); sT.lineTo(2.08, 0.08);
+  const gT2 = new THREE.ExtrudeGeometry(sT, { depth: 0.05, bevelEnabled: false });
+  gT2.translate(0, 0, -0.025);
+  gT2.rotateY(-Math.PI / 2);
+  const timon = new THREE.Mesh(gT2, grisOsc);
+  timon.position.y = 0.16;
   avion.add(timon);
 
-  // --- Dos toberas convergentes con anillo de pétalos y postcombustión en capas ---
+  // --- Dos toberas grandes, casi juntas, con anillo y postcombustión en capas ---
   const nucleo = new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
   const fuego = new THREE.MeshBasicMaterial({ color: AMARILLO, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false });
   const brasa = new THREE.MeshBasicMaterial({ color: 0xff9d2e, side: THREE.DoubleSide });
-  for (const x of [-0.115, 0.115]) {
-    const tob = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.112, 0.2, 28, 1, true), tobera);
+  for (const x of [-0.15, 0.15]) {
+    const tob = new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.138, 0.24, 32, 1, true), tobera);
     tob.rotation.x = Math.PI / 2;
-    tob.position.set(x, -0.05, 2.29);
+    tob.position.set(x, -0.04, 2.3);
     avion.add(tob);
-    const anillo = new THREE.Mesh(new THREE.TorusGeometry(0.099, 0.009, 8, 28), tobera);
-    anillo.position.set(x, -0.05, 2.39);
+    const anillo = new THREE.Mesh(new THREE.TorusGeometry(0.123, 0.01, 8, 32), tobera);
+    anillo.position.set(x, -0.04, 2.42);
     avion.add(anillo);
-    const fondo = new THREE.Mesh(new THREE.CircleGeometry(0.09, 24), brasa);
-    fondo.position.set(x, -0.05, 2.25);
+    const fondo = new THREE.Mesh(new THREE.CircleGeometry(0.115, 28), brasa);
+    fondo.position.set(x, -0.04, 2.26);
     avion.add(fondo);
-    for (const [r, l, m] of [[0.05, 0.22, nucleo], [0.088, 0.42, fuego]]) {
+    for (const [r, l, m] of [[0.06, 0.24, nucleo], [0.105, 0.46, fuego]]) {
       const llama = new THREE.Mesh(new THREE.ConeGeometry(r, l, 20, 1, true), m);
       llama.rotation.x = Math.PI / 2;
-      llama.position.set(x, -0.05, 2.39 + l / 2);
+      llama.position.set(x, -0.04, 2.42 + l / 2);
       llama.name = 'llama';
       avion.add(llama);
     }
@@ -296,7 +305,7 @@ export function iniciarAvion(canvas, { ligero = false, estatico = false } = {}) 
   const estela = new THREE.Points(geoEstela, new THREE.PointsMaterial({ color: 0xffffff, size: 0.07, transparent: true, opacity: 0.65, depthWrite: false }));
   escena.add(estela);
   let iEstela = 0;
-  const puntas = [new THREE.Vector3(-1.68, -0.12, 2.0), new THREE.Vector3(1.68, -0.12, 2.0)];
+  const puntas = [new THREE.Vector3(-1.65, -0.23, 1.78), new THREE.Vector3(1.65, -0.23, 1.78)];
   const tmp = new THREE.Vector3();
 
   // Estrellas de fondo

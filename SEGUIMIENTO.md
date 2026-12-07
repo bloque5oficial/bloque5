@@ -22,6 +22,13 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-07 · Claude Code · Eurofighter v7: proporciones medidas de las vistas del modelo 3D (rama `fase2-interactiva`)
+- Jorge pasó capturas (planta, perfil, frente, detrás y 3/4) de un modelo 3D del Eurofighter. El PDF 3D original usa un formato comprimido propietario de Adobe (RHAdobeMesh) que no se pudo extraer; solo se usaron las capturas como referencia visual. El PDF y sus capturas no se guardan en el repo.
+- `src/scripts/avion3d.js`: nueva tabla `ESTACIONES` (morro centrado, ancho casi constante desde las tomas hasta la cola); tomas en el 31 % de la longitud; cabina más larga y alta.
+- Ala en dos mitades con ligero anhedro, raíz del borde de ataque al 42 % y borde de salida al 85 % de la longitud; pods de punta más largos y dos carenados de actuadores bajo cada ala.
+- Canards más adelantados (15–27 %), algo caídos hacia fuera. Deriva más retrasada, con la punta sobresaliendo por detrás de las toberas y timón marcado.
+- Toberas más grandes y casi juntas (radio 0,135, separación ±0,15). Puntos de estela movidos a los nuevos pods.
+
 ### 2026-12-07 · Claude Code · Eurofighter v6: sin sonda y tomas más estilizadas (rama `fase2-interactiva`)
 - Comentarios de Jorge: el radomo del Eurofighter no lleva sonda pitot; tomas de aire más estilizadas.
 - `src/scripts/avion3d.js`: eliminada la sonda del morro. Toma ventral más baja y estrecha, con costados que se cierran hacia abajo, labio más fino, boca más inclinada y transición más larga hacia la panza.
