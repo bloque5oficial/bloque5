@@ -1,6 +1,8 @@
 /* Bloque 5 · capa de movimiento: scroll suave, animaciones al hacer scroll,
    cursor avión, botones magnéticos y giro de prendas.
-   Todo se desactiva si el sistema pide "reducir movimiento". */
+   Si el sistema pide "reducir movimiento" se usa un término medio: sin scroll suave, parallax,
+   marquesina ni cursor, pero con las animaciones ligadas al scroll (vuelo del avión, carrusel,
+   ruta) y fundidos en lugar de desplazamientos. */
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const punteroFino = window.matchMedia('(pointer: fine)').matches;
 const escritorio = window.matchMedia('(min-width: 900px)').matches;
-document.documentElement.classList.add(reducir ? 'sin-movimiento' : 'con-movimiento');
+document.documentElement.classList.add(reducir ? 'movimiento-medio' : 'con-movimiento');
 
 // ---------- Scroll suave ----------
 let lenis = null;
@@ -42,7 +44,7 @@ if (reducir) {
   // Con "reducir movimiento" activado en el sistema no hay desplazamientos ni scroll suave,
   // pero sí fundidos suaves para que la web no se vea "muerta"
   const fundido = { opacity: 0, duration: 0.8, ease: 'power1.out' };
-  gsap.utils.toArray('[data-titular], [data-revelar], .hero-3d-texto').forEach(el => {
+  gsap.utils.toArray('[data-titular], [data-revelar]').forEach(el => {
     gsap.from(el, { ...fundido, scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
   ScrollTrigger.batch('.rejilla > *, .contacto-tarjetas > *', {
@@ -94,12 +96,19 @@ if (lienzo) {
   const hero = document.querySelector('.hero-3d');
   const titulo = hero.querySelector('.hero-3d-titulo');
   import('./avion3d.js').then(({ iniciarAvion }) => {
-    const avion = iniciarAvion(lienzo, { ligero: !escritorio, estatico: reducir });
+    const avion = iniciarAvion(lienzo, { ligero: !escritorio });
     hero.classList.add('listo');
-    if (!reducir) ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true,
+    ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true,
       onUpdate: s => avion.setProgreso(s.progress) });
   }).catch(() => hero.classList.add('sin-3d'));   // navegador sin WebGL o demasiado antiguo: foto de respaldo
-  if (!reducir) {
+  if (reducir) {
+    // Término medio: el texto se desvanece y el lema aparece, sin escalados ni desplazamientos
+    const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
+    tl.to('.hero-3d-texto', { opacity: 0, duration: 0.25, ease: 'none' }, 0)
+      .to('.hero-3d-scroll', { opacity: 0, duration: 0.12, ease: 'none' }, 0)
+      .fromTo('.hero-3d-lema', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none' }, 0.35)
+      .to('.hero-3d-lema', { opacity: 0, duration: 0.15, ease: 'none' }, 0.85);
+  } else {
     gsap.from(dividir(titulo), { yPercent: 120, rotate: 6, duration: 1.2, ease: 'power4.out', stagger: 0.08, delay: 0.2 });
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
     tl.to(titulo, { scale: 0.7, yPercent: -40, opacity: 0, ease: 'none' }, 0)
@@ -112,7 +121,7 @@ if (lienzo) {
 
 // ---------- Colección en scroll horizontal (escritorio) ----------
 const horizontal = document.querySelector('.horizontal');
-if (horizontal && escritorio && !reducir) {
+if (horizontal && escritorio) {
   const pista = horizontal.querySelector('.horizontal-pista');
   const contador = horizontal.querySelector('.horizontal-contador span');
   const tarjetas = pista.querySelectorAll('.tarjeta').length;
@@ -131,7 +140,7 @@ if (horizontal && escritorio && !reducir) {
 document.querySelectorAll('.ruta').forEach(ruta => {
   const camino = ruta.querySelector('path');
   const avioneta = ruta.querySelector('.ruta-avion');
-  if (!camino || reducir) return;
+  if (!camino) return;
   const largo = camino.getTotalLength();
   camino.style.strokeDasharray = largo;
   camino.style.strokeDashoffset = largo;

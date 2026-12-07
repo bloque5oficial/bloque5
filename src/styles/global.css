@@ -290,6 +290,7 @@ html.lenis, html.lenis body { height: auto; }
 .pasos-oscuro p { color: var(--texto-suave); }
 .pasos-oscuro li::before { background: var(--amarillo); color: var(--navy); }
 .sin-movimiento .ruta-avion { display: none; }
+.movimiento-medio .hero-3d-scroll { animation: none; }
 
 /* Prenda girable */
 .girable { perspective: 1200px; position: relative; cursor: grab; touch-action: pan-y; user-select: none; }

@@ -22,6 +22,11 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-07 · Claude Code · Prueba "término medio" para reducir movimiento (rama `fase2-termino-medio`)
+- Jorge pidió ver cómo quedaría el término medio. Rama nueva a partir de `fase2-interactiva`; vista previa: https://fase2-termino-medio.bloque5.pages.dev
+- Con "reducir movimiento": clase `movimiento-medio`; se mantienen el vuelo del avión ligado al scroll, el carrusel horizontal (escritorio) y la ruta dibujada; el texto del hero y el lema solo se funden (sin escalados). Siguen desactivados scroll suave, parallax, marquesina en movimiento y cursor avión.
+- Sin esa opción, la web es idéntica a `fase2-interactiva`. Pendiente de Jorge: elegir versión.
+
 ### 2026-12-07 · Claude Code · Animaciones en móvil con "reducir movimiento" (rama `fase2-interactiva`)
 - Jorge no veía ninguna animación en su móvil. En un móvil simulado (Playwright) sí funcionan; la causa más probable es que su teléfono tenga activado "reducir movimiento"/"quitar animaciones" (o ahorro de batería), y el prototipo lo desactivaba todo en ese caso. Otra posibilidad: haber abierto bloque5.com (sin animaciones) en lugar de la vista previa.
 - `src/scripts/movimiento.js`: con `prefers-reduced-motion: reduce` ahora hay fundidos suaves (titulares, bloques, tarjetas y texto del hero) en lugar de nada; siguen desactivados scroll suave, parallax y desplazamientos. El avión 3D se muestra quieto.
