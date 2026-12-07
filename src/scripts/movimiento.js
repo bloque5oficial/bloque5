@@ -156,22 +156,20 @@ document.querySelectorAll('.ruta').forEach(ruta => {
     } });
 });
 
-// ---------- Cursor avión (solo ratón) ----------
+// ---------- Cursor con el emblema de Bloque 5 (solo ratón) ----------
 if (punteroFino && !reducir) {
   const cursor = document.createElement('div');
   cursor.className = 'cursor-avion';
   cursor.setAttribute('aria-hidden', 'true');
-  cursor.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 1.5l1.6 6.2 7.4 6.3v1.6l-7.2-2.2-.5 5 2.4 1.9v1.2L12 20.4l-3.7 1.1v-1.2l2.4-1.9-.5-5-7.2 2.2V14l7.4-6.3z"/></svg>';
+  cursor.innerHTML = '<img src="/img/cursor-bloque5.png" alt="" width="160" height="160">';   // emblema del logo de Bloque 5
   document.body.append(cursor);
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, ang = 0;
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cursor.classList.add('visible'); });
   document.addEventListener('pointerleave', () => cursor.classList.remove('visible'));
   document.addEventListener('pointerover', e => cursor.classList.toggle('grande', !!e.target.closest('a, button, select, input, .girable')));
   gsap.ticker.add(() => {
-    const dx = x - cx, dy = y - cy;
-    cx += dx * 0.2; cy += dy * 0.2;
-    if (Math.hypot(dx, dy) > 2) ang += (((Math.atan2(dy, dx) * 180 / Math.PI + 90) - ang + 540) % 360 - 180) * 0.15;
-    cursor.style.transform = `translate(${cx}px, ${cy}px) rotate(${ang}deg)`;
+    cx += (x - cx) * 0.25; cy += (y - cy) * 0.25;   // sigue al ratón con un ligero retardo, siempre derecho
+    cursor.style.transform = `translate(${cx}px, ${cy}px)`;
   });
   document.documentElement.classList.add('cursor-propio');
 

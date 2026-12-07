@@ -22,6 +22,11 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-07 · Claude Code · Cursor con el emblema de Bloque 5 (rama `fase2-interactiva`)
+- Petición de Jorge: que el cursor sea el logo de Bloque 5.
+- Nuevo `public/img/cursor-bloque5.png` (160×160): emblema del logo (avión + arco) recortado de `logotext.webp`, en amarillo con contorno navy para que se vea sobre fondos claros y azules.
+- `movimiento.js`: el cursor usa esa imagen, sigue al ratón con un ligero retardo y ya no gira (siempre derecho). Tamaño 44 px, 58 px sobre enlaces y botones. Solo con ratón: en móvil no hay cursor.
+
 ### 2026-12-07 · Claude Code · Prueba "término medio" para reducir movimiento (rama `fase2-termino-medio`)
 - Jorge pidió ver cómo quedaría el término medio. Rama nueva a partir de `fase2-interactiva`; vista previa: https://fase2-termino-medio.bloque5.pages.dev
 - Con "reducir movimiento": clase `movimiento-medio`; se mantienen el vuelo del avión ligado al scroll, el carrusel horizontal (escritorio) y la ruta dibujada; el texto del hero y el lema solo se funden (sin escalados). Siguen desactivados scroll suave, parallax, marquesina en movimiento y cursor avión.
