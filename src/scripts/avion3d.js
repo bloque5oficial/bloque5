@@ -136,11 +136,6 @@ export function crearAvion() {
   punta.scale.set(1, 0.92, 1);
   punta.position.y = -0.08;
   avion.add(punta);
-  // Sonda pitot en la punta
-  const pitot = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.007, 0.26, 8), grisOsc);
-  pitot.rotation.x = Math.PI / 2;
-  pitot.position.set(0, -0.08, -2.58);
-  avion.add(pitot);
 
   // Lomo dorsal suave detrás de la cabina
   const lomo = torno([[0.0005, -1.05], [0.07, -0.8], [0.09, 0.4], [0.07, 1.4], [0.0005, 1.95]], gris, 24);
@@ -160,17 +155,17 @@ export function crearAvion() {
 
   // --- Toma de aire ventral en "sonrisa": una pieza con dos bocas, labio inferior adelantado ---
   const perfil = new THREE.Shape();
-  perfil.moveTo(-0.23, -0.17);
-  perfil.lineTo(0.23, -0.17);
-  perfil.quadraticCurveTo(0.255, -0.17, 0.252, -0.21);
-  perfil.lineTo(0.24, -0.3);
-  perfil.quadraticCurveTo(0.13, -0.395, 0, -0.39);
-  perfil.quadraticCurveTo(-0.13, -0.395, -0.24, -0.3);
-  perfil.lineTo(-0.252, -0.21);
-  perfil.quadraticCurveTo(-0.255, -0.17, -0.23, -0.17);
+  perfil.moveTo(-0.215, -0.17);
+  perfil.lineTo(0.215, -0.17);
+  perfil.quadraticCurveTo(0.24, -0.172, 0.235, -0.2);
+  perfil.quadraticCurveTo(0.225, -0.29, 0.15, -0.34);         // costados que se cierran hacia abajo
+  perfil.quadraticCurveTo(0.08, -0.365, 0, -0.362);
+  perfil.quadraticCurveTo(-0.08, -0.365, -0.15, -0.34);
+  perfil.quadraticCurveTo(-0.225, -0.29, -0.235, -0.2);
+  perfil.quadraticCurveTo(-0.24, -0.172, -0.215, -0.17);
   const boca = sx => {
     const h = new THREE.Path();
-    const pts = [[0.018, -0.198], [0.218, -0.198], [0.212, -0.27], [0.12, -0.328], [0.018, -0.336]];
+    const pts = [[0.016, -0.19], [0.205, -0.19], [0.196, -0.25], [0.13, -0.312], [0.016, -0.325]];
     h.moveTo(sx * pts[0][0], pts[0][1]);
     pts.slice(1).forEach(([x, y]) => h.lineTo(sx * x, y));
     h.lineTo(sx * pts[0][0], pts[0][1]);
@@ -179,12 +174,12 @@ export function crearAvion() {
   const bocas = [boca(1), boca(-1)];
   perfil.holes.push(...bocas);
   const L = 0.95, z0 = -1.1;
-  const gT = new THREE.ExtrudeGeometry(perfil, { depth: L, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 2, steps: 8, curveSegments: 10 });
+  const gT = new THREE.ExtrudeGeometry(perfil, { depth: L, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelSegments: 3, steps: 10, curveSegments: 12 });
   const pT = gT.attributes.position;
   for (let i = 0; i < pT.count; i++) {
     let x = pT.getX(i), y = pT.getY(i), z = pT.getZ(i) + z0;
-    if (z < z0 + 0.05) z += (y + 0.17) * 0.32;                     // boca inclinada: abajo más adelantada
-    const t = suave(Math.min(1, Math.max(0, (z - (z0 + 0.45)) / 0.5)));
+    if (z < z0 + 0.05) z += (y + 0.17) * 0.45;                     // boca inclinada: abajo más adelantada
+    const t = suave(Math.min(1, Math.max(0, (z - (z0 + 0.3)) / 0.65)));
     y = -0.17 + (y + 0.17) * (1 - 0.45 * t);                        // al final se esconde en la panza
     x *= 1 - 0.12 * t;
     pT.setXYZ(i, x, y, z);
@@ -194,7 +189,7 @@ export function crearAvion() {
   // Fondo oscuro de los conductos, algo hundido
   const gFondo = new THREE.ShapeGeometry(bocas.map(h => new THREE.Shape(h.getPoints())));
   const pF = gFondo.attributes.position;
-  for (let i = 0; i < pF.count; i++) pF.setZ(i, z0 + 0.03 + (pF.getY(i) + 0.17) * 0.32);   // paralelo a la boca
+  for (let i = 0; i < pF.count; i++) pF.setZ(i, z0 + 0.03 + (pF.getY(i) + 0.17) * 0.45);   // paralelo a la boca
   avion.add(new THREE.Mesh(gFondo, negro));
 
   // --- Ala delta recortada (borde de ataque ~53°) ---

@@ -22,6 +22,10 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-07 · Claude Code · Eurofighter v6: sin sonda y tomas más estilizadas (rama `fase2-interactiva`)
+- Comentarios de Jorge: el radomo del Eurofighter no lleva sonda pitot; tomas de aire más estilizadas.
+- `src/scripts/avion3d.js`: eliminada la sonda del morro. Toma ventral más baja y estrecha, con costados que se cierran hacia abajo, labio más fino, boca más inclinada y transición más larga hacia la panza.
+
 ### 2026-12-07 · Claude Code · Eurofighter v5: más detalle y acabado realista (rama `fase2-interactiva`)
 - Petición de Jorge: "dale otra vuelta y mejora aún más el diseño".
 - `src/scripts/avion3d.js`: toma de aire ventral nueva en forma de "sonrisa" (una pieza con dos bocas, labio inferior adelantado e integrada en la panza); sustituye a las bocas planas y al labio que parecía un patín.
