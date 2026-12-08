@@ -18,10 +18,16 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 | Claude | Fase 2: web interactiva (3D, animaciones de scroll) | todo el repo | Hecho y publicado en `main` (2026-12-08) |
 
 ## Pendientes para Jorge
-- Rellenar los campos `[...]` de `src/pages/aviso-legal.astro`, `privacidad.astro` y `envios-devoluciones.astro` (titular, NIF, domicilio, condiciones de envío).
+- Consultar con un gestor (alta censal/autónomo y datos de titular exigidos por la LSSI). Después, sustituir el texto provisional "datos disponibles a petición" de `aviso-legal.astro` y `privacidad.astro` por nombre, NIF y domicilio, y concretar zona, coste, plazo y gastos de devolución en `envios-devoluciones.astro`.
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-08 · Claude Code · Páginas legales sin huecos [ ] (`main`)
+- Jorge y María venden sin ser autónomos ni empresa. Se le explicó (orientativo, no asesoría) que la LSSI pide identificar al vendedor habitual y que conviene consultar a un gestor. Decisión de Jorge: sustituir los huecos por un texto provisional.
+- `aviso-legal.astro` y `privacidad.astro`: titular "Bloque 5" y "datos del titular disponibles a petición" en bloque5oficial@gmail.com.
+- `envios-devoluciones.astro`: zona, coste y plazo "te los confirmamos al responder a tu pedido"; gastos de devolución y cambios de talla "escríbenos antes de enviar nada".
+- Ojo: el texto provisional no cumple del todo la LSSI si la venta se considera habitual.
+
 ### 2026-12-08 · Claude Code · Fase 2 publicada como web oficial (`main`)
 - Jorge aprobó publicar el prototipo como la web oficial de bloque5.com.
 - Se fusionó `main` en `fase2-interactiva` y después `main` avanzó hasta ella. Conflictos resueltos: portada, `Base.astro` y `global.css` del prototipo; se elimina `src/scripts/cursor.js` y los estilos `.cursor-logo` (el cursor con el emblema vive en `movimiento.js`, `.cursor-avion`, mismo aspecto y tamaño 33/44 px).
