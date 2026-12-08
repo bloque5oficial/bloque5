@@ -22,7 +22,7 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 ## Pendientes para Jorge
 - Consultar con un gestor (alta censal/autónomo y datos de titular exigidos por la LSSI). Después, sustituir el texto provisional "datos disponibles a petición" de `aviso-legal.astro` y `privacidad.astro` por nombre, NIF y domicilio, y concretar zona, coste, plazo y gastos de devolución en `envios-devoluciones.astro`.
 - SEO (checklist de un reel revisado el 2026-12-08): en Search Console enviar `https://bloque5.com/sitemap.xml` y pedir indexación de la portada; activar Cloudflare Web Analytics (sin cookies) en el panel de Cloudflare Pages. Google Perfil de Empresa: no aplica por ahora (tienda solo online).
-- SEO fuera de la web (2026-12-08): poner `https://bloque5.com` en la bio de Instagram y en publicaciones/historias; pedir enlaces a amigos, clubes, foros y blogs de aviación; crear perfiles con el mismo nombre "Bloque 5" y enlace a la web (Facebook, TikTok, Pinterest, LinkedIn); en Search Console revisar cada pocos días "Páginas" y "Rendimiento"; pedir indexación también de `/productos` y de las fichas.
+- SEO fuera de la web (2026-12-08): ~~poner `https://bloque5.com` en la bio de Instagram~~ (hecho por Jorge el 08-12); enlazar la web también en publicaciones/historias; pedir enlaces a amigos, clubes, foros y blogs de aviación; crear perfiles con el mismo nombre "Bloque 5" y enlace a la web (Facebook, TikTok, Pinterest, LinkedIn); en Search Console revisar cada pocos días "Páginas" y "Rendimiento"; pedir indexación también de `/productos` y de las fichas.
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
