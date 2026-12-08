@@ -22,6 +22,11 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-08 · Claude Code · Foto de las pegatinas en la sección Comunidad (rama `fase2-interactiva`)
+- Jorge pidió reutilizar la foto de fondo de la portada publicada (`public/img/fotoinicio1.webp`, pegatinas con el emblema), a la que tienen mucho cariño. En el prototipo había quedado solo como respaldo del hero 3D.
+- `src/pages/index.astro`: "Únete a la tripulación" lleva ahora esa foto de fondo con parallax suave (`data-parallax`) y un velo azul para que el texto se lea. Estilos `.banda-foto` al final de `global.css`.
+- En la web publicada (`main`) no se toca: allí la foto ya es el fondo de la portada.
+
 ### 2026-12-07 · Claude Code · Portada en el orden del menú y cursor más pequeño (`fase2-interactiva` y `main`)
 - Petición de Jorge: la portada debe seguir el orden del menú (Inicio → Tienda → Historia → contacto y proceso) y el cursor con el logo un 25 % más pequeño.
 - Prototipo (`src/pages/index.astro`): hero → marquesina → colección (tienda) → historia → comunidad (contacto) → cómo comprar (proceso). Cursor `.cursor-avion` 33 px (44 px sobre enlaces).

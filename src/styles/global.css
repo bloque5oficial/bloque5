@@ -322,3 +322,11 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Evita desbordamiento lateral en móvil (marquesina girada y etiquetas ocultas de las tarjetas) */
 html, body { overflow-x: clip; }
+
+/* Comunidad con la foto de las pegatinas de Bloque 5 de fondo (prototipo) */
+.banda-foto { position: relative; overflow: hidden; padding-block: clamp(90px, 14vw, 170px); background: var(--navy); }
+.banda-foto-fondo { position: absolute; inset: 0; z-index: 0; }
+.banda-foto-fondo img { width: 100%; height: 120%; margin-top: -10%; object-fit: cover; }
+.banda-foto-fondo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,12,63,.6) 0%, rgba(12,35,146,.62) 50%, rgba(0,12,63,.82) 100%); }
+.banda-foto .contenedor { position: relative; z-index: 1; }
+.banda-foto p { color: #e6eaf7; }
