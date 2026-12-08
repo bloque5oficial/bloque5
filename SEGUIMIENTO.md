@@ -16,12 +16,22 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 | Claude | Fase 0 | HTML estático | Hecho y publicado (`ca4ab9a`) |
 | Claude | Fase 1: migración a Astro + rediseño | todo el repo | Hecho y publicado en `main` (2026-12-05) |
 | Claude | Fase 2: web interactiva (3D, animaciones de scroll) | todo el repo | Hecho y publicado en `main` (2026-12-08) |
+| Claude | SEO: H1 ocultos con palabras clave | `index`, `contacto`, `productos`, `novedades`, `global.css` | En rama `claude/project-thread-8s1qrz`, pendiente de pasar a `main` |
 
 ## Pendientes para Jorge
 - Rellenar los campos `[...]` de `src/pages/aviso-legal.astro`, `privacidad.astro` y `envios-devoluciones.astro` (titular, NIF, domicilio, condiciones de envío).
+- SEO (checklist de un reel revisado el 2026-12-08): en Search Console enviar `https://bloque5.com/sitemap.xml` y pedir indexación de la portada; activar Cloudflare Web Analytics (sin cookies) en el panel de Cloudflare Pages. Google Perfil de Empresa: no aplica por ahora (tienda solo online).
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-08 · Claude Code · SEO: títulos H1 ocultos con palabras clave (rama `claude/project-thread-8s1qrz`)
+- Revisado un reel de SEO básico (Analytics, Perfil de Empresa, Search Console, encabezados H1–H6, robots.txt, palabras clave). Estado: robots.txt y verificación de Search Console OK; faltaban H1 con palabras clave.
+- Decisión de Jorge: **H1 oculto** (solo para Google y lectores de pantalla), sin cambiar el diseño.
+- `index`, `contacto`, `productos`: el titular visible ("¿Vuelas?", "Hablemos", "Nuestros productos") pasa de `<h1>` a `<p class="titulo-h1">` con el mismo aspecto, y se añade un `<h1 class="sr-only">` con "camisetas y sudaderas de aviación…".
+- `novedades`: no tenía H1; añadido `<h1 class="sr-only">` (historia de la marca de ropa de aviación).
+- `global.css`: `.titulo-h1` comparte los estilos de `h1`.
+- Pruebas: `npm run build` OK (13 páginas); Chrome headless 1280 px: titulares visibles idénticos, un solo H1 por página.
+
 ### 2026-12-08 · Claude Code · Fase 2 publicada como web oficial (`main`)
 - Jorge aprobó publicar el prototipo como la web oficial de bloque5.com.
 - Se fusionó `main` en `fase2-interactiva` y después `main` avanzó hasta ella. Conflictos resueltos: portada, `Base.astro` y `global.css` del prototipo; se elimina `src/scripts/cursor.js` y los estilos `.cursor-logo` (el cursor con el emblema vive en `movimiento.js`, `.cursor-avion`, mismo aspecto y tamaño 33/44 px).
