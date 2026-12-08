@@ -23,9 +23,17 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Consultar con un gestor (alta censal/autónomo y datos de titular exigidos por la LSSI). Después, sustituir el texto provisional "datos disponibles a petición" de `aviso-legal.astro` y `privacidad.astro` por nombre, NIF y domicilio, y concretar zona, coste, plazo y gastos de devolución en `envios-devoluciones.astro`.
 - SEO (checklist de un reel revisado el 2026-12-08): en Search Console enviar `https://bloque5.com/sitemap.xml` y pedir indexación de la portada; activar Cloudflare Web Analytics (sin cookies) en el panel de Cloudflare Pages. Google Perfil de Empresa: no aplica por ahora (tienda solo online).
 - SEO fuera de la web (2026-12-08): ~~poner `https://bloque5.com` en la bio de Instagram~~ (hecho por Jorge el 08-12); enlazar la web también en publicaciones/historias; pedir enlaces a amigos, clubes, foros y blogs de aviación; crear perfiles con el mismo nombre "Bloque 5" y enlace a la web (Facebook, TikTok, Pinterest, LinkedIn); en Search Console revisar cada pocos días "Páginas" y "Rendimiento"; pedir indexación también de `/productos` y de las fichas.
+- Instagram (revisado 2026-12-08): no hay publicación recurrente automática para Bloque 5. Decidir si montarla (frecuencia, horas, visto bueno previo) y comprobar en Meta Business Suite si salieron las historias del 3 y 5 de diciembre.
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-08 · Claude Code · Revisión de la publicación automática en Instagram (solo lectura)
+- Revisado: tareas programadas de Claude, repo (todas las ramas), PC de Jorge (carpeta Proyectos, tareas de Windows, `%USERPROFILE%\.codex\automations` e historial de Codex). No se ha cambiado nada.
+- Resultado: **no existe publicación recurrente de Bloque 5**. Codex (chat "Planificar estrategia de RRSS", 29-11 a 02-12) programó a mano en Meta Business Suite, con la sesión de Jorge en su navegador, 2 historias para Instagram y Facebook: jueves 03-12 19:00 "Elige tu color y tu talla" y sábado 05-12 18:30 "Remember · Ostrava 2026" (@ala11_ea, @natodays). Pautas que dejó: solo historias por ahora, alternar prendas (la siguiente serían camisetas), enlazar siempre bloque5.com.
+- Automatizaciones activas de Codex: solo "Equivale · radar editorial" (vía Buffer) y "Airshows Atlas · revisión de fuentes". Ninguna de Bloque 5. Sin tokens de Meta/Graph API.
+- Piezas en la carpeta local sin subir a Git: `muestra-story-bloque5.png`, `story-bloque5-elige-color-y-talla.png`, `story-bloque5-sudaderas-tienda.png/.jpg`, `story-bloque5-remember-ostrava.mp4`.
+- Falta para que sea recurrente: automatización (Codex o Claude) que prepare y programe historias en MBS/Buffer/Metricool, calendario de contenido y registro de lo publicado.
+
 ### 2026-12-08 · Claude Code · SEO de marca para salir con "bloque 5" (`main`)
 - Diagnóstico: `site:bloque5.com` en Google = **0 resultados** (la web aún no está indexada; Search Console se acaba de configurar). "bloque 5" es un término muy genérico (ladrillos, película "Block 5", bloquecinco.com…), así que hay que reforzar la marca.
 - `Base.astro`: datos estructurados `Organization` (todas las páginas) + `WebSite` (portada) con name "Bloque 5", alternateName "Bloque5"/"Bloque 5 Oficial"/"bloque5.com", logo, `sameAs` Instagram, contacto. Meta `twitter:*` y `og:image` con medidas/alt. Icono 192 px. Prop `noindex` (usada en la 404, que ya no lleva canonical).
