@@ -3,10 +3,10 @@
 Documento compartido entre **Claude Code** y **Codex (OpenAI)**. Ambos trabajan sobre esta misma carpeta.
 Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado) antes de terminar la sesión.
 
-## Estado actual (2026-12-05)
-- **Web publicada (`main`): Fase 1, proyecto Astro** (fusionada el 2026-12-05). Cloudflare Pages configurado por Jorge: build `npm run build`, output `dist`, `NODE_VERSION=22`.
+## Estado actual (2026-12-08)
+- **Web publicada (`main`): Fase 2 interactiva** (avión 3D, animaciones de scroll), publicada el 2026-12-08 por decisión de Jorge. Proyecto Astro. Cloudflare Pages configurado por Jorge: build `npm run build`, output `dist`, `NODE_VERSION=22`.
 - En la carpeta local hay que hacer `git pull` y `npm install` antes de trabajar. Estructura: ver `README.md`.
-- **Prototipo interactivo** en la rama `fase2-interactiva`. Vista previa: https://fase2-interactiva.bloque5.pages.dev
+- La rama `fase2-interactiva` queda igual que `main`; los cambios nuevos van directamente a `main` (o a ramas de prueba con vista previa `https://<rama>.bloque5.pages.dev`).
 - Sin pago online (decisión de Jorge): carrito por WhatsApp/correo.
 - Plan: `PLAN_MEJORAS.md`.
 
@@ -15,13 +15,18 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 |---|---|---|---|
 | Claude | Fase 0 | HTML estático | Hecho y publicado (`ca4ab9a`) |
 | Claude | Fase 1: migración a Astro + rediseño | todo el repo | Hecho y publicado en `main` (2026-12-05) |
-| Claude | Fase 2: prototipo interactivo (3D, animaciones de scroll) | rama `fase2-interactiva` (incluye `main`) | Hecho, **pendiente de revisión de Jorge** |
+| Claude | Fase 2: web interactiva (3D, animaciones de scroll) | todo el repo | Hecho y publicado en `main` (2026-12-08) |
 
 ## Pendientes para Jorge
 - Rellenar los campos `[...]` de `src/pages/aviso-legal.astro`, `privacidad.astro` y `envios-devoluciones.astro` (titular, NIF, domicilio, condiciones de envío).
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-08 · Claude Code · Fase 2 publicada como web oficial (`main`)
+- Jorge aprobó publicar el prototipo como la web oficial de bloque5.com.
+- Se fusionó `main` en `fase2-interactiva` y después `main` avanzó hasta ella. Conflictos resueltos: portada, `Base.astro` y `global.css` del prototipo; se elimina `src/scripts/cursor.js` y los estilos `.cursor-logo` (el cursor con el emblema vive en `movimiento.js`, `.cursor-avion`, mismo aspecto y tamaño 33/44 px).
+- Comprobado antes de publicar: build sin errores, sin errores de consola, carrito funciona, ancho correcto en móvil y animaciones visibles en escritorio y móvil.
+
 ### 2026-12-08 · Claude Code · Foto de las pegatinas en la sección Comunidad (rama `fase2-interactiva`)
 - Jorge pidió reutilizar la foto de fondo de la portada publicada (`public/img/fotoinicio1.webp`, pegatinas con el emblema), a la que tienen mucho cariño. En el prototipo había quedado solo como respaldo del hero 3D.
 - `src/pages/index.astro`: "Únete a la tripulación" lleva ahora esa foto de fondo con parallax suave (`data-parallax`) y un velo azul para que el texto se lea. Estilos `.banda-foto` al final de `global.css`.
@@ -85,6 +90,12 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - `src/scripts/avion3d.js`: fuselaje nuevo "esculpido" por secciones (tabla `ESTACIONES`: semiancho, alturas, cuadratura y caída del morro), estrecho en morro y cabina y ancho y plano en la zona de tomas y motores (proporciones del Typhoon real: 15,96 m × 10,95 m).
 - Dos tomas de aire ventrales con divisor central y labio inferior, integradas en la panza bajo la cabina. Motores dentro del fuselaje: solo asoman dos toberas juntas.
 - Deriva con punta redondeada e inclinada hacia atrás. Envergadura ajustada a la proporción real. Cabina hundida en el fuselaje. Canards a los lados de las tomas.
+
+### 2026-12-07 · Claude Code · Cursor con el emblema de Bloque 5 en la web publicada (`main`)
+- Jorge vio el cursor del prototipo y pidió implementarlo ("me encanta, implementa esto"). Se publica en bloque5.com sin tocar nada más.
+- Nuevo `src/scripts/cursor.js` (sin dependencias), cargado desde `Base.astro`; imagen `public/img/cursor-bloque5.png` (emblema del logo en amarillo con contorno navy). Estilos `.cursor-logo` al final de `global.css`.
+- Solo con ratón (`pointer: fine`); en móvil no se crea. Retardo suave al seguir el ratón; pegado al puntero si el sistema pide "reducir movimiento". Crece sobre enlaces y botones.
+- Ojo al fusionar `main` con `fase2-interactiva`: el prototipo ya tiene su propio cursor en `movimiento.js` (`.cursor-avion`); quedarse solo con uno.
 
 ### 2026-12-06 · Claude Code · Web publicada
 - Petición de Jorge: la franja amarilla ya no lleva emojis delante de cada frase; ahora hay aviones azules (carácter ✈ en modo texto, como en la marquesina del prototipo) entre las frases. `src/pages/index.astro` (`.franja-sep`) y `src/styles/global.css`. En móvil las frases se apilan con el avión entre ellas.
