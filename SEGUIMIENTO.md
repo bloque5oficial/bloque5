@@ -18,6 +18,7 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 | Claude | Fase 2: web interactiva (3D, animaciones de scroll) | todo el repo | Hecho y publicado en `main` (2026-12-08) |
 | Claude | SEO: H1 ocultos con palabras clave | `index`, `contacto`, `productos`, `novedades`, `global.css` | Hecho y publicado en `main` (2026-12-08) |
 | Claude | SEO de marca: datos estructurados, títulos, favicon, noindex 404 | `Base.astro`, `sitio.ts`, `index`, `productos`, `producto/[slug]`, `404`, `public/favicon.ico` | Hecho y publicado en `main` (2026-12-08) |
+| Claude | Diseño del publicador común de redes (B5, EQ, AA; Instagram + X) | `docs/PUBLICADOR.md` | Diseño hecho, pendiente de visto bueno de Jorge (nada montado) |
 
 ## Pendientes para Jorge
 - Consultar con un gestor (alta censal/autónomo y datos de titular exigidos por la LSSI). Después, sustituir el texto provisional "datos disponibles a petición" de `aviso-legal.astro` y `privacidad.astro` por nombre, NIF y domicilio, y concretar zona, coste, plazo y gastos de devolución en `envios-devoluciones.astro`.
@@ -27,6 +28,11 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-08 · Claude Code · Diseño del publicador común de redes (solo diseño)
+- Nuevo `docs/PUBLICADOR.md`: repo privado `publicador` con carpeta por proyecto (B5, EQ, AA), aprobación por Telegram, publicación cada hora con GitHub Actions por la API de Instagram (y X). Una app de Meta por proyecto para mantenerlos separados.
+- Verificado: la API de Instagram con inicio de sesión de Instagram no exige página de Facebook y permite historias. API de X: 0,015 $/post, 0,20 $ con enlace (pago por uso).
+- No se ha montado nada: pendiente del visto bueno de Jorge.
+
 ### 2026-12-08 · Claude Code · Contexto del proyecto y reglas de Instagram
 - Nuevo `CONTEXTO.md` (ficha del proyecto para cualquier IA) y `docs/REDES.md` (calendario de historias: jueves aviación *remember*, sábado producto de la web; 19:00; MBS; registro de publicadas).
 - Registro de la tienda en AI-Core (`..\ai-core`) desde el PC de Jorge.
