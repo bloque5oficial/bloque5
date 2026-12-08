@@ -11,10 +11,38 @@ interface Props {
   descripcion: string;
   imagen?: string;
   tipoOg?: string;
+  noindex?: boolean;
 }
-const { titulo, descripcion, imagen = '/img/og-bloque5.jpg', tipoOg = 'website' } = Astro.props;
+const { titulo, descripcion, imagen = '/img/og-bloque5.jpg', tipoOg = 'website', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), SITIO.url).href;
 const imagenAbs = new URL(imagen, SITIO.url).href;
+const esInicio = Astro.url.pathname === '/' || /\/index(\.html)?$/.test(Astro.url.pathname);
+
+// Datos estructurados de marca (schema.org). Refuerzan que "Bloque 5" / "Bloque5" es esta marca.
+const organizacion = {
+  '@type': 'Organization',
+  '@id': `${SITIO.url}/#organizacion`,
+  name: SITIO.nombre,
+  alternateName: SITIO.nombresAlternativos,
+  url: `${SITIO.url}/`,
+  logo: { '@type': 'ImageObject', url: `${SITIO.url}/icons/favicon-512.png`, width: 512, height: 512 },
+  image: imagenAbs,
+  description: 'Bloque 5 es una marca española de ropa inspirada en la aviación: camisetas y sudaderas para pilotos y amantes de los aviones.',
+  slogan: SITIO.lema,
+  email: SITIO.email,
+  sameAs: [`https://www.instagram.com/${SITIO.instagram}/`],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: SITIO.email, telephone: `+${SITIO.whatsapp}`, availableLanguage: ['es'] },
+};
+const sitioWeb = {
+  '@type': 'WebSite',
+  '@id': `${SITIO.url}/#web`,
+  name: SITIO.nombre,
+  alternateName: SITIO.nombresAlternativos,
+  url: `${SITIO.url}/`,
+  inLanguage: 'es-ES',
+  publisher: { '@id': `${SITIO.url}/#organizacion` },
+};
+const datosMarca = { '@context': 'https://schema.org', '@graph': esInicio ? [organizacion, sitioWeb] : [organizacion] };
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -23,7 +51,7 @@ const imagenAbs = new URL(imagen, SITIO.url).href;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{titulo}</title>
   <meta name="description" content={descripcion}>
-  <link rel="canonical" href={canonical}>
+  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
   <meta name="theme-color" content="#000c3f">
   <meta name="google-site-verification" content="oIn0lfN1KYDZfzkro_2dKULheb4ANO6xyxAF9iWUuZM">
   <meta property="og:type" content={tipoOg}>
@@ -33,14 +61,22 @@ const imagenAbs = new URL(imagen, SITIO.url).href;
   <meta property="og:description" content={descripcion}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={imagenAbs}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bloque 5, ropa inspirada en la aviación">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={titulo}>
+  <meta name="twitter:description" content={descripcion}>
+  <meta name="twitter:image" content={imagenAbs}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/favicon-180.png">
   <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json" set:html={JSON.stringify(datosMarca)} />
   <slot name="head" />
 </head>
 <body>

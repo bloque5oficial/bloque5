@@ -17,13 +17,25 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 | Claude | Fase 1: migración a Astro + rediseño | todo el repo | Hecho y publicado en `main` (2026-12-05) |
 | Claude | Fase 2: web interactiva (3D, animaciones de scroll) | todo el repo | Hecho y publicado en `main` (2026-12-08) |
 | Claude | SEO: H1 ocultos con palabras clave | `index`, `contacto`, `productos`, `novedades`, `global.css` | Hecho y publicado en `main` (2026-12-08) |
+| Claude | SEO de marca: datos estructurados, títulos, favicon, noindex 404 | `Base.astro`, `sitio.ts`, `index`, `productos`, `producto/[slug]`, `404`, `public/favicon.ico` | Hecho y publicado en `main` (2026-12-08) |
 
 ## Pendientes para Jorge
 - Consultar con un gestor (alta censal/autónomo y datos de titular exigidos por la LSSI). Después, sustituir el texto provisional "datos disponibles a petición" de `aviso-legal.astro` y `privacidad.astro` por nombre, NIF y domicilio, y concretar zona, coste, plazo y gastos de devolución en `envios-devoluciones.astro`.
 - SEO (checklist de un reel revisado el 2026-12-08): en Search Console enviar `https://bloque5.com/sitemap.xml` y pedir indexación de la portada; activar Cloudflare Web Analytics (sin cookies) en el panel de Cloudflare Pages. Google Perfil de Empresa: no aplica por ahora (tienda solo online).
+- SEO fuera de la web (2026-12-08): poner `https://bloque5.com` en la bio de Instagram y en publicaciones/historias; pedir enlaces a amigos, clubes, foros y blogs de aviación; crear perfiles con el mismo nombre "Bloque 5" y enlace a la web (Facebook, TikTok, Pinterest, LinkedIn); en Search Console revisar cada pocos días "Páginas" y "Rendimiento"; pedir indexación también de `/productos` y de las fichas.
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-08 · Claude Code · SEO de marca para salir con "bloque 5" (`main`)
+- Diagnóstico: `site:bloque5.com` en Google = **0 resultados** (la web aún no está indexada; Search Console se acaba de configurar). "bloque 5" es un término muy genérico (ladrillos, película "Block 5", bloquecinco.com…), así que hay que reforzar la marca.
+- `Base.astro`: datos estructurados `Organization` (todas las páginas) + `WebSite` (portada) con name "Bloque 5", alternateName "Bloque5"/"Bloque 5 Oficial"/"bloque5.com", logo, `sameAs` Instagram, contacto. Meta `twitter:*` y `og:image` con medidas/alt. Icono 192 px. Prop `noindex` (usada en la 404, que ya no lleva canonical).
+- `sitio.ts`: nuevo campo `nombresAlternativos`.
+- Fichas de producto: `Product` con sku, categoría, tallas, disponibilidad, estado nuevo y vendedor; nuevo `BreadcrumbList` (migas). Título: "<producto> · Ropa de aviación · Bloque 5".
+- Portada: título "Bloque 5 · Ropa de aviación: camisetas y sudaderas" y descripción con "Bloque5". Tienda: "Tienda Bloque 5 · Camisetas y sudaderas de aviación".
+- `public/favicon.ico` (16/32/48 px) para que Google muestre el icono en resultados.
+- Comprobado en vivo: robots, sitemap, URLs limpias (200), `.html` redirige, 404 real. `npm run build` OK (13 páginas), JSON-LD válido.
+- Pendiente fuera de la web (Jorge): ver "Pendientes para Jorge".
+
 ### 2026-12-08 · Claude Code · SEO: títulos H1 ocultos con palabras clave (`main`)
 - Revisado un reel de SEO básico (Analytics, Perfil de Empresa, Search Console, encabezados H1–H6, robots.txt, palabras clave). Estado: robots.txt y verificación de Search Console OK; faltaban H1 con palabras clave.
 - Decisión de Jorge: **H1 oculto** (solo para Google y lectores de pantalla), sin cambiar el diseño.

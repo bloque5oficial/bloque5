@@ -15,13 +15,35 @@ const datosEstructurados = {
   name: p.nombre,
   description: p.descripcion,
   image: p.imagenes.map(i => new URL(i, SITIO.url).href),
-  brand: { '@type': 'Brand', name: 'Bloque 5' },
+  sku: p.id,
+  brand: { '@type': 'Brand', name: SITIO.nombre, alternateName: SITIO.nombresAlternativos },
+  manufacturer: { '@id': `${SITIO.url}/#organizacion` },
+  category: p.tipo === 'Camiseta' ? 'Ropa > Camisetas' : 'Ropa > Sudaderas',
   color: p.color,
-  offers: { '@type': 'Offer', price: p.precio.toFixed(2), priceCurrency: 'EUR', url: `${SITIO.url}/producto/${p.slug}` },
+  size: p.tallas,
+  offers: {
+    '@type': 'Offer',
+    price: p.precio.toFixed(2),
+    priceCurrency: 'EUR',
+    availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    url: `${SITIO.url}/producto/${p.slug}`,
+    seller: { '@id': `${SITIO.url}/#organizacion` },
+  },
+};
+const migas = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Bloque 5', item: `${SITIO.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Tienda', item: `${SITIO.url}/productos` },
+    { '@type': 'ListItem', position: 3, name: p.nombre, item: `${SITIO.url}/producto/${p.slug}` },
+  ],
 };
 ---
-<Base titulo={`${p.nombre} · Bloque 5`} descripcion={`${p.descripcion} ${precioTexto(p.precio)}. Tallas ${p.tallas.join(', ')}.`} imagen={p.imagenes[0]} tipoOg="product">
+<Base titulo={`${p.nombre} · Ropa de aviación · Bloque 5`} descripcion={`${p.descripcion} ${precioTexto(p.precio)}. Tallas ${p.tallas.join(', ')}.`} imagen={p.imagenes[0]} tipoOg="product">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(migas)} />
   <section class="seccion seccion-clara">
     <div class="contenedor">
       <p class="migas"><a href="/productos">Tienda</a> › <a href={`/productos#${p.tipo === 'Camiseta' ? 'camisetas' : 'sudaderas'}`}>{p.tipo}s</a> › {p.nombre}</p>
