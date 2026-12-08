@@ -16,12 +16,23 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 | Claude | Fase 0 | HTML estático | Hecho y publicado (`ca4ab9a`) |
 | Claude | Fase 1: migración a Astro + rediseño | todo el repo | Hecho y publicado en `main` (2026-12-05) |
 | Claude | Fase 2: web interactiva (3D, animaciones de scroll) | todo el repo | Hecho y publicado en `main` (2026-12-08) |
+| Claude | SEO: H1 ocultos con palabras clave | `index`, `contacto`, `productos`, `novedades`, `global.css` | Hecho y publicado en `main` (2026-12-08) |
 
 ## Pendientes para Jorge
 - Consultar con un gestor (alta censal/autónomo y datos de titular exigidos por la LSSI). Después, sustituir el texto provisional "datos disponibles a petición" de `aviso-legal.astro` y `privacidad.astro` por nombre, NIF y domicilio, y concretar zona, coste, plazo y gastos de devolución en `envios-devoluciones.astro`.
+- SEO (checklist de un reel revisado el 2026-12-08): en Search Console enviar `https://bloque5.com/sitemap.xml` y pedir indexación de la portada; activar Cloudflare Web Analytics (sin cookies) en el panel de Cloudflare Pages. Google Perfil de Empresa: no aplica por ahora (tienda solo online).
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-08 · Claude Code · SEO: títulos H1 ocultos con palabras clave (`main`)
+- Revisado un reel de SEO básico (Analytics, Perfil de Empresa, Search Console, encabezados H1–H6, robots.txt, palabras clave). Estado: robots.txt y verificación de Search Console OK; faltaban H1 con palabras clave.
+- Decisión de Jorge: **H1 oculto** (solo para Google y lectores de pantalla), sin cambiar el diseño.
+- `index`, `contacto`, `productos`: el titular visible ("¿Vuelas?", "Hablemos", "Nuestros productos") pasa de `<h1>` a `<p class="titulo-h1">` con el mismo aspecto, y se añade un `<h1 class="sr-only">` con "camisetas y sudaderas de aviación…".
+- `novedades`: no tenía H1; añadido `<h1 class="sr-only">` (historia de la marca de ropa de aviación).
+- `global.css`: `.titulo-h1` comparte los estilos de `h1`.
+- Pruebas: `npm run build` OK (13 páginas); Chrome headless 1280 px: titulares visibles idénticos, un solo H1 por página.
+- Publicado en `main` con aprobación de Jorge (2026-12-08).
+
 ### 2026-12-08 · Claude Code · Páginas legales sin huecos [ ] (`main`)
 - Jorge y María venden sin ser autónomos ni empresa. Se le explicó (orientativo, no asesoría) que la LSSI pide identificar al vendedor habitual y que conviene consultar a un gestor. Decisión de Jorge: sustituir los huecos por un texto provisional.
 - `aviso-legal.astro` y `privacidad.astro`: titular "Bloque 5" y "datos del titular disponibles a petición" en bloque5oficial@gmail.com.

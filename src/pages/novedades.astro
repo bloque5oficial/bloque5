@@ -7,6 +7,7 @@ const entradas = Object.values(import.meta.glob<any>('../content/historias/*.md'
 <Base titulo="Nuestra historia y novedades · Bloque 5" descripcion="La historia de Bloque 5: una marca de ropa nacida de la aviación, de un piloto de Eurofighter y una biotecnóloga. Novedades y lanzamientos.">
   <section class="seccion">
     <div class="contenedor">
+      <h1 class="sr-only">Historia de Bloque 5: marca de ropa de aviación creada por un piloto de Eurofighter y una biotecnóloga</h1>
       <p class="antetitulo" style="text-align:center">Historia y novedades</p>
       {entradas.map(({ frontmatter: f, Content }) => (
         <article class="entrada">

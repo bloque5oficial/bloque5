@@ -11,7 +11,8 @@ const categorias = [
   <section class="seccion seccion-clara">
     <div class="contenedor">
       <p class="antetitulo centrado">Tienda</p>
-      <h1 class="centrado" style="color:var(--navy)" data-titular>Nuestros productos</h1>
+      <h1 class="sr-only">Tienda Bloque 5: camisetas y sudaderas de aviación para pilotos y amantes de los aviones</h1>
+      <p class="titulo-h1 centrado" style="color:var(--navy)" data-titular>Nuestros productos</p>
       <p class="intro centrado">Elige talla y añade a tu selección. Al final nos la envías por WhatsApp o correo y te confirmamos stock, envío y pago. No se paga en esta web.</p>
       <nav class="filtros" aria-label="Categorías">
         {categorias.map(c => <a href={`#${c.id}`}>{c.titulo}</a>)}
