@@ -28,6 +28,9 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-09 · Claude Code · Publicador: ampliación Self Kingdom y radar de Equivale (solo diseño)
+- `docs/PUBLICADOR.md`: añadidos Self Kingdom (vídeos desde posts de Substack para Substack y YouTube) y radar de tweets con Grok para Equivale. Sin montar nada.
+
 ### 2026-12-08 · Claude Code · Diseño del publicador común de redes (solo diseño)
 - Nuevo `docs/PUBLICADOR.md`: repo privado `publicador` con carpeta por proyecto (B5, EQ, AA), aprobación por Telegram, publicación cada hora con GitHub Actions por la API de Instagram (y X). Una app de Meta por proyecto para mantenerlos separados.
 - Verificado: la API de Instagram con inicio de sesión de Instagram no exige página de Facebook y permite historias. API de X: 0,015 $/post, 0,20 $ con enlace (pago por uso).

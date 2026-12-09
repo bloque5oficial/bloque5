@@ -44,3 +44,8 @@ proyectos/
 2. Jorge: crear la app de Meta de B5 (≈1 h, guiado) y el bot de Telegram (≈5 min con @BotFather).
 3. Probar con una historia de B5. Después EQ (Instagram + X) y AA.
 4. Registrar el sistema en AI-Core (`PROJECTS.yaml`) para que Codex lo use.
+
+## Ampliación pedida por Jorge (2026-12-09), pendiente de visto bueno
+- **Self Kingdom (Substack → vídeo → Substack + YouTube):** no se ha encontrado en Substack una herramienta que genere vídeos a partir de posts escritos (tiene vídeo, directos y estudio de grabación). Substack no tiene API oficial para publicar: subir el vídeo allí sería manual. Opciones: generar el vídeo en el motor (voz + imágenes del post) o usar la herramienta que Jorge tenga en mente. YouTube sí se puede automatizar (API gratuita; los proyectos sin verificar suben en privado hasta pasar la auditoría de Google).
+- **Equivale (radar de tweets con Grok):** encaja como módulo "radar" que propone, no publica. API de xAI con búsqueda en X: 5 $ por cada 1.000 posts devueltos + tokens (desde 1,25 $/M entrada). Las propuestas pasan por la misma aprobación de Telegram.
+- Estructura: `proyectos/sk/` nuevo; módulos `video/` y `radar/` en `motor/`.
