@@ -44,7 +44,8 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 
 ### 2026-12-08 · Claude Code · Contexto del proyecto y reglas de Instagram
 - Nuevo `CONTEXTO.md` (ficha del proyecto para cualquier IA) y `docs/REDES.md` (calendario de historias: jueves aviación *remember*, sábado producto de la web; 19:00; MBS; registro de publicadas).
-- Registro de la tienda en AI-Core (`..\ai-core`) desde el PC de Jorge.
+- Registro de la tienda en AI-Core (`..\ai-core`) como proyecto **B5** desde el PC de Jorge (commits locales d7fe77d y 167c614, sin push).
+- Con el sí de Jorge: `aicore.cmd bootstrap` (B5 añadido a `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` y `Proyectos\AGENTS.md`; deshacer: `aicore.cmd bootstrap -Restore 20261208-204950`) y git local de bloque5 fijado a la cuenta `bloque5oficial` para push.
 
 ### 2026-12-08 · Claude Code · Revisión de la publicación automática en Instagram (solo lectura)
 - Revisado: tareas programadas de Claude, repo (todas las ramas), PC de Jorge (carpeta Proyectos, tareas de Windows, `%USERPROFILE%\.codex\automations` e historial de Codex). No se ha cambiado nada.
