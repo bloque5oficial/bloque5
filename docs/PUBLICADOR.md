@@ -46,6 +46,6 @@ proyectos/
 4. Registrar el sistema en AI-Core (`PROJECTS.yaml`) para que Codex lo use.
 
 ## Ampliación pedida por Jorge (2026-12-09), pendiente de visto bueno
-- **Self Kingdom (Substack → vídeo → Substack + YouTube):** no se ha encontrado en Substack una herramienta que genere vídeos a partir de posts escritos (tiene vídeo, directos y estudio de grabación). Substack no tiene API oficial para publicar: subir el vídeo allí sería manual. Opciones: generar el vídeo en el motor (voz + imágenes del post) o usar la herramienta que Jorge tenga en mente. YouTube sí se puede automatizar (API gratuita; los proyectos sin verificar suben en privado hasta pasar la auditoría de Google).
+- **Self Kingdom (Substack → vídeo → Substack + YouTube):** Substack tiene "Compartir como vídeo" (09-12, captura de Jorge): en un post publicado se elige un fragmento y genera un vídeo. Solo existe en la web de Substack, sin API. Flujo propuesto: el publicador detecta el post nuevo (RSS), propone el fragmento por Telegram; Jorge pulsa "Crear" en Substack (≈1 min) y manda el vídeo al bot; el publicador lo sube a YouTube (API gratuita; privado hasta la auditoría de Google). Alternativa más automática pero frágil: Codex lo hace con el navegador de Jorge.
 - **Equivale (radar de tweets con Grok):** encaja como módulo "radar" que propone, no publica. API de xAI con búsqueda en X: 5 $ por cada 1.000 posts devueltos + tokens (desde 1,25 $/M entrada). Las propuestas pasan por la misma aprobación de Telegram.
 - Estructura: `proyectos/sk/` nuevo; módulos `video/` y `radar/` en `motor/`.
