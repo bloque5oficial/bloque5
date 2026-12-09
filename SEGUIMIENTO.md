@@ -18,16 +18,21 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 | Claude | Fase 2: web interactiva (3D, animaciones de scroll) | todo el repo | Hecho y publicado en `main` (2026-12-08) |
 | Claude | SEO: H1 ocultos con palabras clave | `index`, `contacto`, `productos`, `novedades`, `global.css` | Hecho y publicado en `main` (2026-12-08) |
 | Claude | SEO de marca: datos estructurados, títulos, favicon, noindex 404 | `Base.astro`, `sitio.ts`, `index`, `productos`, `producto/[slug]`, `404`, `public/favicon.ico` | Hecho y publicado en `main` (2026-12-08) |
-| Claude | Diseño del publicador común de redes (B5, EQ, AA; Instagram + X) | `docs/PUBLICADOR.md` | Diseño hecho, pendiente de visto bueno de Jorge (nada montado) |
+| Claude | Diseño del publicador común de redes (B5, EQ, AA; Instagram + X) | `docs/PUBLICADOR.md` + repo `publicador` | Construido (09-12); falta conectar cuentas |
 
 ## Pendientes para Jorge
 - Consultar con un gestor (alta censal/autónomo y datos de titular exigidos por la LSSI). Después, sustituir el texto provisional "datos disponibles a petición" de `aviso-legal.astro` y `privacidad.astro` por nombre, NIF y domicilio, y concretar zona, coste, plazo y gastos de devolución en `envios-devoluciones.astro`.
 - SEO (checklist de un reel revisado el 2026-12-08): en Search Console enviar `https://bloque5.com/sitemap.xml` y pedir indexación de la portada; activar Cloudflare Web Analytics (sin cookies) en el panel de Cloudflare Pages. Google Perfil de Empresa: no aplica por ahora (tienda solo online).
 - SEO fuera de la web (2026-12-08): ~~poner `https://bloque5.com` en la bio de Instagram~~ (hecho por Jorge el 08-12); enlazar la web también en publicaciones/historias; pedir enlaces a amigos, clubes, foros y blogs de aviación; crear perfiles con el mismo nombre "Bloque 5" y enlace a la web (Facebook, TikTok, Pinterest, LinkedIn); en Search Console revisar cada pocos días "Páginas" y "Rendimiento"; pedir indexación también de `/productos` y de las fichas.
-- Instagram (revisado 2026-12-08): no hay publicación recurrente automática para Bloque 5. Calendario decidido (ver `docs/REDES.md`); falta decidir herramienta y visto bueno previo y comprobar en Meta Business Suite si salieron las historias del 3 y 5 de diciembre.
+- Instagram (revisado 2026-12-08): no hay publicación recurrente automática para Bloque 5. Calendario decidido (ver `docs/REDES.md`); herramienta decidida: repo `publicador` (aprobación por Telegram, pendiente de conectar cuentas); falta comprobar en Meta Business Suite si salieron las historias del 3 y 5 de diciembre.
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-09 · Claude Code · Publicador construido
+- Jorge aprobó construirlo. Nuevo repo privado `bloque5oficial/publicador` (motor en Python + GitHub Actions cada hora, aprobación con botones de Telegram). Publica B5 en Instagram y Facebook y EQ en Instagram y X. Siguiente: YouTube para Self Kingdom.
+- Seguimiento propio del publicador en su `SEGUIMIENTO.md`. Pendiente de Jorge: conectar cuentas siguiendo su `docs/CONECTAR.md`.
+- Las historias de B5 se prepararán como piezas en `publicador/proyectos/b5` (reglas de contenido: `docs/REDES.md` de este repo).
+
 ### 2026-12-09 · Claude Code · Publicador: ampliación Self Kingdom y radar de Equivale (solo diseño)
 - `docs/PUBLICADOR.md`: añadidos Self Kingdom (vídeos desde posts de Substack para Substack y YouTube) y radar de tweets con Grok para Equivale. Sin montar nada.
 - Jorge enseñó la función "Compartir como vídeo" de Substack: integrada como paso semimanual (sin API).

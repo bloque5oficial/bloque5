@@ -1,6 +1,6 @@
 # Publicador común de redes (diseño, pendiente de visto bueno)
 
-Estado: **solo diseño (2026-12-08, Claude Code)**. No hay nada montado. Proyectos: Bloque 5 (B5), Equivale (EQ), Airshows Atlas (AA, futuro).
+Estado (2026-12-09): **construido** en el repo privado `bloque5oficial/publicador` (B5 Instagram + Facebook, EQ Instagram + X). Falta que Jorge conecte las cuentas (`docs/CONECTAR.md` de ese repo). El detalle técnico vive allí; este documento es el diseño original. Proyectos: Bloque 5 (B5), Equivale (EQ), Airshows Atlas (AA, futuro).
 
 ## Idea
 - Un motor común que publica solo lo que Jorge aprueba, a la hora del calendario.
