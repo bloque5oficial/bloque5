@@ -28,6 +28,10 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-11 · Claude Code · Publicador: B5 conectado y primera historia
+- Bloque 5 conectado al publicador (Instagram + página de Facebook, token de usuario del sistema que no caduca). Detalle en el `SEGUIMIENTO.md` del repo `publicador`.
+- `docs/REDES.md`: las historias ya van por el publicador; registro de la del sábado 12-12 (camisetas).
+
 ### 2026-12-09 · Claude Code · Publicador construido
 - Jorge aprobó construirlo. Nuevo repo privado `bloque5oficial/publicador` (motor en Python + GitHub Actions cada hora, aprobación con botones de Telegram). Publica B5 en Instagram y Facebook y EQ en Instagram y X. Siguiente: YouTube para Self Kingdom.
 - Seguimiento propio del publicador en su `SEGUIMIENTO.md`. Pendiente de Jorge: conectar cuentas siguiendo su `docs/CONECTAR.md`.
