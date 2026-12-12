@@ -10,3 +10,4 @@
 - Antes de hacer commit: `npm run build` debe terminar sin errores.
 - Sin pago online (decisión de Jorge): el carrito termina en WhatsApp/correo.
 - No inventar datos legales (titular, NIF, domicilio, condiciones de envío): los campos `[...]` los rellena Jorge.
+- Redes sociales (historias de jueves y sábado): las genera Codex en el repo privado `publicador` siguiendo su `docs/CODEX.md` (automatización "B5 · piezas de la semana", lunes 9:00). Reglas de contenido: `docs/REDES.md`. Solo publica lo que Jorge aprueba en Telegram.

@@ -28,6 +28,8 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Opcional: guía de medidas por talla y descripción de tejidos para las fichas de producto.
 
 ## Registro de cambios
+### 2026-12-12 · Claude Code · Instrucciones de contenido para Codex
+- En el repo `publicador`: `docs/CODEX.md` (Codex crea cada lunes las historias de jueves/sábado con plantillas, sin IA cara; Jorge aprueba en Telegram) e inventario semanal de Instagram con métricas (`proyectos/b5/instagram/`). Puntero añadido en `AGENTS.md`.
 ### 2026-12-11 · Claude Code · Publicador: B5 conectado y primera historia
 - Bloque 5 conectado al publicador (Instagram + página de Facebook, token de usuario del sistema que no caduca). Detalle en el `SEGUIMIENTO.md` del repo `publicador`.
 - `docs/REDES.md`: las historias ya van por el publicador; registro de la del sábado 12-12 (camisetas).
