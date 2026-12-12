@@ -2,9 +2,10 @@
 
 Reglas de publicación de [@bloque5_oficial](https://www.instagram.com/bloque5_oficial/). Fuente: indicaciones de Jorge (2026-12-08) y estrategia preparada con Codex (29-11 a 02-12).
 
-## Calendario semanal (solo historias, hasta nuevo aviso)
+## Calendario semanal
 | Día | Tema | Contenido |
 |---|---|---|
+| **Martes** | Captar seguidores | Reel o carrusel **en el perfil** (decidido por Jorge el 12-12). Lo prepara Codex (`publicador/docs/CODEX.md`, punto 3b). |
 | **Jueves** | Aviación | *Remember*: compartir en historia algo ya publicado en el perfil (post o reel), con un texto breve. |
 | **Sábado** | Ventas | Un producto de la web (bloque5.com): foto, prenda, colores/tallas y sticker de enlace a la tienda o a la ficha. Ir alternando prendas (sudaderas → camisetas → …). |
 
