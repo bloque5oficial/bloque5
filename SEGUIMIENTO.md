@@ -31,6 +31,11 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Después de publicar estos cambios: en Search Console reenviar `sitemap.xml` y pedir indexación de las 5 fichas.
 
 ## Registro de cambios
+### 2026-12-19 · Claude Code · FAQ y rendimiento
+- Nueva `src/pages/preguntas-frecuentes.astro` (11 preguntas con datos confirmados + JSON-LD FAQPage y Breadcrumb); enlazada desde el pie y envíos; añadida a `sitemap.xml.js`.
+- Lighthouse (local, móvil emulado): fichas y FAQ 100/100/100/100; portada rendimiento 69 por el avión 3D (TBT 4,7 s con WebGL por software). `movimiento.js` ahora carga `avion3d.js` tras `load` + idle: TBT 2,3 s, 3D sigue funcionando. Accesibilidad portada 93: aria-label en `<p>` animados y opacidad 0,15 en la animación de texto (no tocado).
+- Publicador (enlace a bloque5.com en cada pieza): lo lleva otro hilo en el repo `publicador`.
+- Pendiente: Cloudflare Web Analytics (requiere activarlo Jorge en el panel de Pages).
 ### 2026-12-19 · Claude Code · Datos de producto facilitados por Jorge
 - `src/data/productos.ts`: tejido = algodón (camisetas y sudaderas, sin % exacto); sudaderas con emblema **bordado**, camisetas **estampadas**; inspiración real de "Ready For Departure" (frase previa a entrar en pista para despegar; primer lanzamiento) y "Holding Hands" (aproximar juntos, formación cerrada); aviones de la camiseta: Eurofighter español y F/A-18 Super Hornet (US Navy). Precios y stock confirmados vigentes.
 - Pendiente: guía de tallas de camisetas (Jorge la pasará; **no citar al fabricante** en la web).

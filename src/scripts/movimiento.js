@@ -95,12 +95,15 @@ const lienzo = document.getElementById('cielo-3d');
 if (lienzo) {
   const hero = document.querySelector('.hero-3d');
   const titulo = hero.querySelector('.hero-3d-titulo');
-  import('./avion3d.js').then(({ iniciarAvion }) => {
+  // El avión se carga cuando la página ya está pintada y el navegador está libre (mejora la velocidad percibida y el SEO técnico)
+  const cargarAvion = () => import('./avion3d.js').then(({ iniciarAvion }) => {
     const avion = iniciarAvion(lienzo, { ligero: !escritorio });
     hero.classList.add('listo');
     ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true,
       onUpdate: s => avion.setProgreso(s.progress) });
   }).catch(() => hero.classList.add('sin-3d'));   // navegador sin WebGL o demasiado antiguo: foto de respaldo
+  const tras = () => ('requestIdleCallback' in window ? requestIdleCallback(cargarAvion, { timeout: 1500 }) : setTimeout(cargarAvion, 300));
+  if (document.readyState === 'complete') tras(); else window.addEventListener('load', tras, { once: true });
   if (reducir) {
     // Término medio: el texto se desvanece y el lema aparece, sin escalados ni desplazamientos
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });

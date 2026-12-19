@@ -22,6 +22,7 @@ const PAGINAS = [
   { ruta: '/novedades', archivos: [`${P}novedades.astro`, 'src/content/historias'] },
   { ruta: '/contacto', archivos: [`${P}contacto.astro`] },
   { ruta: '/envios-devoluciones', archivos: [`${P}envios-devoluciones.astro`] },
+  { ruta: '/preguntas-frecuentes', archivos: [`${P}preguntas-frecuentes.astro`] },
   { ruta: '/aviso-legal', archivos: [`${P}aviso-legal.astro`] },
   { ruta: '/privacidad', archivos: [`${P}privacidad.astro`] },
   ...PRODUCTOS.map(p => ({ ruta: `/producto/${p.slug}`, archivos: [`${P}producto/[slug].astro`, 'src/data/productos.ts'] })),

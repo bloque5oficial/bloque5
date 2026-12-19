@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO } from '../data/sitio';
+
+// Solo respuestas con datos confirmados. Lo que depende de Jorge (zona, coste y plazo de envío) se remite a la confirmación del pedido.
+const preguntas = [
+  { p: '¿Cómo compro en Bloque 5?', r: 'Eliges prendas, tallas y cantidades en la tienda, y nos envías tu selección por WhatsApp o correo desde "Mi selección". Te confirmamos stock, precio final con envío y forma de pago. No hay pago online.' },
+  { p: '¿Cómo se paga?', r: 'Por Bizum o transferencia, una vez te confirmamos el pedido.' },
+  { p: '¿Qué precio tienen las camisetas y las sudaderas?', r: 'Las camisetas cuestan 19,90 € y las sudaderas 29,90 €. El envío se confirma con el pedido.' },
+  { p: '¿De qué tela son las prendas?', r: 'Las camisetas y las sudaderas son de algodón.' },
+  { p: '¿Los diseños son bordados o estampados?', r: 'El emblema de las sudaderas es bordado. Los diseños de las camisetas son estampados.' },
+  { p: '¿Qué tallas hay?', r: 'S, M, L y XL. En cada sudadera tienes la guía de medidas (ancho de pecho y largo) en la pestaña "Tallas". Si dudas entre dos tallas, escríbenos y te ayudamos.' },
+  { p: '¿Hay stock?', r: 'Sí, hay stock de todas las prendas de la tienda. Te lo reconfirmamos al responder a tu pedido.' },
+  { p: '¿Cuánto cuesta el envío y cuánto tarda?', r: 'Te confirmamos la zona, el coste y el plazo al responder a tu pedido, según tu dirección y antes de que pagues.' },
+  { p: '¿Puedo devolver una prenda?', r: 'Sí. Tienes 14 días naturales desde que recibes el pedido para desistir de la compra. Las prendas deben estar sin usar y en su estado original. Escríbenos a ' + SITIO.email + ' y te indicamos cómo hacerlo.' },
+  { p: '¿Qué es Bloque 5?', r: 'Una marca de ropa inspirada en la aviación, creada por un piloto de Eurofighter y una biotecnóloga. Nuestro lema es "Embrace the risk".' },
+  { p: '¿Cómo contacto con Bloque 5?', r: 'Por WhatsApp, por correo a ' + SITIO.email + ' o por Instagram @' + SITIO.instagram + '.' },
+];
+
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map(q => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })),
+};
+const migas = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITIO.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Preguntas frecuentes', item: SITIO.url + '/preguntas-frecuentes' },
+  ],
+};
+---
+<Base titulo="Preguntas frecuentes · Ropa de aviación Bloque 5" descripcion="Resuelve tus dudas sobre Bloque 5: cómo comprar, pago, tallas, tejido, envíos y devoluciones de nuestras camisetas y sudaderas de aviación.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faq)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(migas)} />
+  <section class="seccion seccion-clara">
+    <div class="contenedor legal">
+      <h1>Preguntas frecuentes</h1>
+      {preguntas.map(q => (<><h2>{q.p}</h2><p>{q.r}</p></>))}
+      <p>¿Otra duda? <a href="/contacto">Contacta con nosotros</a>, mira la <a href="/envios-devoluciones">información de envíos y devoluciones</a> o ve a la <a href="/productos">tienda de ropa de aviación</a>.</p>
+    </div>
+  </section>
+</Base>
