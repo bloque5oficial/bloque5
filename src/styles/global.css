@@ -36,6 +36,7 @@ a { color: inherit; }
 .centrado { text-align: center; }
 .intro { max-width: 640px; margin: 0 auto 2.2em; color: var(--texto-suave); }
 .seccion-clara .intro { color: #3b4566; }
+.seccion-clara .intro a { color: var(--azul); }
 
 /* Botones */
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: 1rem; transition: transform .15s ease, background-color .2s ease, color .2s ease; }
@@ -138,6 +139,20 @@ select, input[type="number"] { border: 1px solid #c9d0e6; background: var(--blan
 .ficha-detalles p { margin: 10px 0 0; color: #3b4566; }
 .migas { font-size: .9rem; margin-bottom: 22px; color: #5a6585; }
 .migas a { color: var(--azul); }
+.ficha-detalles a { color: var(--azul); }
+.guia-tallas { border-collapse: collapse; margin-top: 10px; font-size: .95rem; }
+.guia-tallas caption { text-align: left; font-weight: 700; margin-bottom: 6px; }
+.guia-tallas th, .guia-tallas td { border: 1px solid #d8ddec; padding: 6px 10px; text-align: left; }
+/* Texto de la ficha (descripción, inspiración, detalles) */
+.ficha-texto .contenedor { max-width: 760px; }
+.ficha-texto h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.ficha-texto h3 { font-size: 1.3rem; color: var(--navy); margin-top: 1.4em; }
+.ficha-texto p, .ficha-texto li { color: #2b3555; }
+.ficha-texto a { color: var(--azul); }
+/* Enlaces de texto dentro de secciones */
+.enlaces-texto { text-align: center; margin-top: 1.6em; }
+.seccion-clara .enlaces-texto a { color: var(--azul); }
+.enlaces-texto a { color: inherit; text-decoration: underline; }
 
 /* Historia / novedades */
 .entrada { max-width: 720px; margin: 0 auto; }

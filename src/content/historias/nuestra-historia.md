@@ -1,7 +1,7 @@
 ---
 titulo: "Bienvenidos a nuestra historia 👨‍✈️👩‍💻"
 imagen: /img/novedad2.webp
-imagenAlt: Jorge y María junto a un avión de caza en la base aérea
+imagenAlt: Jorge y María, fundadores de Bloque 5, junto a un avión de caza en la base aérea
 orden: 1
 ---
 

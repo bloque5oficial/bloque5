@@ -11,8 +11,18 @@ export type Producto = {
   precio: number;        // en euros
   imagenes: string[];    // la primera es la principal
   tallas: string[];
-  descripcion: string;
+  descripcion: string;   // frase corta (tarjetas y datos estructurados)
   destacado?: boolean;   // aparece en la home
+  // --- SEO y ficha de producto ---
+  // Solo datos reales. Si algo no se sabe (tejido, medidas), se deja vacío y la ficha no lo muestra.
+  tituloSeo: string;            // <title> de la ficha (≈ 60 caracteres)
+  metaDescripcion: string;      // meta description de la ficha, sin precio ni tallas (se añaden solos)
+  alts: string[];               // texto alternativo de cada imagen, en el mismo orden que "imagenes"
+  textoFicha: string[];         // párrafos de descripción de la ficha
+  inspiracion: string;          // de dónde sale el diseño (enlaza con la historia de la marca)
+  detalles: string[];           // lo que se ve en las fotos (estampado, emblema, cuello…)
+  tejido?: string;              // PENDIENTE de Jorge: composición del tejido (no inventar)
+  guiaTallas?: { talla: string; medidas: string }[]; // PENDIENTE de Jorge: medidas por talla (no inventar)
 };
 
 const TALLAS = ['S', 'M', 'L', 'XL'];
@@ -29,6 +39,23 @@ export const PRODUCTOS: Producto[] = [
     tallas: TALLAS,
     descripcion: 'Camiseta blanca con el mensaje "Ready For Departure", para los que siempre están listos para despegar.',
     destacado: true,
+    tituloSeo: "Camiseta 'Ready For Departure' · Ropa de aviación · Bloque 5",
+    metaDescripcion: 'Camiseta blanca de aviación con el mensaje "Ready For Departure" en el pecho y el emblema de Bloque 5 en la espalda.',
+    alts: [
+      'Camiseta blanca Bloque 5 con el texto "Ready For Departure" en azul en el pecho, vista frontal',
+      'Espalda de la camiseta blanca "Ready For Departure" con el emblema azul de Bloque 5 bajo el cuello',
+    ],
+    textoFicha: [
+      '"Ready For Departure" es lo que se dice cuando todo está comprobado y solo falta despegar. Esta camiseta blanca lleva esa frase en azul, a la altura del pecho, para quien vive la aviación también con los pies en tierra.',
+      'Un diseño limpio y fácil de combinar: el mensaje delante y el emblema de Bloque 5 detrás, bajo el cuello. Una camiseta de aviación para el día a día, para pilotos, tripulaciones, controladores o cualquiera que mire al cielo cuando pasa un avión.',
+    ],
+    inspiracion: 'Bloque 5 nace de la aviación: de un piloto de Eurofighter y una biotecnóloga que quisieron compartir esa pasión. "Ready For Departure" es una de las frases de nuestro lema, junto a "Embrace the risk" y "¿Vuelas?".',
+    detalles: [
+      'Camiseta blanca de manga corta y cuello redondo.',
+      'Texto "Ready For Departure" en azul en el pecho.',
+      'Emblema de Bloque 5 en azul en la espalda, bajo el cuello.',
+      'Pequeña etiqueta azul con el emblema en el bajo delantero.',
+    ],
   },
   {
     id: 'camiseta-hh',
@@ -41,6 +68,22 @@ export const PRODUCTOS: Producto[] = [
     tallas: TALLAS,
     descripcion: 'Camiseta blanca "Holding Hands": la aviación también se comparte.',
     destacado: true,
+    tituloSeo: "Camiseta 'Holding Hands' · Camiseta de aviones · Bloque 5",
+    metaDescripcion: 'Camiseta blanca "Holding Hands" de Bloque 5 con dos cazas volando en formación estampados en el pecho. Ropa de aviación.',
+    alts: [
+      'Camiseta blanca "Holding Hands" de Bloque 5 con dos aviones de caza en formación sobre un paisaje en negro, vista frontal',
+      'Espalda de la camiseta blanca "Holding Hands" con el emblema negro de Bloque 5 bajo el cuello',
+    ],
+    textoFicha: [
+      'Dos aviones volando juntos, en formación, sobre un paisaje en blanco y negro. La camiseta "Holding Hands" lleva esa imagen en el pecho: la aviación también se comparte.',
+      'Es una camiseta blanca de aviones pensada para llevar a diario, con el emblema de Bloque 5 en la espalda. Para quien vuela, para quien espera en tierra y para quien simplemente disfruta viendo aviones.',
+    ],
+    inspiracion: 'Bloque 5 empezó con una pregunta entre dos personas a 500 km de distancia, un piloto y una biotecnóloga: "¿y si compartimos lo que nos separa?". Los diseños de Bloque 5 están elaborados con ayuda de la Inteligencia Artificial.',
+    detalles: [
+      'Camiseta blanca de manga corta y cuello redondo.',
+      'Estampado en negro de dos aviones de caza en formación en el pecho.',
+      'Emblema de Bloque 5 en negro en la espalda, bajo el cuello.',
+    ],
   },
   {
     id: 'sudadera-granate',
@@ -53,6 +96,22 @@ export const PRODUCTOS: Producto[] = [
     tallas: TALLAS,
     descripcion: 'Sudadera granate con el emblema de Bloque 5.',
     destacado: true,
+    tituloSeo: 'Sudadera Granate con emblema de aviación · Bloque 5',
+    metaDescripcion: 'Sudadera granate de cuello redondo con el emblema de Bloque 5 (avión y arco) en el pecho. Ropa de aviación.',
+    alts: [
+      'Sudadera granate de cuello redondo con el emblema de Bloque 5 en el pecho, vista frontal',
+      'Espalda lisa de la sudadera granate de Bloque 5',
+    ],
+    textoFicha: [
+      'Una sudadera granate sencilla, con un solo detalle: el emblema de Bloque 5 en el pecho, en el mismo tono que la prenda. Un guiño a la aviación que se reconoce de cerca.',
+      'Sudadera de cuello redondo y espalda lisa, para los días de hangar, de viaje o de spotter en la valla del aeropuerto.',
+    ],
+    inspiracion: 'El emblema de Bloque 5 es la silueta de un avión dentro de un arco. La marca nace de la aviación: de un piloto de Eurofighter y una biotecnóloga que quisieron acercar esa pasión al día a día.',
+    detalles: [
+      'Sudadera granate de cuello redondo, sin capucha.',
+      'Emblema de Bloque 5 en el pecho, tono sobre tono.',
+      'Espalda lisa.',
+    ],
   },
   {
     id: 'sudadera-verde',
@@ -64,6 +123,22 @@ export const PRODUCTOS: Producto[] = [
     imagenes: ['/img/sudadera2-frontal.webp', '/img/sudadera2-detras.webp'],
     tallas: TALLAS,
     descripcion: 'Sudadera verde con el emblema de Bloque 5.',
+    tituloSeo: 'Sudadera Verde con emblema de aviación · Bloque 5',
+    metaDescripcion: 'Sudadera verde de cuello redondo con el emblema de Bloque 5 (avión y arco) en el pecho. Ropa de aviación para el día a día.',
+    alts: [
+      'Sudadera verde de cuello redondo con el emblema de Bloque 5 en el pecho, vista frontal',
+      'Espalda lisa de la sudadera verde de Bloque 5',
+    ],
+    textoFicha: [
+      'Sudadera verde con el emblema de Bloque 5 en el pecho, en tono sobre tono. Un verde apagado que recuerda a los colores de la aviación militar.',
+      'Cuello redondo y espalda lisa: una sudadera de aviación discreta para llevar a diario.',
+    ],
+    inspiracion: 'El emblema de Bloque 5 es la silueta de un avión dentro de un arco. La marca nace de la aviación: de un piloto de Eurofighter y una biotecnóloga que quisieron acercar esa pasión al día a día.',
+    detalles: [
+      'Sudadera verde de cuello redondo, sin capucha.',
+      'Emblema de Bloque 5 en el pecho, tono sobre tono.',
+      'Espalda lisa.',
+    ],
   },
   {
     id: 'sudadera-azul',
@@ -76,6 +151,22 @@ export const PRODUCTOS: Producto[] = [
     tallas: TALLAS,
     descripcion: 'Sudadera azul con el emblema de Bloque 5.',
     destacado: true,
+    tituloSeo: 'Sudadera Azul con emblema de aviación · Bloque 5',
+    metaDescripcion: 'Sudadera azul de cuello redondo con el emblema de Bloque 5 (avión y arco) en el pecho. Ropa para pilotos y amantes de los aviones.',
+    alts: [
+      'Sudadera azul de cuello redondo con el emblema de Bloque 5 en el pecho, vista frontal',
+      'Espalda lisa de la sudadera azul de Bloque 5',
+    ],
+    textoFicha: [
+      'Sudadera azul con el emblema de Bloque 5 en el pecho, en tono sobre tono. El azul de la marca y del cielo, en una prenda sencilla.',
+      'Cuello redondo y espalda lisa: una sudadera de aviación para el día a día, para pilotos y para quien sueña con serlo.',
+    ],
+    inspiracion: 'El emblema de Bloque 5 es la silueta de un avión dentro de un arco. La marca nace de la aviación: de un piloto de Eurofighter y una biotecnóloga que quisieron acercar esa pasión al día a día.',
+    detalles: [
+      'Sudadera azul de cuello redondo, sin capucha.',
+      'Emblema de Bloque 5 en el pecho, tono sobre tono.',
+      'Espalda lisa.',
+    ],
   },
 ];
 

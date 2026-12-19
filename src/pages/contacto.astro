@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { SITIO } from '../data/sitio';
 ---
-<Base titulo="Contacto · Bloque 5" descripcion="Contacta con Bloque 5 por WhatsApp, Instagram o correo para consultas sobre camisetas, sudaderas, tallas y envíos.">
+<Base titulo="Contacto y pedidos por WhatsApp · Bloque 5, ropa de aviación" descripcion="Escribe a Bloque 5 por WhatsApp, Instagram o correo para pedir camisetas y sudaderas de aviación, resolver dudas de tallas y envíos o proponer colaboraciones.">
   <section class="seccion seccion-clara">
     <div class="contenedor">
       <p class="antetitulo centrado">Contacto</p>
@@ -14,6 +14,7 @@ import { SITIO } from '../data/sitio';
         <a href={`https://instagram.com/${SITIO.instagram}`} target="_blank" rel="noopener"><span class="contacto-icono">📷</span><strong>Instagram</strong>@{SITIO.instagram}</a>
         <a href={`mailto:${SITIO.email}`}><span class="contacto-icono">✉️</span><strong>Correo</strong>{SITIO.email}</a>
       </div>
+      <p class="enlaces-texto"><a href="/productos">Ver la tienda</a> · <a href="/envios-devoluciones">Cómo comprar, envíos y devoluciones</a> · <a href="/novedades">Nuestra historia</a></p>
     </div>
   </section>
 </Base>

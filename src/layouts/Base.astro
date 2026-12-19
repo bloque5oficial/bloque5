@@ -10,10 +10,16 @@ interface Props {
   titulo: string;
   descripcion: string;
   imagen?: string;
+  imagenAncho?: number;
+  imagenAlto?: number;
+  imagenAlt?: string;
   tipoOg?: string;
   noindex?: boolean;
 }
-const { titulo, descripcion, imagen = '/img/og-bloque5.jpg', tipoOg = 'website', noindex = false } = Astro.props;
+const {
+  titulo, descripcion, imagen = '/img/og-bloque5.jpg', imagenAncho = 1200, imagenAlto = 630,
+  imagenAlt = 'Bloque 5, ropa inspirada en la aviación', tipoOg = 'website', noindex = false,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), SITIO.url).href;
 const imagenAbs = new URL(imagen, SITIO.url).href;
 const esInicio = Astro.url.pathname === '/' || /\/index(\.html)?$/.test(Astro.url.pathname);
@@ -61,13 +67,14 @@ const datosMarca = { '@context': 'https://schema.org', '@graph': esInicio ? [org
   <meta property="og:description" content={descripcion}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={imagenAbs}>
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Bloque 5, ropa inspirada en la aviación">
+  <meta property="og:image:width" content={String(imagenAncho)}>
+  <meta property="og:image:height" content={String(imagenAlto)}>
+  <meta property="og:image:alt" content={imagenAlt}>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={titulo}>
   <meta name="twitter:description" content={descripcion}>
   <meta name="twitter:image" content={imagenAbs}>
+  <meta name="twitter:image:alt" content={imagenAlt}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">

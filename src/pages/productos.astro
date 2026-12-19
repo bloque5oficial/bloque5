@@ -1,25 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
-import { PRODUCTOS } from '../data/productos';
+import { PRODUCTOS, precioTexto } from '../data/productos';
+import { SITIO } from '../data/sitio';
 const categorias = [
-  { id: 'camisetas', titulo: 'Camisetas', productos: PRODUCTOS.filter(p => p.tipo === 'Camiseta') },
-  { id: 'sudaderas', titulo: 'Sudaderas', productos: PRODUCTOS.filter(p => p.tipo === 'Sudadera') },
+  { id: 'camisetas', titulo: 'Camisetas', productos: PRODUCTOS.filter(p => p.tipo === 'Camiseta'),
+    intro: 'Camisetas blancas de aviación con mensajes y estampados de aviones, y el emblema de Bloque 5 en la espalda.' },
+  { id: 'sudaderas', titulo: 'Sudaderas', productos: PRODUCTOS.filter(p => p.tipo === 'Sudadera'),
+    intro: 'Sudaderas de cuello redondo con el emblema de Bloque 5 en el pecho, en granate, verde y azul.' },
 ];
+const desde = (tipo: string) => precioTexto(Math.min(...PRODUCTOS.filter(p => p.tipo === tipo).map(p => p.precio)));
+// Lista de productos para Google (solo URLs y nombres reales del catálogo)
+const listaProductos = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Tienda Bloque 5: camisetas y sudaderas de aviación',
+  itemListElement: PRODUCTOS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nombre, url: `${SITIO.url}/producto/${p.slug}` })),
+};
 ---
-<Base titulo="Tienda Bloque 5 · Camisetas y sudaderas de aviación" descripcion="Camisetas y sudaderas Bloque 5 inspiradas en la aviación. Elige talla y envíanos tu consulta por WhatsApp o correo, sin pago en la web.">
+<Base titulo="Tienda Bloque 5 · Camisetas y sudaderas de aviación" descripcion={`Tienda de ropa de aviación Bloque 5: camisetas desde ${desde('Camiseta')} y sudaderas desde ${desde('Sudadera')}, tallas S a XL. Pide por WhatsApp o correo, sin pago en la web.`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(listaProductos)} />
   <section class="seccion seccion-clara">
     <div class="contenedor">
       <p class="antetitulo centrado">Tienda</p>
       <h1 class="sr-only">Tienda Bloque 5: camisetas y sudaderas de aviación para pilotos y amantes de los aviones</h1>
       <p class="titulo-h1 centrado" style="color:var(--navy)" data-titular>Nuestros productos</p>
-      <p class="intro centrado">Elige talla y añade a tu selección. Al final nos la envías por WhatsApp o correo y te confirmamos stock, envío y pago. No se paga en esta web.</p>
+      <p class="intro centrado">Ropa inspirada en la aviación, creada por un piloto y una biotecnóloga (<a href="/novedades">conoce nuestra historia</a>). Elige talla y añade a tu selección. Al final nos la envías por WhatsApp o correo y te confirmamos stock, envío y pago. No se paga en esta web (<a href="/envios-devoluciones">cómo comprar</a>).</p>
       <nav class="filtros" aria-label="Categorías">
         {categorias.map(c => <a href={`#${c.id}`}>{c.titulo}</a>)}
       </nav>
       {categorias.map(c => (
         <section class="categoria" id={c.id} aria-labelledby={`t-${c.id}`}>
-          <h2 id={`t-${c.id}`} data-titular>{c.titulo}</h2>
+          <h2 id={`t-${c.id}`} data-titular>{c.titulo} de aviación</h2>
+          <p>{c.intro}</p>
           <div class="rejilla">
             {c.productos.map(p => <TarjetaProducto producto={p} />)}
           </div>

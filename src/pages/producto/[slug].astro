@@ -9,11 +9,17 @@ export function getStaticPaths() {
 }
 const { producto: p } = Astro.props as { producto: Producto };
 const relacionados = PRODUCTOS.filter(x => x.id !== p.id && x.tipo === p.tipo).concat(PRODUCTOS.filter(x => x.tipo !== p.tipo)).slice(0, 3);
+const url = `${SITIO.url}/producto/${p.slug}`;
+const categoria = p.tipo === 'Camiseta' ? { nombre: 'Camisetas', ancla: 'camisetas' } : { nombre: 'Sudaderas', ancla: 'sudaderas' };
+const altDe = (i: number) => p.alts[i] ?? `${p.nombre}, foto ${i + 1}`;
+// Datos estructurados: solo datos reales del catálogo (precio y tallas de productos.ts).
 const datosEstructurados = {
   '@context': 'https://schema.org',
   '@type': 'Product',
+  '@id': `${url}#producto`,
   name: p.nombre,
-  description: p.descripcion,
+  description: [p.descripcion, ...p.textoFicha].join(' '),
+  url,
   image: p.imagenes.map(i => new URL(i, SITIO.url).href),
   sku: p.id,
   brand: { '@type': 'Brand', name: SITIO.nombre, alternateName: SITIO.nombresAlternativos },
@@ -21,13 +27,14 @@ const datosEstructurados = {
   category: p.tipo === 'Camiseta' ? 'Ropa > Camisetas' : 'Ropa > Sudaderas',
   color: p.color,
   size: p.tallas,
+  ...(p.tejido ? { material: p.tejido } : {}),
   offers: {
     '@type': 'Offer',
     price: p.precio.toFixed(2),
     priceCurrency: 'EUR',
     availability: 'https://schema.org/InStock',
     itemCondition: 'https://schema.org/NewCondition',
-    url: `${SITIO.url}/producto/${p.slug}`,
+    url,
     seller: { '@id': `${SITIO.url}/#organizacion` },
   },
 };
@@ -35,31 +42,31 @@ const migas = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Bloque 5', item: `${SITIO.url}/` },
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITIO.url}/` },
     { '@type': 'ListItem', position: 2, name: 'Tienda', item: `${SITIO.url}/productos` },
-    { '@type': 'ListItem', position: 3, name: p.nombre, item: `${SITIO.url}/producto/${p.slug}` },
+    { '@type': 'ListItem', position: 3, name: p.nombre, item: url },
   ],
 };
 ---
-<Base titulo={`${p.nombre} · Ropa de aviación · Bloque 5`} descripcion={`${p.descripcion} ${precioTexto(p.precio)}. Tallas ${p.tallas.join(', ')}.`} imagen={p.imagenes[0]} tipoOg="product">
+<Base titulo={p.tituloSeo} descripcion={`${p.metaDescripcion} ${precioTexto(p.precio)}, tallas ${p.tallas.join(', ')}.`} imagen={p.imagenes[0]} imagenAncho={900} imagenAlto={900} imagenAlt={altDe(0)} tipoOg="product">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(migas)} />
   <section class="seccion seccion-clara">
     <div class="contenedor">
-      <p class="migas"><a href="/productos">Tienda</a> › <a href={`/productos#${p.tipo === 'Camiseta' ? 'camisetas' : 'sudaderas'}`}>{p.tipo}s</a> › {p.nombre}</p>
+      <nav class="migas" aria-label="Migas de pan"><a href="/">Inicio</a> › <a href="/productos">Tienda</a> › <a href={`/productos#${categoria.ancla}`}>{categoria.nombre}</a> › <span aria-current="page">{p.nombre}</span></nav>
       <div class="ficha" data-producto-id={p.id}>
         <div class="galeria">
           <div class="galeria-principal girable" title="Arrastra para girar la prenda">
             <div class="girable-interior">
-              <img id="foto-principal" class="girable-cara" src={p.imagenes[0]} alt={`${p.nombre}, foto 1`} width="900" height="900" style={`view-transition-name: foto-${p.id}`}>
-              {p.imagenes[1] && <img class="girable-cara girable-trasera" src={p.imagenes[1]} alt={`${p.nombre}, vista trasera`} width="900" height="900">}
+              <img id="foto-principal" class="girable-cara" src={p.imagenes[0]} alt={altDe(0)} width="900" height="900" style={`view-transition-name: foto-${p.id}`}>
+              {p.imagenes[1] && <img class="girable-cara girable-trasera" src={p.imagenes[1]} alt={altDe(1)} width="900" height="900">}
             </div>
             {p.imagenes[1] && <button type="button" class="girable-boton" aria-label="Girar la prenda">↻ Girar</button>}
           </div>
           <div class="miniaturas">
             {p.imagenes.map((img, i) => (
-              <button type="button" data-foto={img} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ver foto ${i + 1}`}>
-                <img src={img} alt="" width="84" height="84" loading="lazy">
+              <button type="button" data-foto={img} data-alt={altDe(i)} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ver foto ${i + 1}`}>
+                <img src={img} alt={altDe(i)} width="84" height="84" loading="lazy">
               </button>
             ))}
           </div>
@@ -88,7 +95,14 @@ const migas = {
             </details>
             <details>
               <summary>Tallas</summary>
-              <p>Disponible en tallas {p.tallas.join(', ')}. Si dudas entre dos tallas, escríbenos y te ayudamos.</p>
+              <p>Disponible en tallas {p.tallas.join(', ')}. Si dudas entre dos tallas, <a href="/contacto">escríbenos</a> y te ayudamos.</p>
+              {p.guiaTallas && p.guiaTallas.length > 0 && (
+                <table class="guia-tallas">
+                  <caption>Guía de medidas</caption>
+                  <thead><tr><th scope="col">Talla</th><th scope="col">Medidas</th></tr></thead>
+                  <tbody>{p.guiaTallas.map(g => <tr><th scope="row">{g.talla}</th><td>{g.medidas}</td></tr>)}</tbody>
+                </table>
+              )}
             </details>
             <details>
               <summary>Envíos y devoluciones</summary>
@@ -97,6 +111,18 @@ const migas = {
           </div>
         </div>
       </div>
+    </div>
+  </section>
+  <section class="seccion seccion-clara ficha-texto" style="padding-top:0" aria-labelledby="t-sobre">
+    <div class="contenedor">
+      <h2 id="t-sobre" style="color:var(--navy)">Sobre la {p.nombre.replace(/^(Camiseta|Sudadera)\s*/, (m) => m.toLowerCase())}</h2>
+      {p.textoFicha.map(t => <p>{t}</p>)}
+      <h3>Inspiración</h3>
+      <p>{p.inspiracion} <a href="/novedades">Lee la historia de Bloque 5</a>.</p>
+      <h3>Detalles</h3>
+      <ul>{p.detalles.map(d => <li>{d}</li>)}</ul>
+      {p.tejido && (<><h3>Tejido</h3><p>{p.tejido}</p></>)}
+      <p>¿Quieres ver más? <a href={`/productos#${categoria.ancla}`}>Todas las {categoria.nombre.toLowerCase()} de Bloque 5</a> · <a href="/productos">Toda la tienda de ropa de aviación</a></p>
     </div>
   </section>
   <section class="seccion seccion-clara" style="padding-top:0">
@@ -112,7 +138,7 @@ const migas = {
     const botones = document.querySelectorAll<HTMLButtonElement>('.miniaturas button');
     botones.forEach((b, i) => b.addEventListener('click', () => {
       principal.src = b.dataset.foto!;
-      principal.alt = principal.alt.replace(/foto \d+$/, `foto ${i + 1}`);
+      principal.alt = b.dataset.alt ?? principal.alt;
       botones.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     }));
   </script>

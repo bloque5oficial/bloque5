@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import TarjetaProducto from '../components/TarjetaProducto.astro';
+import { PRODUCTOS } from '../data/productos';
 // Cada archivo .md de src/content/historias es una entrada (ordenadas por "orden").
 const entradas = Object.values(import.meta.glob<any>('../content/historias/*.md', { eager: true }))
   .sort((a, b) => (a.frontmatter.orden ?? 99) - (b.frontmatter.orden ?? 99));
 ---
-<Base titulo="Nuestra historia y novedades · Bloque 5" descripcion="La historia de Bloque 5: una marca de ropa nacida de la aviación, de un piloto de Eurofighter y una biotecnóloga. Novedades y lanzamientos.">
+<Base titulo="Nuestra historia · Marca de ropa de aviación · Bloque 5" descripcion="Cómo nació Bloque 5, la marca de ropa de aviación de un piloto de Eurofighter y una biotecnóloga: la historia detrás de nuestras camisetas y sudaderas." imagen="/img/novedad2.webp" imagenAncho={1200} imagenAlto={900} imagenAlt="Jorge y María, fundadores de Bloque 5, junto a un avión de caza en la base aérea">
   <section class="seccion">
     <div class="contenedor">
       <h1 class="sr-only">Historia de Bloque 5: marca de ropa de aviación creada por un piloto de Eurofighter y una biotecnóloga</h1>
@@ -16,6 +18,16 @@ const entradas = Object.values(import.meta.glob<any>('../content/historias/*.md'
           <Content />
         </article>
       ))}
+    </div>
+  </section>
+  <section class="seccion seccion-clara" aria-labelledby="t-coleccion">
+    <div class="contenedor">
+      <h2 id="t-coleccion" class="centrado" style="color:var(--navy)" data-titular>La colección que nació de esta historia</h2>
+      <p class="intro centrado">Camisetas y sudaderas de aviación para acercar tu pasión al día a día.</p>
+      <div class="rejilla">
+        {PRODUCTOS.map(p => <TarjetaProducto producto={p} compra={false} />)}
+      </div>
+      <p class="enlaces-texto"><a href="/productos">Ver toda la tienda</a> · <a href="/contacto">Escríbenos</a></p>
     </div>
   </section>
 </Base>

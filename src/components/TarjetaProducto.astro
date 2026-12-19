@@ -7,8 +7,8 @@ const url = `/producto/${p.slug}`;
 ---
 <article class="tarjeta" data-producto-id={p.id}>
   <a href={url} class="tarjeta-foto" aria-label={`Ver ${p.nombre}`}>
-    <img src={p.imagenes[0]} alt={`${p.nombre}, vista frontal`} width="900" height="900" loading="lazy" style={`view-transition-name: foto-${p.id}`}>
-    {p.imagenes[1] && <img class="tarjeta-foto-2" src={p.imagenes[1]} alt="" width="900" height="900" loading="lazy">}
+    <img src={p.imagenes[0]} alt={p.alts[0] ?? `${p.nombre}, vista frontal`} width="900" height="900" loading="lazy" style={`view-transition-name: foto-${p.id}`}>
+    {p.imagenes[1] && <img class="tarjeta-foto-2" src={p.imagenes[1]} alt={p.alts[1] ?? ''} width="900" height="900" loading="lazy">}
   </a>
   <div class="tarjeta-info">
     <p class="tarjeta-tipo">{p.tipo} · {p.color}</p>
