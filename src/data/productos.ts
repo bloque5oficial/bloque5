@@ -27,6 +27,14 @@ export type Producto = {
 
 const TALLAS = ['S', 'M', 'L', 'XL'];
 
+// Medidas de la sudadera (B&C #Set In WU01W, facilitadas por Jorge 2026-12-19). Ancho = mitad del pecho, de costura a costura.
+const GUIA_SUDADERA = [
+  { talla: 'S', medidas: 'Ancho de pecho 53 cm · Largo 71 cm' },
+  { talla: 'M', medidas: 'Ancho de pecho 56,5 cm · Largo 73 cm' },
+  { talla: 'L', medidas: 'Ancho de pecho 60 cm · Largo 75 cm' },
+  { talla: 'XL', medidas: 'Ancho de pecho 63,5 cm · Largo 77 cm' },
+];
+
 export const PRODUCTOS: Producto[] = [
   {
     id: 'camiseta-rfd',
@@ -112,6 +120,7 @@ export const PRODUCTOS: Producto[] = [
       'Emblema de Bloque 5 en el pecho, tono sobre tono.',
       'Espalda lisa.',
     ],
+    guiaTallas: GUIA_SUDADERA,
   },
   {
     id: 'sudadera-verde',
@@ -139,6 +148,7 @@ export const PRODUCTOS: Producto[] = [
       'Emblema de Bloque 5 en el pecho, tono sobre tono.',
       'Espalda lisa.',
     ],
+    guiaTallas: GUIA_SUDADERA,
   },
   {
     id: 'sudadera-azul',
@@ -167,6 +177,7 @@ export const PRODUCTOS: Producto[] = [
       'Emblema de Bloque 5 en el pecho, tono sobre tono.',
       'Espalda lisa.',
     ],
+    guiaTallas: GUIA_SUDADERA,
   },
 ];
 

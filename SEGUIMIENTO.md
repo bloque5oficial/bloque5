@@ -31,6 +31,8 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Después de publicar estos cambios: en Search Console reenviar `sitemap.xml` y pedir indexación de las 5 fichas.
 
 ## Registro de cambios
+### 2026-12-19 · Claude Code · Guía de tallas de sudaderas
+- Jorge pasó la tabla del fabricante (B&C #Set In WU01W). Añadida `GUIA_SUDADERA` (S–XL: ancho de pecho y largo) a las 3 sudaderas en `src/data/productos.ts`; se muestra en la pestaña Tallas. Camisetas: guía aún pendiente. Tejido sigue pendiente.
 ### 2026-12-19 · Claude Code · SEO on-page para ganar impresiones (`main`)
 - Fichas (`src/data/productos.ts`, `src/pages/producto/[slug].astro`): campos nuevos `tituloSeo`, `metaDescripcion`, `alts`, `textoFicha`, `inspiracion`, `detalles` y, preparados pero vacíos, `tejido` y `guiaTallas` (no se muestran si faltan). Nueva sección "Sobre la…" (H2) con descripción, inspiración (enlace a la historia), detalles visibles en las fotos y enlaces a la categoría y la tienda. Textos solo con datos del repo (catálogo, historia de la marca y lo que se ve en las fotos); sin inventar tejidos, medidas ni precios.
 - Títulos y meta descriptions únicos con palabras clave en portada, tienda, historia, contacto, envíos y fichas (en las fichas precio y tallas salen del catálogo, no a mano).
