@@ -2,20 +2,21 @@
 
 Reglas de publicación de [@bloque5_oficial](https://www.instagram.com/bloque5_oficial/). Fuente: indicaciones de Jorge (2026-12-08) y estrategia preparada con Codex (29-11 a 02-12).
 
-## Calendario semanal
+## Calendario semanal (orden definitiva de Jorge, 2026-12-17)
+Tres publicaciones por semana a las **19:00** (hora de Madrid): dos de aviación y una de producto de la web.
+
 | Día | Tema | Contenido |
 |---|---|---|
-| **Martes** | Captar seguidores | Reel o carrusel **en el perfil** (decidido por Jorge el 12-12). Lo prepara Codex (`publicador/docs/CODEX.md`, punto 3b). |
-| **Jueves** | Aviación | *Remember*: compartir en historia algo ya publicado en el perfil (post o reel), con un texto breve. |
-| **Sábado** | Ventas | Un producto de la web (bloque5.com): foto, prenda, colores/tallas y sticker de enlace a la tienda o a la ficha. Ir alternando prendas (sudaderas → camisetas → …). |
+| **Martes** | Aviación | Historia que comparte una publicación de aviación del perfil (`aviacion_perfil`). |
+| **Jueves** | Aviación | *Remember*: historia que recupera una publicación de aviación ya publicada, con un texto breve (`aviacion_remember`). |
+| **Sábado** | Producto | Un producto de bloque5.com (`producto`), alternando prendas del catálogo real de la tienda. |
 
-- Hora por defecto: **19:00** (hora de Madrid). Ajustable por Jorge.
-- Publicación en Instagram y Facebook a la vez con el **publicador** (repo privado `bloque5oficial/publicador`, carpeta `proyectos/b5`): solo se publica lo que Jorge aprueba en Telegram. Ya no hace falta Meta Business Suite.
-- Llevar siempre a **bloque5.com**. La API no permite sticker de enlace: la dirección va escrita en la imagen.
-- Formato de historia: 1080×1920.
-
-## Pendiente de decidir
-- (Decidido 09-12: visto bueno de Jorge por Telegram; herramienta: publicador.)
+## Cómo se publica
+- Todo lo hace el **publicador** (repo privado `bloque5oficial/publicador`, carpeta `proyectos/b5`). Ya no se usan **Buffer** ni Meta Business Suite.
+- Cada lunes el planificador del publicador prepara las piezas de la semana como `pendiente` y las manda por Telegram. **Solo se publica lo que Jorge aprueba** con el botón de Telegram.
+- El catálogo de productos está en `publicador/proyectos/b5/productos.yaml`. Hay que actualizarlo cuando cambien las prendas de la tienda (`src/data/productos.ts`).
+- Llevar siempre a **bloque5.com**. La API no permite sticker de enlace, así que la dirección va escrita en la imagen.
+- Formato de historia: 1080×1920, JPG.
 
 ## Registro de historias publicadas
 | Fecha | Día | Tema | Pieza | Estado |
