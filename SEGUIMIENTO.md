@@ -31,6 +31,9 @@ Regla: **todo cambio se registra aquí** (fecha, agente, qué, archivos, estado)
 - Después de publicar estos cambios: en Search Console reenviar `sitemap.xml` y pedir indexación de las 5 fichas.
 
 ## Registro de cambios
+### 2026-12-19 · Claude Code · Datos de producto facilitados por Jorge
+- `src/data/productos.ts`: tejido = algodón (camisetas y sudaderas, sin % exacto); sudaderas con emblema **bordado**, camisetas **estampadas**; inspiración real de "Ready For Departure" (frase previa a entrar en pista para despegar; primer lanzamiento) y "Holding Hands" (aproximar juntos, formación cerrada); aviones de la camiseta: Eurofighter español y F/A-18 Super Hornet (US Navy). Precios y stock confirmados vigentes.
+- Pendiente: guía de tallas de camisetas (Jorge la pasará; **no citar al fabricante** en la web).
 ### 2026-12-19 · Claude Code · Guía de tallas de sudaderas
 - Jorge pasó la tabla del fabricante (B&C #Set In WU01W). Añadida `GUIA_SUDADERA` (S–XL: ancho de pecho y largo) a las 3 sudaderas en `src/data/productos.ts`; se muestra en la pestaña Tallas. Camisetas: guía aún pendiente. Tejido sigue pendiente.
 ### 2026-12-19 · Claude Code · SEO on-page para ganar impresiones (`main`)
